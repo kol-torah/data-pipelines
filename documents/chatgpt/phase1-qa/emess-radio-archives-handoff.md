@@ -187,7 +187,17 @@ These sources are being added for a first release focused on questions asked by 
 - Direct the user to the original audio answer, retaining clarifications and relevant context.
 - Full radio programs may also contain introductions or other material. Ingestion of a recording does not make every part eligible for public Q&A presentation.
 
-## 8. Remaining uncertainties
+## 8. Site and pipeline handoff, 28 November 2026
+
+- The launch presents four rabbis. Yaakov Ariel's classes are outside the launch Q&A catalogue.
+- Extract the start of the question, the start of the answer, and the end of the segment. Define and test the extraction method with Claude. Publish a question only when its start time is reliable. For MP3, embed the original source stream when supported and link to the original source otherwise. The public site does not serve an MP3 copy from its own storage. Show the broadcast date when known.
+- Keep human review status internal. Display a general notice on the public site that errors may occur. Decide the publication threshold and the extent of human review after evaluating extraction.
+- Save error reports to the database against the question. The error description is required. The reporter's name and email are optional. The reports appear in an admin screen.
+- Use question title, rabbi and program for shared links, with a fixed Kol Torah branded image. Use the same subtopic for related questions at launch.
+- Start with a few daily questions and expand the pool over time. Schedule by the calendar, including relevant questions before holidays or Shabbat and, where suitable, Havdalah or Rabbeinu Tam after Shabbat. Display the question wording directly, without a separate intro. Show the rabbi name beneath it, then the program and broadcast date on the next line. Omit an unknown date.
+- Continue mockups with the existing Butbul portrait. Publication permission is pending, as are portraits for Eliyahu, Avraham Yosef and Eideles.
+
+## 9. Remaining uncertainties
 
 - All 1,231 program records were enumerated, but only six audio samples were probed. Availability of every file remains to be checked during ingestion.
 - Legacy URL recovery is proven only for the two samples above.

@@ -415,7 +415,7 @@ A new screen in the existing admin app, not a new tool:
 - edit wording, topics and start ("use current position");
 - approve, reject with a reason, hold, split, merge, or add a missed question;
 - a whole-episode view of found questions over the transcript, to judge recall;
-- mark for the question-of-the-day pool, with an optional hand-written intro.
+- mark for the question-of-the-day pool.
 
 Approval means three things were checked: **wording against audio, start against audio,
 and rabbi/program/date**. Record who, when and how long it took.
@@ -441,10 +441,10 @@ Checked against Figma version 11 (the eight screens of page 118-2) on 2026-11-22
 | --- | --- | --- |
 | All | question, rabbi, program | approved version, catalogue |
 | All | report an error (page footer) | public id when on a question page, otherwise none. Reports live in tables the web tier owns. |
-| Home | question of the day, with its intro | reviewed pool, with the intro approved with it. The site picks by Israel date and hides the block when the pool is empty. |
+| Home | question of the day, then rabbi name, then program and optional broadcast date on the next line | start with a few reviewed questions and expand the pool over time. The site picks by Israel date and hides the block when the pool is empty. |
 | Home | topics, rabbis | `topics`, catalogue, limited to those with published questions |
 | Search | text search | question, circumstances, search terms |
-| Search | rabbi, topic, program filters | structured columns. A parent topic includes its subtopics. |
+| Search | optional rabbi and topic filters | structured columns. A parent topic includes its subtopics. |
 | Search, rabbi | question cards | wording, rabbi, program, broadcast date or none, in order of publication time |
 | Question | topic path | primary topic and its parent (§7.1) |
 | Question | broadcast date, if known | broadcast date (D10) as a `date` in Asia/Jerusalem, otherwise null |
@@ -497,7 +497,7 @@ All new tables are in `public`, added with the milestone that first needs them.
 | `question_candidates` | extraction, spans, derived times, formulation, checks, review state | 2 |
 | `questions` | public id, lesson, current version, published and withdrawn times | 3 |
 | `question_versions` | question, origin candidate, text, times, reviewer or "automatic checks", timestamp | 3 |
-| `daily_question_pool` | question, intro, optional occasion, approved_by | 3 |
+| `daily_question_pool` | question, optional occasion, approved_by | 3 |
 | `topics` | slug, Hebrew name, parent, order | 5 |
 | `question_version_topics` | version, topic, is_primary | 5 |
 

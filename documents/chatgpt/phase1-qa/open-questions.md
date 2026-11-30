@@ -58,7 +58,7 @@ For context. These are not open.
     questions, so its names and size aren't known yet. The design should not depend on
     exactly five top-level topics.
 
-## 3. Product questions
+## 3. Product discussion
 
 11. **Reviewed and unreviewed questions.** If some questions are published without a
     person listening, should the site show which ones were reviewed?
@@ -71,11 +71,25 @@ For context. These are not open.
 16. **Related questions ("עוד שאלות בנושא"):** is "questions in the same subtopic" enough
     for the launch?
 17. **Question of the day:** pool size (about 30 was suggested), how it rotates, whether
-    it follows the calendar and holidays, and who writes the short intros.
+    it follows the calendar and holidays.
 18. **Portraits:** permission to publish Butbul's, which is based on a frame from a
     video, and the three portraits still missing.
 
-## 4. Documents in the documentation repo that need updating
+### Decisions from the follow-up
+
+| Item | Outcome |
+| --- | --- |
+| 5 | Show the rabbi name beneath the question. On the next line, show the program name and, when known, the broadcast date. |
+| 11 | Human review status is internal. The public site displays a general notice that errors may occur. |
+| 14 | Store a report in the database against its question. Error description is required, name and email are optional. Reports appear in an admin screen. |
+| 15 | Share previews show the question title, rabbi and program, with a single branded Kol Torah image. |
+| 16 | Related questions use the same subtopic for launch. |
+| 17 | Start with a few questions and expand the pool over time. Use the calendar to favor an approaching holiday, Shabbat before Shabbat, and topics such as Havdalah or Rabbeinu Tam after Shabbat. Display the question wording directly, without a separate intro. |
+| 18 | The four rabbi portraits are prepared for design. Verify the usage terms before publication. |
+
+Items 12 and 13 are covered in the [Figma review page](https://www.figma.com/design/klF053gihKKvF2YvofvJ2a?node-id=156-140).
+
+## 4. Documentation follow-up
 
 - `product-management/phase-1-scope.md`: five rabbis → four.
 - `product-management/content-processing-handoff.md`,
