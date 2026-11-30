@@ -89,10 +89,39 @@ For context. These are not open.
 
 Items 12 and 13 are covered in the [Figma review page](https://www.figma.com/design/klF053gihKKvF2YvofvJ2a?node-id=156-140).
 
-## 4. Documentation follow-up
+### Resolved by Figma page 12 (checked 30 November 2026)
 
-- `product-management/phase-1-scope.md`: five rabbis → four.
-- `product-management/content-processing-handoff.md`,
-  `product-management/decisions-and-open-questions.md` and
-  `design/public-site/README.md` still call Figma page 09 current. `figma-links.md` and
-  the scope say version 11.
+| Item | How |
+| --- | --- |
+| 1 | The question page has a circumstances paragraph under the headline. |
+| 2 | MP3 player and "link to source" states are designed for the question page. |
+| 3 | The mobile YouTube area is 304×209, above the 200×200 minimum. |
+| 4 | The MP3 version of the question page shows source details without a date. |
+| 6 | Topic and subtopic pages exist; search filters are rabbi and topic. |
+| 7 | Separate rabbi pages for Eliyahu, Avraham Yosef and Eideles, one program each. |
+| 8 | Desktop home has "איך זה עובד?". |
+| 9 | Home and scope show four rabbis. |
+| 12, 13 | Designed (as noted above). |
+
+Item 10 stands as a caution: the design names three top-level topics with their own icons
+(שבת ומועדים, ברכות, תפילה). The plan treats them as seeds, not a closed list.
+
+## 4. Answered on 30 November 2026
+
+| Item | Outcome |
+| --- | --- |
+| 19. Error reports | Stored in the website's database. Itay reads them and decides what to do with the question in the pipeline. The pipeline doesn't store or read them. |
+| 20. Topic structure | Two levels: a main topic (שבת) and subtopics (מלאכות, נרות שבת). Designed once there are enough questions. No third level. |
+| 21. Topic images and descriptions | Every topic gets an image, with a placeholder for now. Descriptions are drafted by an LLM or written by Itay. |
+| 22. Motzaei Shabbat | The question of the day changes at the end of Shabbat, not at midnight. |
+
+Still open:
+
+23. **Order of question cards** on search, rabbi and topic pages. Possibly a relevance
+    score. Newest broadcast first would leave undated Eliyahu questions at the end.
+
+## 5. Documentation follow-up
+
+Done on 30 November 2026: four rabbis in the scope, version 11 in all current documents,
+portrait status and update dates aligned, and the decisions above added to
+`product-management/decisions-and-open-questions.md`.

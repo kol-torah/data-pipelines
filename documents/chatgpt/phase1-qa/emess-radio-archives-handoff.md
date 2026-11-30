@@ -195,7 +195,7 @@ These sources are being added for a first release focused on questions asked by 
 - Save error reports to the database against the question. The error description is required. The reporter's name and email are optional. The reports appear in an admin screen.
 - Use question title, rabbi and program for shared links, with a fixed Kol Torah branded image. Use the same subtopic for related questions at launch.
 - Start with a few daily questions and expand the pool over time. Schedule by the calendar, including relevant questions before holidays or Shabbat and, where suitable, Havdalah or Rabbeinu Tam after Shabbat. Display the question wording directly, without a separate intro. Show the rabbi name beneath it, then the program and broadcast date on the next line. Omit an unknown date.
-- Continue mockups with the existing Butbul portrait. Publication permission is pending, as are portraits for Eliyahu, Avraham Yosef and Eideles.
+- Portraits of all four rabbis are prepared for the design. Verify the usage terms before publication.
 
 ## 9. Remaining uncertainties
 

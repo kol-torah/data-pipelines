@@ -2,7 +2,8 @@
 
 **Status:** Proposed, for review. Nothing here is implemented. Product decisions taken
 on 2026-11-28 are recorded in §3. Questions still open for product are in `../chatgpt/phase1-qa/open-questions.md`.
-**Written:** 2026-11-22. **Updated:** 2026-11-28 (decisions, Figma version 11 review).
+**Written:** 2026-11-22. **Updated:** 2026-11-28 (decisions, Figma version 11 review);
+2026-11-30 (follow-up decisions D11–D16, Figma page 12 review, §9.2 and §9.6).
 **Scope:** everything between "audio is stored" and "a reviewed question is available to
 the public site", for the Q&A programs only.
 **Product input:** `../documentation/product-management/` (mainly `phase-1-scope.md` and
@@ -49,6 +50,9 @@ What matters most:
    the launch (§3, D1).
 5. **Some stored recordings are attached to the wrong broadcast.** They are held before
    they can become wrongly dated questions (§2.4).
+6. **Topics block the launch.** The design has topic pages, a topic filter, a topic label
+   on the question of the day and related questions by subtopic. The topics stage (§7.1)
+   must finish before launch, not after it.
 
 Next piece of work: milestone M1 (§12).
 
@@ -165,7 +169,7 @@ Decided by Itay on 2026-11-28. Questions still open are in `../chatgpt/phase1-qa
 
 | # | Question | Decision | Consequence for this plan |
 | --- | --- | --- | --- |
-| D1 | Is Ariel part of the Q&A launch? | **No.** | His series is left out of the `[qa]` list and the pilot. Lesson 13 stays only as a timing regression fixture. The scope and the design still show five rabbis (`../chatgpt/phase1-qa/open-questions.md`). |
+| D1 | Is Ariel part of the Q&A launch? | **No.** | His series is left out of the `[qa]` list and the pilot. Lesson 13 stays only as a timing regression fixture. The scope and the design now show four. |
 | D2 | What is the publication bar, and how large is the launch? | **Decided after seeing how extraction works.** Itay reviews personally, but probably not every question. | Some questions may be published without anyone listening, so the automatic checks (§8.1) must be able to gate publication. M2 and M3 measure what is needed to set the bar. |
 | D3 | Who reviews and settles doubts about wording? | **Itay, for now.** | The review screen is built for one reviewer, but records who reviewed. |
 | D4 | What personal material is publishable? | **What was broadcast.** The programs, שיחת חולין included, went out on public radio. Nothing personal that wasn't broadcast is added. | No privacy hold. The written question still leaves out names and phone numbers, as an editorial choice: they don't help anyone find a question (§7). |
@@ -175,6 +179,14 @@ Decided by Itay on 2026-11-28. Questions still open are in `../chatgpt/phase1-qa
 | D8 | How does the site get the data? | **The ingestion pipeline publishes it.** The exact schema and relationships are decided later. | §9.3 is a proposal, not a decision. |
 | D9 | May transcripts go to hosted LLMs? | **Yes.** Caller names were broadcast. Start with local LLMs. | M2 starts with a local model on the GB10, through LiteLLM, and compares hosted ones. |
 | D10 | Which date is shown? | **The broadcast date.** | Never an upload or discovery date. Where the broadcast date is unknown, show none. |
+| D11 | Are a question's circumstances shown? | **Yes.** Page 12 shows a paragraph under the headline on the question page. | `circumstances_he` is public text and gets the same review as the headline (§7). |
+| D12 | Is review status public? | **No.** It is internal. Every page carries a general notice that errors may occur. | `site` views don't expose who approved a question or whether a person did. |
+| D13 | Where do error reports go? | **The website's database, against a question.** Description is required, name and email are optional. The website's admin screen lists them. Itay reads them and decides what to do with the question in the pipeline. (2026-11-30) | The pipeline doesn't store or read reports. It needs a way to act on one: find the question by public id in the review screen, then fix, re-extract or withdraw it (§8.2). |
+| D17 | How are topics structured? | **Two levels:** a main topic (שבת) and subtopics (מלאכות, נרות שבת). Designed once there are enough questions. Every topic gets an image, a placeholder until then. Descriptions are drafted by an LLM or written by Itay. (2026-11-30) | §7.1. `topics` has a description and an image. |
+| D18 | When does Saturday night's question appear? | **At the end of Shabbat**, not at midnight. (2026-11-30) | The site resolves the occasion by time, not by civil date (§9.6). |
+| D14 | What does a shared link show? | **Question headline, rabbi and program, with one fixed branded image.** | No per-question image. Nothing new for the pipeline. |
+| D15 | What are related questions? | **The same subtopic**, at launch. | Needs every published question to have a primary subtopic (§7.1). |
+| D16 | How does the question of the day work? | **A few questions to start, growing over time, scheduled by the calendar:** a holiday question before the holiday, Shabbat before Shabbat, Havdalah or Rabbeinu Tam after Shabbat. No intro. Rabbi, then program and broadcast date if known. | The pool records an occasion per question (§9.6). |
 
 On D2: at a guessed 10–30 questions per hour, the launch archive holds 17,000–50,000
 questions. At 90 seconds of review each, that is 425–1,250 hours. The pilot replaces both
@@ -353,15 +365,22 @@ class QuestionFlag(StrEnum):
 
 
 class FormulatedQuestion(BaseModel):
-    question_he: str  # the headline on every screen
-    circumstances_he: str | None  # only when they don't fit in the question
+    question_he: str  # the headline on every screen, the share card and search results
+    circumstances_he: str | None  # paragraph under the headline on the question page
     evidence: list[SegmentSpan]
     search_terms: list[str]  # not displayed
     flags: list[QuestionFlag]
 ```
 
-Version 11 of the design has no place for `circumstances_he` (`../chatgpt/phase1-qa/open-questions.md`, item 1). It stays in
-the data: the wording must not drop a condition to fit a headline.
+Page 12 shows `circumstances_he` as a paragraph on the question page (D11), written about
+the askers in the third person: "השואלים מגיעים להתארח לליל שבת בלבד…". Every other
+screen shows only the headline. So:
+
+- the headline must stand alone, because cards, search results, the question of the day
+  and the share card show nothing else;
+- a condition that changes the ruling goes in the headline when it fits, and otherwise in
+  the paragraph, never nowhere;
+- the paragraph is optional and short. It holds circumstances, not the answer.
 
 Wording rules:
 
@@ -376,18 +395,31 @@ Wording rules:
 Search terms come from the question only. Deriving them from the answer would publish
 the answer through search.
 
-### 7.1 Topics (later stage)
+### 7.1 Topics (separate stage, before launch)
 
-Topics are not assigned during formulation (D7). Once the list of approved questions is
-large enough:
+Topics are not assigned during formulation (D7). They are still launch scope: page 12 has
+a topics library, topic and subtopic pages, a topic filter in search, a topic label on the
+question of the day, and related questions by subtopic (D15). Once the list of approved
+questions is large enough:
 
-1. An LLM proposes a two-level topic list from the question wordings only.
-2. Itay edits and approves the list.
-3. Each question gets one **primary** topic, which the question page shows as its path,
-   and optionally others. Assignments are reviewed like wording.
+The hierarchy has exactly two levels (D17): a main topic, such as שבת, and its
+subtopics, such as מלאכות or נרות שבת. It is designed once there are enough questions:
+
+1. An LLM proposes the main topics and their subtopics from the question wordings only.
+   The design already names three main topics with their own icons and images:
+   שבת ומועדים, ברכות, תפילה. They are seeds in the prompt, not a closed list.
+2. Itay edits and approves the list. Each topic and subtopic has a short description (the
+   "תיאור העמוד" on its page), drafted by an LLM or written by Itay, and approved with the
+   list.
+3. Every topic has an image. Until one exists, the site shows a placeholder. Images are
+   design assets, referenced from `topics` by key.
+4. Each question gets one **primary subtopic**, which gives the question page its path and
+   its related questions, and optionally further subtopics. Assignments are reviewed like
+   wording.
 
 The topic list grows as questions are added. Renaming or merging topics never changes a
-question's public id.
+question's public id. Section headings on topic and subtopic pages ("כותרת מדור") are
+presentation, decided with the site; there is no third level in the data.
 
 ## 8. Stages 9–10: verification and review
 
@@ -415,7 +447,10 @@ A new screen in the existing admin app, not a new tool:
 - edit wording, topics and start ("use current position");
 - approve, reject with a reason, hold, split, merge, or add a missed question;
 - a whole-episode view of found questions over the transcript, to judge recall;
-- mark for the question-of-the-day pool.
+- mark for the question-of-the-day pool, with an occasion (§9.6);
+- open a published question by its public id, to act on an error report (D13). Reports
+  stay in the website. From here Itay can edit the question (a new version), re-run
+  extraction or formulation for its episode, or withdraw it.
 
 Approval means three things were checked: **wording against audio, start against audio,
 and rabbi/program/date**. Record who, when and how long it took.
@@ -435,27 +470,39 @@ and rabbi/program/date**. Record who, when and how long it took.
 
 ### 9.2 What each screen needs
 
-Checked against Figma version 11 (the eight screens of page 118-2) on 2026-11-22.
+Checked against Figma version 11 (the eight screens of page 118-2) on 2026-11-22, and
+against page 12 (156-140: completion screens, public states, the three source kinds,
+error-report admin and share) on 2026-11-30.
 
 | Screen | Element | Provided by |
 | --- | --- | --- |
-| All | question, rabbi, program | approved version, catalogue |
-| All | report an error (page footer) | public id when on a question page, otherwise none. Reports live in tables the web tier owns. |
-| Home | question of the day, then rabbi name, then program and optional broadcast date on the next line | start with a few reviewed questions and expand the pool over time. The site picks by Israel date and hides the block when the pool is empty. |
-| Home | topics, rabbis | `topics`, catalogue, limited to those with published questions |
-| Search | text search | question, circumstances, search terms |
-| Search | optional rabbi and topic filters | structured columns. A parent topic includes its subtopics. |
-| Search, rabbi | question cards | wording, rabbi, program, broadcast date or none, in order of publication time |
-| Question | topic path | primary topic and its parent (§7.1) |
-| Question | broadcast date, if known | broadcast date (D10) as a `date` in Asia/Jerusalem, otherwise null |
-| Question | player, "to start of question" | source kind, YouTube video id or the source's MP3 URL (D6), `play_start_ms` |
-| Question | open at source | source page URL |
-| Question | share | public id |
-| Question | related questions | same subtopic at launch, no model needed |
-| Rabbi | programs and their questions | catalogue plus published questions |
+| All | question headline, rabbi, program | approved version, catalogue |
+| All | "errors may occur" notice, report link | static. No per-question review status (D12). |
+| Home | question of the day: topic label, headline, rabbi, then program and broadcast date if known | `daily_question_pool` and its schedule (§9.6), primary topic. Hidden when nothing is scheduled. |
+| Home | topics, four rabbis, "how it works" | `topics`, catalogue limited to those with published questions; the text is editorial |
+| Search | text search | headline, circumstances, search terms |
+| Search | optional rabbi and topic filters | structured columns. A topic includes its subtopics. |
+| Search, rabbi, topic, subtopic | question cards | headline, rabbi, program, broadcast date or none. Order is open, possibly a relevance score. |
+| Search | no results, loading, load error | site only |
+| Topics library | topics with their subtopics, description, image or icon | `topics`, limited to those with published questions; images and icons are design assets |
+| Topic, subtopic | page title, description and image, questions under subtopic headings | `topics` (§7.1) |
+| Rabbis list, rabbi | portrait, description, programs, questions | portraits and descriptions are editorial; catalogue plus published questions. Each of the other three rabbis has one program. |
+| About | static | editorial |
+| Question | topic path | primary subtopic and its parent (§7.1) |
+| Question | headline and circumstances paragraph | approved version (D11) |
+| Question | broadcast date, if known | broadcast date (D10) as a `date` in Asia/Jerusalem, otherwise null. The no-date state is designed. |
+| Question | MP3 player: start of question, position, total length | source MP3 URL (D6), `play_start_ms`, decoded duration |
+| Question | YouTube player (304×209 on mobile, above YouTube's 200×200 minimum) | video id, `play_start_ms` |
+| Question | link to source: "available at the source", "the question starts at 12:18" | source page URL, `play_start_ms`. Used when the host can't be streamed from our page (M4). |
+| Question | share, share card | public id, headline, rabbi, program (D14) |
+| Question | related questions ("עוד שאלות בנושא · <subtopic>") | same primary subtopic (D15) |
+| Withdrawn question | "removed" state | `withdrawn_questions`, and questions whose lesson became unavailable or held (410) |
+| Report: choose a question | search questions by headline | the same search |
+| Report form and confirmation | question, description (required), name and email (optional) | the website's own database (D13); the pipeline provides the public id |
+| Admin: reports list and detail | question headline, link, description, contact, received time | the website, reading reports and the published question |
 
-Biographies, portraits and the rabbi page's short description are editorial assets and
-not produced here.
+Biographies, portraits, rabbi descriptions, topic images and icons, and the about page are
+editorial assets and not produced here.
 
 ### 9.3 Interface (proposal)
 
@@ -466,8 +513,14 @@ read nothing else.
 
 - The views exclude held and unavailable lessons, so G10 of the web architecture doesn't
   depend on each query remembering it.
-- They expose no transcript, answer span, caller detail, raw LLM output or internal id.
+- They expose no transcript, answer span, caller detail, raw LLM output, internal id or
+  review status (D12).
 - `scripts/dump-db.sh` dumps only `public` today and must add `site`.
+
+Error reports (D13), the one thing the public writes, live in the website's database,
+with its admin screen. The pipeline's only obligations are a stable public id and a
+version id in the `questions` view, so a report can record the version that was on
+screen: the question may be edited before anyone reads the report.
 
 ### 9.4 Search
 
@@ -481,6 +534,23 @@ about 50 real-language queries on approved questions. Add question-only embeddin
 A source can disappear or change after approval. Before launch, build the availability
 pass from `emess-radio-plan.md` §6.1 for lessons with published questions only: a YouTube
 availability check, and for MP3 a size comparison with the stored file.
+
+### 9.6 Question of the day
+
+D16 asks for calendar scheduling. The pipeline provides the pool; the site picks.
+
+- Each pool entry has an occasion: `any`, `erev_shabbat`, `motzaei_shabbat`, or a
+  holiday key (`erev_pesach`, `chanukah`, …) from a fixed list. Itay sets it when
+  marking a question for the pool (§8.2). Only published questions qualify, and the
+  `site` view drops one whose question is withdrawn or whose lesson is unavailable.
+- The site resolves the day with a Hebrew calendar library for Israel (not diaspora): an
+  approaching holiday first, then Friday as Shabbat, then any. Within an occasion it
+  rotates through the pool so the same question doesn't return within a set gap.
+- **The day changes at the end of Shabbat, not at midnight (D18).** The site resolves the
+  occasion by the current time, so Saturday night shows a Motzaei Shabbat question. The
+  same applies to the end of a holiday.
+- "A few questions to start" means some occasions will have none. The fallback is `any`,
+  and the block is hidden only if the pool is empty.
 
 ## 10. Data model
 
@@ -497,8 +567,8 @@ All new tables are in `public`, added with the milestone that first needs them.
 | `question_candidates` | extraction, spans, derived times, formulation, checks, review state | 2 |
 | `questions` | public id, lesson, current version, published and withdrawn times | 3 |
 | `question_versions` | question, origin candidate, text, times, reviewer or "automatic checks", timestamp | 3 |
-| `daily_question_pool` | question, optional occasion, approved_by | 3 |
-| `topics` | slug, Hebrew name, parent, order | 5 |
+| `daily_question_pool` | question, occasion (§9.6), approved_by | 3 |
+| `topics` | slug, Hebrew name, description, parent, order, image key | 5 |
 | `question_version_topics` | version, topic, is_primary | 5 |
 
 Rules:
@@ -582,11 +652,15 @@ review cost and check error rates measured, so the publication bar (D2) can be s
 
 1. Build the `site` views, role and backup change, and run the search test.
 2. Play pilot questions from every source kind in desktop and mobile browsers, with MP3s
-   streamed from their original hosts on a page of another origin (D6).
+   streamed from their original hosts on a page of another origin (D6). Record per host
+   whether it plays or falls back to a link.
 3. Build the availability pass.
+4. Open a published question by public id in the review screen, to act on error
+   reports from the website (D13).
+5. The question-of-the-day pool and its occasions (§9.6), filled from pilot questions.
 
-**Exit:** the four designed screens can be filled from the published data alone, topics
-excepted until M5. The site can be built against pilot data from here.
+**Exit:** every screen in §9.2 can be filled from the published data alone, with topics
+from a provisional list until M5. The site can be built against pilot data from here.
 
 ### M5: scale
 
@@ -595,9 +669,11 @@ excepted until M5. The site can be built against pilot data from here.
 2. Extraction on the launch subset first. Set a budget from M2's measured cost. One pass
    over the whole archive is about 61 million transcript characters of input.
 3. Review to the launch size, then continue by priority.
-4. Once enough questions exist, the topics stage (§7.1): propose the list, approve it,
-   assign and review.
-5. Incremental runs after each discover run. New episodes enter the review queue and are
+4. Once enough questions exist, and **before launch**, the topics stage (§7.1): propose
+   the list with descriptions, approve it, assign a primary subtopic to every published
+   question and review.
+5. Grow the question-of-the-day pool so that Shabbat and the coming holidays are covered.
+6. Incremental runs after each discover run. New episodes enter the review queue and are
    never published automatically.
 
 ## 13. Tests
@@ -645,7 +721,6 @@ Only what is worth protecting now:
 - `../pipelines/transcription-window-loss.md`: the end check is insufficient (§2.2).
 - `emess-radio-plan.md` findings: the two-host alias and the counterexample to "newest
   record wins".
-- In the documentation repo, for the product side: `content-processing-handoff.md`,
-  `decisions-and-open-questions.md` and `design/public-site/README.md` call Figma page 09
-  current, while the scope and `figma-links.md` say version 11. §9.2 has been checked
-  against version 11. The scope still names five rabbis (D1).
+- In the documentation repo the Figma version and the four rabbis were fixed on
+  2026-11-30. Remaining small inconsistencies are listed in
+  `../chatgpt/phase1-qa/open-questions.md` §5.
