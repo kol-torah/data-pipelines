@@ -21,12 +21,14 @@ uv run python -m data_pipelines.pipelines.audio.run --lesson 13 --stage diarize
 ```
 
 Every run starts with eligibility (stage 4), then runs the diarization pass, then the
-transcription pass (not built yet). Options:
+transcription pass. Options:
 
 | Option | Meaning |
 | --- | --- |
 | `--lesson ID` (repeatable), `--manifest PATH`, `--series SLUG` | which lessons; default every eligible one. Named lessons may be outside `[audio] series`, but are skipped if held, unavailable or without stored audio. |
-| `--stage diarize` | only that pass |
+| `--stage diarize\|transcribe` | only that pass |
+| `--config NAME` | transcribe with this configuration from `[audio.transcription_configs]` instead of `transcription_config` |
+| `--no-activate` | store transcripts inactive, leaving each lesson's active transcript alone: how configurations are compared |
 | `--limit N` | at most N lessons per pass |
 | `--order newest\|shortest` | newest broadcast first (default), or shortest file first |
 | `--retry-failed` | include lessons whose last attempt failed; otherwise they are left alone |
@@ -34,7 +36,9 @@ transcription pass (not built yet). Options:
 | `--quiet` | no line per lesson |
 
 **Resuming.** What is done is what has rows: a lesson needs diarization until it has an
-active diarization of its current file. An interrupted run loses at most the lesson in
+active diarization of its current file, and transcription with a configuration until it
+has a transcript of that configuration made from that file and that diarization (an
+active one, unless `--no-activate`). A new diarization makes its transcripts stale. An interrupted run loses at most the lesson in
 progress; run the same command again. Only one audio run can run at a time (a Postgres
 advisory lock); a second one exits at once.
 
@@ -87,3 +91,35 @@ the stored file. Stored in `diarizations.result`: the turns, one embedding per s
 (null where pyannote had no centroid), and the decoded length, which is also
 `stage_runs.audio_duration_ms` and is what the `short` hold uses once it exists. On the
 GB10 it runs at about 32× realtime: an hour of audio in under two minutes.
+
+## Stage 6: transcription
+
+For each lesson, from its active diarization:
+
+1. **Windows** (`processing/windows.py`): speech cut at pauses into windows of at most
+   25 s, plus windows over loud stretches diarization missed (`uncovered`).
+2. **Transcription** of every window with the configuration, in batches, each segment's
+   time offset by its window's start. Direction marks the model emits are removed.
+3. **Window checks** (`processing/transcript_checks.py`): broken timestamps, repetition
+   (a repeated n-gram or a held letter), a speech window with no text, and a word rate
+   out of range. The first three are retried with `fallback_config`, loaded only when
+   first needed; a retry that passes replaces the window's text. A window still bad is
+   kept and marked, never dropped. Word rate is only marked.
+4. **Clip checks**: five 12 s clips from the middle of random windows (the same ones on
+   every rerun of the same file), transcribed alone and found in the transcript by their
+   words. The offset is the median difference in time over the matched words.
+5. **Status**: `failed` if a clip is off by more than 3 s or not found; `flagged` if a
+   window is still marked; otherwise `passed`. Failing on the share of marked speech is
+   off until the pilot sets it.
+
+Thresholds are `CheckThresholds` (`[audio.checks]`). On the GB10 `turbo_greedy` runs at
+about 130× realtime: a 46-minute lesson in 20 s.
+
+To look at what was stored, `transcripts.result` is a `WindowedTranscript`: windows,
+segments (stable `index`, absolute times), `window_checks` and `clip_checks`.
+
+## Tests on the GPU
+
+`uv run pytest -m gpu` diarizes and transcribes lesson 1778 (2 min 20 s) end to end on
+the real models. Skipped by default.
+

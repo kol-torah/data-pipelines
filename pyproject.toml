@@ -44,6 +44,8 @@ venv = ".venv"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["gpu: loads real models on the GPU; run with -m gpu"]
+addopts = "-m 'not gpu'"
 
 [dependency-groups]
 dev = [

@@ -10,6 +10,7 @@ from pydantic_settings import (
     TomlConfigSettingsSource,
 )
 
+from data_pipelines.processing.transcript_checks import CheckThresholds
 from data_pipelines.processing.transcription_config import TranscriptionConfig
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -30,6 +31,8 @@ class AudioSettings(BaseModel):
     # Shorter lessons are held (`short`). Per-series overrides by slug.
     min_duration_s: float = 600
     series_min_duration_s: dict[str, float] = {}
+    # Integrity check thresholds, `[audio.checks]`; guesses until the pilot sets them.
+    checks: CheckThresholds = CheckThresholds()
 
     @model_validator(mode="after")
     def _names_exist(self) -> Self:

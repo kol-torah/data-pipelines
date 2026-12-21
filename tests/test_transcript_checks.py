@@ -1,0 +1,309 @@
+"""Transcript integrity checks and the windowed transcription flow
+(m1-transcripts-plan.md §5.4), without a model."""
+
+import numpy as np
+import pytest
+import torch
+
+from data_pipelines.processing.audio import SAMPLE_RATE, DecodedAudio, ms_to_samples
+from data_pipelines.processing.text import clean, words
+from data_pipelines.processing.transcript import CheckStatus, ClipCheck, WindowCheck, WindowedSegment
+from data_pipelines.processing.transcript_checks import (
+    CheckThresholds,
+    RawSegment,
+    choose_clip_points,
+    match_clip,
+    place_segments,
+    speech_ms,
+    transcript_status,
+    window_problems,
+)
+from data_pipelines.processing.transcription import transcribe_lesson
+from data_pipelines.processing.transcription_config import TranscriptionConfig
+from data_pipelines.processing.turns import DiarizationTurn
+from data_pipelines.processing.windows import Window
+
+T = CheckThresholds()
+SENTENCE = "השואל שואל אם מותר להדליק נרות חנוכה אחרי השקיעה ביום שישי"
+
+
+def window(start: int = 10_000, end: int = 30_000, source: str = "diarization") -> Window:
+    return Window(index=0, start_ms=start, end_ms=end, source=source, speakers=["A"])  # type: ignore[arg-type]
+
+
+def seg(start: int | None, end: int | None, text: str = SENTENCE) -> RawSegment:
+    return RawSegment(start, end, text)
+
+
+# ---- text ----
+
+
+def test_clean_removes_direction_marks() -> None:
+    assert clean("\u202bהפק נר,  אחד.\u202c") == "הפק נר, אחד."
+
+
+def test_words_normalise_points_geresh_and_punctuation() -> None:
+    assert words("\u202bשָׁלוֹם, ר׳ משה! צה״ל") == ["שלום", "ר", "משה", 'צה"ל']
+
+
+# ---- window checks ----
+
+
+def test_speech_counts_overlaps_once_and_stays_in_the_window() -> None:
+    turns = [DiarizationTurn(start_ms=5_000, end_ms=15_000, speaker="A"), DiarizationTurn(start_ms=12_000, end_ms=20_000, speaker="B")]
+    assert speech_ms(window(), turns) == 10_000
+    assert speech_ms(window(source="uncovered"), []) == 20_000
+
+
+def test_a_clean_window_has_no_problems() -> None:
+    segments = [seg(0, 4_000), seg(4_500, 9_000), seg(10_000, None)]
+    assert window_problems(window(), segments, 10_000, T) == []
+
+
+@pytest.mark.parametrize(
+    "segments",
+    [
+        [seg(0, 4_000), seg(None, 9_000), seg(10_000, 12_000)],  # missing time mid-window
+        [seg(0, 4_000), seg(3_000, 9_000)],  # going back
+        [seg(0, 4_000), seg(5_000, 4_500)],  # ends before it starts
+        [seg(0, 21_000)],  # past the window's end
+    ],
+)
+def test_broken_timestamps(segments: list[RawSegment]) -> None:
+    assert "timestamps" in window_problems(window(), segments, 10_000, T)
+
+
+def test_an_empty_speech_window_is_a_problem_but_an_empty_uncovered_one_is_not() -> None:
+    assert window_problems(window(), [], 10_000, T) == ["empty"]
+    assert window_problems(window(), [seg(0, 1_000, " ... ")], 10_000, T) == ["empty"]
+    assert window_problems(window(source="uncovered"), [], 20_000, T) == []
+
+
+def test_a_loop_is_repetition() -> None:
+    # Lesson 13, window 0.
+    loop = "אה, " * 25 + "תהיי יישובי טוב."
+    assert "repetition" in window_problems(window(), [seg(0, 8_300, loop)], 10_000, T)
+    phrase = "אני אומר לך " * 6
+    assert "repetition" in window_problems(window(), [seg(0, 8_000, phrase)], 10_000, T)
+
+
+def test_a_held_character_is_repetition() -> None:
+    # Lesson 13, window 77: one "word" over 19 s.
+    assert "repetition" in window_problems(window(), [seg(0, 19_000, "א" + "ה" * 200)], 19_000, T)
+
+
+def test_ordinary_repeats_are_not_repetition() -> None:
+    text = "כן כן כן, " + SENTENCE + " 1000000000 שקל"
+    assert window_problems(window(), [seg(0, 9_000, text)], 5_000, T) == []
+
+
+def test_word_rate_outside_the_range_is_marked() -> None:
+    assert window_problems(window(), [seg(0, 2_000, "כן")], 20_000, T) == ["word_rate"]  # 0.05 w/s
+    many = " ".join(f"מילה{i}" for i in range(140))
+    assert window_problems(window(), [seg(0, 19_000, many)], 20_000, T) == ["word_rate"]  # 7 w/s
+    # Too little speech to judge.
+    assert window_problems(window(), [seg(0, 1_000, "כן")], 2_000, T) == []
+    # Few words in an uncovered window are expected (music); too many are not.
+    uncovered = window(source="uncovered")
+    assert window_problems(uncovered, [seg(0, 2_000, "אין מה קרה")], 20_000, T) == []
+    assert window_problems(uncovered, [seg(0, 19_000, many)], 20_000, T) == ["word_rate"]
+
+
+# ---- placing segments ----
+
+
+def test_segments_are_offset_by_the_window_filled_and_clamped() -> None:
+    placed = place_segments(
+        window(),
+        [seg(None, 2_000, "א"), seg(3_000, None, "ב"), seg(6_000, None, "ג"), seg(8_000, 25_000, "ד"), seg(9_000, 9_500, "  ")],
+    )
+    assert placed == [
+        (10_000, 12_000, "א"),
+        (13_000, 16_000, "ב"),  # open end: the next segment's start
+        (16_000, 18_000, "ג"),
+        (18_000, 30_000, "ד"),  # clamped to the window
+    ]
+
+
+# ---- clips ----
+
+
+def _windows(n: int, length: int = 20_000) -> list[Window]:
+    return [Window(index=i, start_ms=i * length, end_ms=(i + 1) * length, source="diarization", speakers=["A"]) for i in range(n)]
+
+
+def test_clip_points_are_seeded_and_in_the_middle_of_windows() -> None:
+    windows = _windows(30)
+    points = choose_clip_points(windows, 600_000, seed=42, thresholds=T)
+    assert points == choose_clip_points(windows, 600_000, seed=42, thresholds=T)
+    assert points != choose_clip_points(windows, 600_000, seed=43, thresholds=T)
+    assert len(points) == 5 and points == sorted(points)
+    for at in points:
+        offset = at % 20_000
+        assert 5_000 <= offset <= 15_000
+
+
+def test_clip_points_avoid_uncovered_windows_and_the_end() -> None:
+    windows = _windows(3)
+    windows[0] = windows[0].model_copy(update={"source": "uncovered"})
+    points = choose_clip_points(windows, 60_000, seed=1, thresholds=T)
+    assert len(points) == 2
+    assert all(20_000 <= at <= 48_000 for at in points)
+
+
+def _script(shift_ms: int = 0) -> list[WindowedSegment]:
+    texts = [f"{SENTENCE} מספר {i}" for i in range(40)]
+    return [
+        WindowedSegment(index=i, window=i // 4, start_ms=i * 5_000 + shift_ms, end_ms=i * 5_000 + 4_500 + shift_ms, text=t)
+        for i, t in enumerate(texts)
+    ]
+
+
+def _clip_from(script: list[WindowedSegment], at: int) -> list[tuple[int, int, str]]:
+    return [(s.start_ms, s.end_ms, s.text) for s in script if s.start_ms >= at and s.end_ms <= at + 12_000]
+
+
+def test_a_clip_found_where_it_was_taken_matches() -> None:
+    script = _script()
+    check = match_clip(50_000, _clip_from(script, 50_000), script, T)
+    assert check.matched and check.expected_offset_ms == 0 and check.matched_share == 1.0
+
+
+def test_a_shifted_transcript_fails_the_clip() -> None:
+    # Lesson 13's long-form transcript was about 29.5 s early throughout.
+    audio_truth = _script()
+    stored = _script(shift_ms=-29_500)
+    check = match_clip(100_000, _clip_from(audio_truth, 100_000), stored, T)
+    assert not check.matched
+    assert check.expected_offset_ms == -29_500
+
+
+def test_a_clip_whose_words_arent_there_fails_without_an_offset() -> None:
+    clip = [(50_000, 60_000, "דברים אחרים לגמרי שלא נאמרו בשום מקום בתמלול הזה בכלל")]
+    check = match_clip(50_000, clip, _script(), T)
+    assert not check.matched and check.expected_offset_ms is None
+
+
+def test_a_clip_with_too_few_words_proves_nothing() -> None:
+    check = match_clip(50_000, [(50_000, 51_000, "כן")], _script(), T)
+    assert check.matched and check.expected_offset_ms is None and check.clip_words == 1
+
+
+# ---- status ----
+
+
+def test_status() -> None:
+    good_clip = ClipCheck(at_ms=0, expected_offset_ms=0, matched=True, clip_words=10, matched_share=1.0)
+    bad_clip = good_clip.model_copy(update={"matched": False})
+    resolved = WindowCheck(window=0, problem="empty", retried_with="fb", resolved=True)
+    unresolved = WindowCheck(window=1, problem="repetition", retried_with="fb", resolved=False)
+    speech = {0: 10_000, 1: 10_000, 2: 80_000}
+    assert transcript_status([resolved], [good_clip], speech, T) == CheckStatus.PASSED
+    assert transcript_status([unresolved], [good_clip], speech, T) == CheckStatus.FLAGGED
+    assert transcript_status([], [bad_clip], speech, T) == CheckStatus.FAILED
+    strict = T.model_copy(update={"max_unresolved_share": 0.05})
+    assert transcript_status([unresolved], [good_clip], speech, strict) == CheckStatus.FAILED
+    lenient = T.model_copy(update={"max_unresolved_share": 0.5})
+    assert transcript_status([unresolved], [good_clip], speech, lenient) == CheckStatus.FLAGGED
+
+
+# ---- the whole flow, with a fake model ----
+
+DURATION_MS = 200_000
+
+
+def position_audio() -> DecodedAudio:
+    """Each sample's value is its own position, so a fake transcriber can tell from a
+    clip's first sample where in the lesson the clip starts."""
+    n = ms_to_samples(DURATION_MS)
+    return DecodedAudio(waveform=(torch.arange(n, dtype=torch.float64) / n).to(torch.float32).unsqueeze(0))
+
+
+class FakeTranscriber:
+    """Answers from a script of absolute (start_ms, end_ms, text), relative to each
+    clip, the way Whisper reports times. Windows listed in `loops` come back as a loop."""
+
+    def __init__(self, script: list[tuple[int, int, str]], loops: set[int] = set()) -> None:
+        self.config = TranscriptionConfig(model_id="fake", beam_size=1)
+        self.device = "cpu"
+        self.script = script
+        self.loops = loops
+        self.calls = 0
+
+    def transcribe(self, clips: list[np.ndarray]) -> list[list[RawSegment]]:
+        self.calls += 1
+        n = ms_to_samples(DURATION_MS)
+        out = []
+        for c in clips:
+            start = round(round(float(c[0]) * n) * 1000 / SAMPLE_RATE)
+            end = start + round(len(c) * 1000 / SAMPLE_RATE)
+            if start in self.loops:
+                out.append([RawSegment(0, 8_000, "אה, " * 30)])
+                continue
+            out.append(
+                [RawSegment(s - start, e - start, t) for s, e, t in self.script if s >= start and e <= end]
+            )
+        return out
+
+
+def lesson_script() -> tuple[list[DiarizationTurn], list[tuple[int, int, str]]]:
+    turns, script = [], []
+    for i in range(36):
+        s = 1_000 + i * 5_400
+        turns.append(DiarizationTurn(start_ms=s, end_ms=s + 5_000, speaker="AB"[i // 6 % 2]))
+        script.append((s + 200, s + 4_800, f"{SENTENCE} מספר {i}"))
+    return turns, script
+
+
+def test_transcribe_lesson_puts_every_segment_at_its_true_time() -> None:
+    turns, script = lesson_script()
+    fallback = FakeTranscriber(script)
+    transcript = transcribe_lesson(
+        position_audio(),
+        turns,
+        config_name="primary",
+        transcriber=FakeTranscriber(script),  # type: ignore[arg-type]
+        fallback_name="fb",
+        fallback=lambda: fallback,  # type: ignore[arg-type, return-value]
+        thresholds=T,
+        seed=7,
+    )
+    assert [(s.start_ms, s.end_ms, s.text) for s in transcript.segments] == script
+    assert [s.index for s in transcript.segments] == list(range(len(script)))
+    assert transcript.window_checks == []
+    assert len(transcript.clip_checks) == 5
+    assert all(c.matched and c.expected_offset_ms is not None and abs(c.expected_offset_ms) < 500 for c in transcript.clip_checks)
+    assert fallback.calls == 0  # never loaded
+
+
+def test_a_looping_window_is_retried_with_the_fallback_and_replaced() -> None:
+    turns, script = lesson_script()
+    primary = FakeTranscriber(script)
+    first = transcribe_lesson(
+        position_audio(), turns, config_name="p", transcriber=primary,  # type: ignore[arg-type]
+        fallback_name="fb", fallback=lambda: primary, thresholds=T, seed=7,  # type: ignore[arg-type, return-value]
+    )
+    looping = first.windows[2].start_ms
+    transcript = transcribe_lesson(
+        position_audio(), turns, config_name="p",
+        transcriber=FakeTranscriber(script, loops={looping}),  # type: ignore[arg-type]
+        fallback_name="fb", fallback=lambda: FakeTranscriber(script),  # type: ignore[arg-type, return-value]
+        thresholds=T, seed=7,
+    )
+    assert transcript.window_checks == [WindowCheck(window=2, problem="repetition", retried_with="fb", resolved=True)]
+    assert [(s.start_ms, s.end_ms, s.text) for s in transcript.segments] == script
+
+
+def test_a_window_the_fallback_cant_fix_stays_marked() -> None:
+    turns, script = lesson_script()
+    first_window = 1_000 - 200
+    loops = {first_window}
+    transcript = transcribe_lesson(
+        position_audio(), turns, config_name="p",
+        transcriber=FakeTranscriber(script, loops=loops),  # type: ignore[arg-type]
+        fallback_name="fb", fallback=lambda: FakeTranscriber(script, loops=loops),  # type: ignore[arg-type, return-value]
+        thresholds=T, seed=7,
+    )
+    assert transcript.window_checks == [WindowCheck(window=0, problem="repetition", retried_with="fb", resolved=False)]
+    # Kept, marked, not dropped.
+    assert transcript.segments[0].text.startswith("אה,")

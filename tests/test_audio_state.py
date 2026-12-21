@@ -176,3 +176,83 @@ def test_manifest(tmp_path: Path) -> None:
     path = tmp_path / "m.toml"
     path.write_text('[[episode]]\nlesson = 1886\nreason = "long"\n\n[[episode]]\nlesson = 2210\nreason = "drift"\n')
     assert load_manifest(path).lesson_ids == [1886, 2210]
+
+
+# ---- transcription ----
+
+from data_pipelines.db import Transcript  # noqa: E402
+from data_pipelines.pipelines.audio.state import TranscriptionJob, needs_transcription, record_transcript  # noqa: E402
+from data_pipelines.processing.transcript import CheckStatus, WindowedTranscript  # noqa: E402
+from data_pipelines.processing.transcription_config import TranscriptionConfig  # noqa: E402
+
+
+def windowed(config_name: str = "turbo") -> WindowedTranscript:
+    return WindowedTranscript(
+        config_name=config_name,
+        config=TranscriptionConfig(model_id="m", beam_size=1),
+        windows=[],
+        segments=[],
+        window_checks=[],
+        clip_checks=[],
+        decoded_duration_ms=600_000,
+        elapsed_s=1.0,
+        device="cpu",
+    )
+
+
+def transcribe(db: Session, work: TranscriptionJob, config_name: str = "turbo", activate: bool = True) -> Transcript:
+    return record_transcript(db, work, windowed(config_name), CheckStatus.PASSED, ATTEMPT, activate=activate)
+
+
+def active_config(db: Session, lesson: Lesson) -> str | None:
+    return db.scalars(select(Transcript.config_name).where(Transcript.lesson_id == lesson.id, Transcript.is_active)).one_or_none()
+
+
+def test_transcription_needs_an_active_current_diarization(db: Session, catalogue: Catalogue) -> None:
+    lesson = catalogue.lesson(catalogue.series("s"))
+    assert needs_transcription(db, [job(db, lesson)], "turbo") == []
+    assert needs_transcription(db, [job(db, lesson)], "turbo", force=True) == []
+    diarization = record_diarization(db, job(db, lesson), output(), ATTEMPT)
+    [work] = needs_transcription(db, [job(db, lesson)], "turbo")
+    assert work.diarization_id == diarization.id
+
+
+def test_a_transcribed_lesson_no_longer_needs_it_until_rediarized(db: Session, catalogue: Catalogue) -> None:
+    lesson = catalogue.lesson(catalogue.series("s"))
+    record_diarization(db, job(db, lesson), output(), ATTEMPT)
+    [work] = needs_transcription(db, [job(db, lesson)], "turbo")
+    transcribe(db, work)
+    assert needs_transcription(db, [job(db, lesson)], "turbo") == []
+    assert len(needs_transcription(db, [job(db, lesson)], "turbo", force=True)) == 1
+    # Another configuration still needs it.
+    assert len(needs_transcription(db, [job(db, lesson)], "large")) == 1
+    # A new diarization makes the transcript stale.
+    record_diarization(db, job(db, lesson), output(), ATTEMPT)
+    assert len(needs_transcription(db, [job(db, lesson)], "turbo")) == 1
+
+
+def test_no_activate_never_changes_the_active_transcript(db: Session, catalogue: Catalogue) -> None:
+    lesson = catalogue.lesson(catalogue.series("s"))
+    record_diarization(db, job(db, lesson), output(), ATTEMPT)
+    [work] = needs_transcription(db, [job(db, lesson)], "turbo")
+    transcribe(db, work, "turbo")
+    [compare] = needs_transcription(db, [job(db, lesson)], "large", activate=False)
+    transcribe(db, compare, "large", activate=False)
+    assert active_config(db, lesson) == "turbo"
+    # Done for comparison: an inactive transcript of that configuration is enough.
+    assert needs_transcription(db, [job(db, lesson)], "large", activate=False) == []
+    # Activating a configuration makes a new, active row.
+    [chosen] = needs_transcription(db, [job(db, lesson)], "large")
+    transcribe(db, chosen, "large")
+    assert active_config(db, lesson) == "large"
+    assert len(db.scalars(select(Transcript).where(Transcript.lesson_id == lesson.id)).all()) == 3
+
+
+def test_a_failed_transcription_waits_for_retry_failed_per_configuration(db: Session, catalogue: Catalogue) -> None:
+    lesson = catalogue.lesson(catalogue.series("s"))
+    record_diarization(db, job(db, lesson), output(), ATTEMPT)
+    db.commit()
+    record_failure(db, lesson.id, Stage.TRANSCRIBE, "turbo", {}, ATTEMPT, None, "boom")
+    assert needs_transcription(db, [job(db, lesson)], "turbo") == []
+    assert len(needs_transcription(db, [job(db, lesson)], "turbo", retry_failed=True)) == 1
+    assert len(needs_transcription(db, [job(db, lesson)], "large")) == 1

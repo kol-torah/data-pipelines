@@ -490,7 +490,7 @@ Scores and spot-check results are exported to JSON beside it. No run ids.
 | 2 | **Done 2026-12-21.** Migration and models: `lesson_holds`, `stage_runs`, `diarizations`, `transcripts`; refusals in `reset_series.py` and the admin delete | – | S |
 | 3 | **Done 2026-12-21.** `[audio]` settings; eligibility with the automatic holds; holds CLI | 1, 2 | S |
 | 4 | **Done 2026-12-21.** `processing/diarization.py` (with embeddings and decoded duration) and the diarize pass | 2, 3 | M |
-| 5 | `processing/transcription.py`, the checks and the transcribe pass; run on lesson 13 and compare with its known shift | 1, 4 | L |
+| 5 | **Done 2026-12-21.** `processing/transcription.py`, the checks and the transcribe pass; run on lesson 13 and compare with its known shift | 1, 4 | L |
 | 6 | Pilot manifest proposed and confirmed; diarize and transcribe the pilot with `turbo_greedy`; measure speed | 5 | S |
 | 7 | Old lab removed (§7.1), after its lesson 13 fixture is exported and step 5 has used it; new lab: lesson view, spot-check page, side-by-side (§7.2–§7.4) | 5, 6 | L |
 | 8 | Gold excerpts corrected (Itay); scoring script; all configurations on the excerpts, then the prompt | 6 | M, plus Itay's time |
@@ -511,6 +511,29 @@ first changed nothing that matters. The shared operational loop (one lesson per 
 five consecutive failures abort, progress in audio seconds) is
 `pipelines/audio/passes.py`, for both passes. A failed attempt is a `stage_runs` row
 with the traceback; an attempt killed midway leaves nothing and is simply redone.
+
+Step 5 notes (2026-12-21).
+
+- **Lesson 13.** The windowed transcript is `flagged` (one marked window, the intro) and
+  its five clips are within 1.7 s. Against it, the old long-form transcript is 28.7–30.0 s
+  early in every 5-minute period of the 58: the known shift, measured, and gone. Lesson 13's
+  old lab diarization, long-form and windowed transcripts are fixtures in
+  `tests/fixtures/lesson13/` (§10), with a regression test that measures the shift.
+- **Speed.** `turbo_greedy` runs at 117–141× realtime on the GB10 including the checks,
+  so transcription costs about a quarter of diarization (33×). The five series come to
+  about 53 GPU-hours of diarization and 13 of transcription.
+- **What the checks found.** Lesson 13's intro (an uncovered window, likely a jingle) is a
+  loop of "אה," that the fallback doesn't fix either: kept and marked. Lesson 13 window 77
+  and lesson 5353 window 127 were loops fixed by the fallback. Window 77 was one held
+  letter over 19 s ("אהההה…"), which the n-gram rule can't see, so a held-letter rule was
+  added. Lesson 5391 showed that a low word rate in an uncovered window is normal (music
+  with stray words), so for uncovered windows only a rate too high counts.
+- **Changes from §5.4.** `WindowedTranscript` also stores `decoded_duration_ms`;
+  `ClipCheck` also stores `clip_words` and `matched_share`; a clip with under five words
+  proves nothing and passes. A segment starting more than 0.5 s before the previous one
+  ended counts as broken timestamps. `CheckStatus` lives in `processing/transcript.py`.
+- **Five lessons run end to end** (13, 5385, 5387, 5391, 5353): four `passed`, lesson 13
+  `flagged`, every clip within 1.7 s.
 
 ## 10. Tests
 
@@ -551,6 +574,12 @@ reachable. Nothing in the suite touches `kol_torah`.
   `START` rule (parent §5.6). If the pilot shows segments spanning two speakers often,
   word-level timestamps are the next step. That changes the transcript format, so it is
   better found in the pilot than after the backfill.
+- **Speech lost at a window's start.** In lesson 13 at 1562.5 s, the stored transcript
+  skipped a phrase at the start of window 67 ("הריבוב מגדים שצריך עיון") and stretched the
+  next segment's start back over it by about 2.6 s. The clip check saw it as a −1.6 s
+  offset, inside the 3 s limit. The pilot's ear check shows whether this is common; if it
+  is, more padding or overlapping windows are the candidates, and a check comparing a
+  window's first words with a clip across its start.
 - **The YouTube timeline.** Butbul's stored audio was downloaded from YouTube, so it
   should share the video's timeline. Step 6 compares the decoded duration with the
   video's duration for the pilot's Butbul episodes. A difference over 1 s is reported

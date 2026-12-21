@@ -29,6 +29,11 @@ fallback_config = "large_v3_beam5"
 # [audio.series_min_duration_s], by slug.
 min_duration_s = 600
 
+# Integrity check thresholds (processing/transcript_checks.py CheckThresholds): the
+# defaults there are guesses until the pilot sets them. Override here, e.g.
+# [audio.checks]
+# max_words_per_s = 5.5
+
 [audio.transcription_configs.turbo_greedy]
 model_id = "ivrit-ai/whisper-large-v3-turbo"
 beam_size = 1

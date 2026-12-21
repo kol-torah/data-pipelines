@@ -17,6 +17,10 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from data_pipelines.db.base import Base, TextEnum
 
+# Defined with the transcript it describes, so processing code needn't import the
+# database layer.
+from data_pipelines.processing.transcript import CheckStatus
+
 
 class Speaker(Base):
     """documents/database-schema.md §3.1. Was `rabbis` — renamed because the sources
@@ -425,14 +429,6 @@ class Diarization(Base):
 
     lesson: Mapped["Lesson"] = relationship()
     stage_run: Mapped["StageRun"] = relationship()
-
-
-class CheckStatus(StrEnum):
-    PASSED = "passed"
-    # Usable, with some windows marked.
-    FLAGGED = "flagged"
-    # Not usable.
-    FAILED = "failed"
 
 
 class Transcript(Base):
