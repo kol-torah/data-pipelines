@@ -491,7 +491,7 @@ Scores and spot-check results are exported to JSON beside it. No run ids.
 | 3 | **Done 2026-12-21.** `[audio]` settings; eligibility with the automatic holds; holds CLI | 1, 2 | S |
 | 4 | **Done 2026-12-21.** `processing/diarization.py` (with embeddings and decoded duration) and the diarize pass | 2, 3 | M |
 | 5 | **Done 2026-12-21.** `processing/transcription.py`, the checks and the transcribe pass; run on lesson 13 and compare with its known shift | 1, 4 | L |
-| 6 | Pilot manifest proposed and confirmed; diarize and transcribe the pilot with `turbo_greedy`; measure speed | 5 | S |
+| 6 | **Manifest confirmed 2026-12-21.** Pilot manifest proposed and confirmed; diarize and transcribe the pilot with `turbo_greedy`; measure speed | 5 | S |
 | 7 | Old lab removed (§7.1), after its lesson 13 fixture is exported and step 5 has used it; new lab: lesson view, spot-check page, side-by-side (§7.2–§7.4) | 5, 6 | L |
 | 8 | Gold excerpts corrected (Itay); scoring script; all configurations on the excerpts, then the prompt | 6 | M, plus Itay's time |
 | 9 | Chosen configuration over the whole pilot; 300-point ear check (Itay, about 2–3 hours); thresholds set from flags against what was heard; decision document | 7, 8 | M, plus Itay's time |
@@ -534,6 +534,21 @@ Step 5 notes (2026-12-21).
   ended counts as broken timestamps. `CheckStatus` lives in `processing/transcript.py`.
 - **Five lessons run end to end** (13, 5385, 5387, 5391, 5353): four `passed`, lesson 13
   `flagged`, every clip within 1.7 s.
+
+Step 6 notes (2026-12-21).
+
+- **The pilot** (`evaluation/qa/pilot.toml`, from `evaluation/qa/propose_pilot.py`,
+  confirmed by Itay): 30 episodes, 29.1 hours. Besides 1886 and 2210 it includes 1887
+  and 2191, whose long-form transcripts were 11.8 s and 15.2 s off. Lengths are classed
+  against each series' median rather than in thirds, because they cluster. Two of the
+  13 variable-bitrate קול חי files are in it (4271, 4880). Eliyahu's dates are all 2019,
+  probably the upload date, so only length varies there.
+- **Lesson 1847 is a silent file** (22 minutes of digital silence, 298 KB): held by hand
+  for re-download. Two guards came of it: a transcript with under 20 words per minute of
+  audio fails (`min_words_per_minute`; a Q&A lesson has about 100), and digital silence
+  is never taken for missed speech (`uncovered_floor_db`, −60 dBFS).
+- **Lesson 5385 is dated 2026-11-26 + one year** (the source's title says 27.11.27 for
+  27.11.26), and so is 3928 in another series: a discover date problem, not fixed here.
 
 ## 10. Tests
 

@@ -166,6 +166,11 @@ def test_no_turns_at_all_is_all_uncovered() -> None:
     assert all(w.end_ms - w.start_ms <= 25_400 for w in windows)
 
 
+def test_digital_silence_gets_no_windows() -> None:
+    energies = FrameEnergies(frame_ms=FRAME, db=np.full(600, -120.0))
+    assert make_windows([], energies, 60_000, WindowingParams()) == []
+
+
 def test_window_params_must_fit_whisper() -> None:
     with pytest.raises(ValidationError):
         WindowingParams(max_window_ms=29_800, pad_ms=200)

@@ -198,13 +198,15 @@ def test_status() -> None:
     resolved = WindowCheck(window=0, problem="empty", retried_with="fb", resolved=True)
     unresolved = WindowCheck(window=1, problem="repetition", retried_with="fb", resolved=False)
     speech = {0: 10_000, 1: 10_000, 2: 80_000}
-    assert transcript_status([resolved], [good_clip], speech, T) == CheckStatus.PASSED
-    assert transcript_status([unresolved], [good_clip], speech, T) == CheckStatus.FLAGGED
-    assert transcript_status([], [bad_clip], speech, T) == CheckStatus.FAILED
+    assert transcript_status([resolved], [good_clip], speech, T, words_per_min=100) == CheckStatus.PASSED
+    assert transcript_status([unresolved], [good_clip], speech, T, words_per_min=100) == CheckStatus.FLAGGED
+    assert transcript_status([], [bad_clip], speech, T, words_per_min=100) == CheckStatus.FAILED
     strict = T.model_copy(update={"max_unresolved_share": 0.05})
-    assert transcript_status([unresolved], [good_clip], speech, strict) == CheckStatus.FAILED
+    assert transcript_status([unresolved], [good_clip], speech, strict, words_per_min=100) == CheckStatus.FAILED
+    # A silent file (lesson 1847): no words, no clips, nothing marked, and still failed.
+    assert transcript_status([], [], {}, T, words_per_min=0) == CheckStatus.FAILED
     lenient = T.model_copy(update={"max_unresolved_share": 0.5})
-    assert transcript_status([unresolved], [good_clip], speech, lenient) == CheckStatus.FLAGGED
+    assert transcript_status([unresolved], [good_clip], speech, lenient, words_per_min=100) == CheckStatus.FLAGGED
 
 
 # ---- the whole flow, with a fake model ----
@@ -307,3 +309,15 @@ def test_a_window_the_fallback_cant_fix_stays_marked() -> None:
     assert transcript.window_checks == [WindowCheck(window=0, problem="repetition", retried_with="fb", resolved=False)]
     # Kept, marked, not dropped.
     assert transcript.segments[0].text.startswith("אה,")
+
+
+def test_a_silent_lesson_fails() -> None:
+    from data_pipelines.processing.transcription import status_of
+
+    silence = DecodedAudio(waveform=torch.zeros(1, ms_to_samples(120_000)))
+    transcript = transcribe_lesson(
+        silence, [], config_name="p", transcriber=FakeTranscriber([]),  # type: ignore[arg-type]
+        fallback_name="p", fallback=lambda: FakeTranscriber([]), thresholds=T, seed=1,  # type: ignore[arg-type, return-value]
+    )
+    assert transcript.windows == [] and transcript.segments == [] and transcript.clip_checks == []
+    assert status_of(transcript, [], T) == CheckStatus.FAILED

@@ -30,6 +30,7 @@ from data_pipelines.processing.transcript_checks import (
     speech_ms,
     transcript_status,
     window_problems,
+    words_per_minute,
 )
 from data_pipelines.processing.transcription_config import TranscriptionConfig
 from data_pipelines.processing.turns import DiarizationTurn
@@ -178,7 +179,8 @@ def transcribe_lesson(
 
 def status_of(transcript: WindowedTranscript, turns: list[DiarizationTurn], thresholds: CheckThresholds) -> CheckStatus:
     speech = {w.index: speech_ms(w, turns) for w in transcript.windows}
-    return transcript_status(transcript.window_checks, transcript.clip_checks, speech, thresholds)
+    rate = words_per_minute(transcript.segments, transcript.decoded_duration_ms)
+    return transcript_status(transcript.window_checks, transcript.clip_checks, speech, thresholds, words_per_min=rate)
 
 
 def _number(windows: list[Window], raw: list[list[RawSegment]]) -> list[WindowedSegment]:

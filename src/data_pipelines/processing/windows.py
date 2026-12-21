@@ -40,6 +40,9 @@ class WindowingParams(BaseModel):
     # A frame counts as speech if it is no more than this far below the median level of
     # the lesson's diarized speech.
     uncovered_margin_db: float = 15.0
+    # And never if it is quieter than this, whatever the lesson's level: on a silent file
+    # (lesson 1847) the "speech level" is silence itself.
+    uncovered_floor_db: float = -60.0
     # Speech frames separated by less than this are one stretch of missed speech.
     uncovered_join_ms: int = 1_000
     # A stretch with less speech than this is ignored (a click, a cough, a jingle hit).
@@ -104,7 +107,7 @@ def make_windows(
 ) -> list[Window]:
     regions = _regions(turns, duration_ms, params.merge_gap_ms)
     spans = [_Span(r.start_ms, r.end_ms, "diarization", r.turns) for r in _pack(regions, energies, params)]
-    threshold_db = _speech_level(energies, regions) - params.uncovered_margin_db
+    threshold_db = max(_speech_level(energies, regions) - params.uncovered_margin_db, params.uncovered_floor_db)
     uncovered = [
         _Span(r.start_ms, r.end_ms, "uncovered", ())
         for gap_start, gap_end in _gaps(spans, duration_ms)

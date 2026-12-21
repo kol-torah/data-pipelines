@@ -1,0 +1,158 @@
+# The M1 pilot (m1-transcripts-plan.md §8.1): six episodes per launch series.
+# Proposed by evaluation/qa/propose_pilot.py on 2026-12-21.
+# Confirmed by Itay on 2026-12-21.
+
+# r-butbul-halichot-olam
+[[episode]]
+lesson = 1886
+reason = "2020, 98 min (typical), opus; required by the plan"
+title = "פרשת ניצבים"
+
+[[episode]]
+lesson = 1887
+reason = "2020, 101 min (typical), opus; long-form transcript 11.8 s off"
+title = "פרשת כי תבוא"
+
+[[episode]]
+lesson = 1852
+reason = "2021, 50 min (short), opus; adds 2021, short length"
+title = "בהר בחוקתי"
+
+[[episode]]
+lesson = 1745
+reason = "2023, 106 min (typical), opus; adds 2023"
+title = "ערב שבת קודש נח"
+
+[[episode]]
+lesson = 1687
+reason = "2025, 102 min (typical), opus; adds 2025"
+title = "תזריע מצורע"
+
+[[episode]]
+lesson = 3945
+reason = "2026, 104 min (typical), aac; adds 2026, aac, AAC"
+title = "שמחת תורה"
+
+# r-butbul-sichat-hulin
+[[episode]]
+lesson = 2071
+reason = "2021, 43 min (typical), opus; adds 2021"
+title = "חיי שרה"
+
+[[episode]]
+lesson = 2042
+reason = "2022, 88 min (long), opus; adds 2022, long length"
+title = "דברים"
+
+[[episode]]
+lesson = 2020
+reason = "2023, 26 min (short), opus; adds 2023, short length, opus"
+title = "צו"
+
+[[episode]]
+lesson = 1958
+reason = "2024, 33 min (typical), opus; adds 2024"
+title = "ניצבים וילך"
+
+[[episode]]
+lesson = 1932
+reason = "2025, 43 min (typical), opus; adds 2025"
+title = "קרח"
+
+[[episode]]
+lesson = 5357
+reason = "2026, 40 min (typical), aac; adds 2026, typical length, aac, AAC"
+title = "ויצא"
+
+# r-eliyaho-q-a
+[[episode]]
+lesson = 2102
+reason = "2019, 39 min (short), mp3 11.025 kHz stereo 32 kb/s; adds short length"
+title = "ערב שבת פרשת עקב"
+
+[[episode]]
+lesson = 2122
+reason = "2019, 54 min (typical), mp3 11.025 kHz stereo 32 kb/s; fills the series' quota"
+title = "ערב שבת פרשת תרומה"
+
+[[episode]]
+lesson = 2131
+reason = "2019, 72 min (long), mp3 11.025 kHz stereo 32 kb/s; adds long length"
+title = "ערב חג הפסח"
+
+[[episode]]
+lesson = 2168
+reason = "2019, 58 min (typical), mp3 11.025 kHz stereo 32 kb/s; fills the series' quota"
+title = "ערב שבת פרשת כי תשא"
+
+[[episode]]
+lesson = 2191
+reason = "2019, 56 min (typical), mp3 11.025 kHz stereo 32 kb/s; long-form transcript 15.2 s off"
+title = "ערב שבת פרשת תרומה"
+
+[[episode]]
+lesson = 2210
+reason = "2019, 46 min (typical), mp3 44.1 kHz stereo 112 kb/s; required by the plan"
+title = "שיעור שלם הבנוי משאלות ותשובות בענייני חג הפסח"
+
+# r-avraham-yosef-shamor-vezachor
+[[episode]]
+lesson = 4192
+reason = "2014, 45 min (typical), mp3 22.05 kHz stereo 64 kb/s; adds 2014, mp3 22.05 kHz stereo 64 kb/s"
+title = "שמור וזכור – 14.02.14"
+
+[[episode]]
+lesson = 4271
+reason = "2015, 36 min (short), mp3 44.1 kHz stereo 170 kb/s VBR; adds 2015, short length, mp3 44.1 kHz stereo 170 kb/s VBR, VBR"
+title = "שמור וזכור – 18.09.15"
+
+[[episode]]
+lesson = 4441
+reason = "2020, 45 min (typical), mp3 44.1 kHz mono 64 kb/s; adds 2020, typical length, mp3 44.1 kHz mono 64 kb/s, mono"
+title = "שמור וזכור כ' טבת תש'פ – 17.01.20"
+
+[[episode]]
+lesson = 4521
+reason = "2021, 60 min (typical), mp3 44.1 kHz stereo 192 kb/s; adds 2021, mp3 44.1 kHz stereo 192 kb/s"
+title = "שמור וזכור הרב אברהם יוסף ט'ז מר חשון התשפ'ב – 22.10.21"
+
+[[episode]]
+lesson = 4580
+reason = "2023, 60 min (typical), mp3 48 kHz stereo 192 kb/s; adds 2023, mp3 48 kHz stereo 192 kb/s"
+title = "שמור וזכור הרב אברהם יוסף י'ג טבת התשפ'ג – 06.01.2023"
+
+[[episode]]
+lesson = 4683
+reason = "2025, 46 min (typical), mp3 44.1 kHz stereo 128 kb/s; adds 2025, mp3 44.1 kHz stereo 128 kb/s"
+title = "הרב אברהם יוסף – פרשת כי תצא 5.9.25"
+
+# r-chaim-eideles-derech-chaim
+[[episode]]
+lesson = 4795
+reason = "2013, 38 min (short), mp3 22.05 kHz stereo 64 kb/s; adds 2013, short length, mp3 22.05 kHz stereo 64 kb/s"
+title = "דרך חיים – 26.12.13"
+
+[[episode]]
+lesson = 4880
+reason = "2015, 60 min (long), mp3 44.1 kHz stereo 184 kb/s VBR; adds 2015, long length, mp3 44.1 kHz stereo 184 kb/s VBR, VBR"
+title = "דרך חיים – 24.12.15"
+
+[[episode]]
+lesson = 4994
+reason = "2019, 50 min (typical), mp3 44.1 kHz mono 64 kb/s; adds 2019, typical length, mp3 44.1 kHz mono 64 kb/s, mono"
+title = "דרך חיים כ'א אדר ב' תשע'ט – 28.03.19"
+
+[[episode]]
+lesson = 5083
+reason = "2021, 60 min (long), mp3 44.1 kHz stereo 192 kb/s; adds 2021, mp3 44.1 kHz stereo 192 kb/s"
+title = "דרך חיים ה' ניסן תשפ'א – 18.03.21"
+
+[[episode]]
+lesson = 5225
+reason = "2024, 37 min (short), mp3 48 kHz stereo 192 kb/s; adds 2024, mp3 48 kHz stereo 192 kb/s"
+title = "דרך חיים עם הגאון הרב חיים איידלס – א' אייר תשפ'ד – 09.05.24"
+
+[[episode]]
+lesson = 5280
+reason = "2026, 47 min (typical), mp3 44.1 kHz stereo 128 kb/s; adds 2026, mp3 44.1 kHz stereo 128 kb/s"
+title = "דרך חיים – 22.01.26"

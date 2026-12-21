@@ -48,6 +48,9 @@ class CheckThresholds(BaseModel):
     clip_min_match_share: float = 0.5
     # Fewer words than this and a clip proves nothing either way.
     clip_min_words: int = 5
+    # Fail a transcript with fewer words than this per minute of audio. A Q&A lesson has
+    # about 100 (lesson 13: 105); a silent or broken file has none (lesson 1847).
+    min_words_per_minute: float = 20.0
     # Fail a transcript when more than this share of its speech is in unresolved
     # windows. None until the pilot sets it: unresolved windows only flag.
     max_unresolved_share: float | None = None
@@ -219,12 +222,20 @@ def match_clip(
     )
 
 
+def words_per_minute(segments: list[WindowedSegment], duration_ms: int) -> float:
+    return sum(len(words(s.text)) for s in segments) / max(duration_ms / 60_000, 1e-9)
+
+
 def transcript_status(
     window_checks: list[WindowCheck],
     clip_checks: list[ClipCheck],
     speech_by_window: dict[int, int],
     thresholds: CheckThresholds,
+    *,
+    words_per_min: float,
 ) -> CheckStatus:
+    if words_per_min < thresholds.min_words_per_minute:
+        return CheckStatus.FAILED
     if any(not c.matched for c in clip_checks):
         return CheckStatus.FAILED
     unresolved = {c.window for c in window_checks if not c.resolved}
