@@ -1,7 +1,8 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Self
 
-from pydantic import SecretStr, field_validator
+from pydantic import BaseModel, SecretStr, field_validator, model_validator
 from pydantic_settings import (
     BaseSettings,
     PydanticBaseSettingsSource,
@@ -9,7 +10,39 @@ from pydantic_settings import (
     TomlConfigSettingsSource,
 )
 
+from data_pipelines.processing.transcription_config import TranscriptionConfig
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+class AudioSettings(BaseModel):
+    """`[audio]` in config.toml: the audio stages 4–6 (m1-transcripts-plan.md §6)."""
+
+    # The series the audio stages run on. An explicit list, so a new series doesn't
+    # enter by accident.
+    series: list[str]
+    diarization_model: str
+    # Names of entries in transcription_configs: the one whose transcripts are
+    # activated, and the one a failing window is retried with.
+    transcription_config: str
+    fallback_config: str
+    transcription_configs: dict[str, TranscriptionConfig]
+    # Shorter lessons are held (`short`). Per-series overrides by slug.
+    min_duration_s: float = 600
+    series_min_duration_s: dict[str, float] = {}
+
+    @model_validator(mode="after")
+    def _names_exist(self) -> Self:
+        for name in (self.transcription_config, self.fallback_config):
+            if name not in self.transcription_configs:
+                raise ValueError(f"[audio] names transcription config {name!r}, which isn't defined")
+        unknown = set(self.series_min_duration_s) - set(self.series)
+        if unknown:
+            raise ValueError(f"[audio] series_min_duration_s names series not in [audio] series: {sorted(unknown)}")
+        return self
+
+    def min_duration_for(self, series_slug: str) -> float:
+        return self.series_min_duration_s.get(series_slug, self.min_duration_s)
 
 
 class Settings(BaseSettings):
@@ -44,6 +77,8 @@ class Settings(BaseSettings):
     # Required for diarization — pyannote.audio 4.x unconditionally loads a gated
     # component at pipeline init regardless of clustering method (design.md §3).
     hf_token: SecretStr
+
+    audio: AudioSettings
 
     @field_validator("local_cache_dir")
     @classmethod

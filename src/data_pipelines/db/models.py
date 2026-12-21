@@ -8,7 +8,6 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
-    Text,
     UniqueConstraint,
     func,
     text,
@@ -16,7 +15,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from data_pipelines.db.base import Base
+from data_pipelines.db.base import Base, TextEnum
 
 
 class Speaker(Base):
@@ -282,7 +281,7 @@ class LessonUnavailability(Base):
     )
 
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"), primary_key=True)
-    reason: Mapped[UnavailabilityReason] = mapped_column(Text)
+    reason: Mapped[UnavailabilityReason] = mapped_column(TextEnum(UnavailabilityReason))
     # For SOURCE_URL_REUSED, the lesson that now owns the URL.
     superseded_by_id: Mapped[int | None] = mapped_column(ForeignKey("lessons.id"))
     detected_at: Mapped[datetime] = mapped_column(server_default=func.now())
@@ -342,9 +341,9 @@ class LessonHold(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"), index=True)
-    reason: Mapped[HoldReason] = mapped_column(Text)
+    reason: Mapped[HoldReason] = mapped_column(TextEnum(HoldReason))
     note: Mapped[str | None]
-    source: Mapped[HoldSource] = mapped_column(Text)
+    source: Mapped[HoldSource] = mapped_column(TextEnum(HoldSource))
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     # Who: "eligibility" for automatic holds, a person's name for manual ones.
     created_by: Mapped[str]
@@ -378,10 +377,10 @@ class StageRun(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"))
-    stage: Mapped[Stage] = mapped_column(Text)
+    stage: Mapped[Stage] = mapped_column(TextEnum(Stage))
     # The named transcription configuration; null for stages that have none (diarize).
     config_name: Mapped[str | None]
-    status: Mapped[StageRunStatus] = mapped_column(Text)
+    status: Mapped[StageRunStatus] = mapped_column(TextEnum(StageRunStatus))
     # dict[str, Any]: the stage's own typed params model (DiarizationParams,
     # TranscriptionConfig, ...) dumped whole. Which one depends on `stage`, so the
     # column is opaque here; the stage validates it back into its model.
@@ -464,7 +463,7 @@ class Transcript(Base):
     params: Mapped[dict[str, Any]] = mapped_column(JSONB)
     # dict[str, Any]: WindowedTranscript dumped whole (processing/transcription.py).
     result: Mapped[dict[str, Any]] = mapped_column(JSONB)
-    check_status: Mapped[CheckStatus] = mapped_column(Text)
+    check_status: Mapped[CheckStatus] = mapped_column(TextEnum(CheckStatus))
     is_active: Mapped[bool] = mapped_column(Boolean)
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 

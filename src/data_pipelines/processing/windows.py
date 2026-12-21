@@ -14,7 +14,7 @@ from typing import Literal, Self
 import numpy as np
 from pydantic import BaseModel, model_validator
 
-from data_pipelines.processing.audio import FrameEnergies
+from data_pipelines.processing.frames import FrameEnergies
 from data_pipelines.processing.turns import DiarizationTurn
 
 # Whisper's input length. A padded window must fit in it.

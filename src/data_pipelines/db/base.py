@@ -1,7 +1,9 @@
 from datetime import datetime
+from enum import StrEnum
 
-from sqlalchemy import BigInteger, DateTime, MetaData, Text
+from sqlalchemy import BigInteger, DateTime, Dialect, MetaData, Text
 from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.types import TypeDecorator
 
 # Deterministic constraint names, so Alembic autogenerate produces stable, diffable
 # migrations instead of driver-assigned names like "postgres_id_fkey1".
@@ -24,3 +26,24 @@ class Base(DeclarativeBase):
         datetime: DateTime(timezone=True),
         int: BigInteger,
     }
+
+
+class TextEnum[E: StrEnum](TypeDecorator[E]):
+    """A StrEnum stored as plain text. Loaded values come back as the enum, not as str,
+    so `Mapped[SomeEnum]` is true. The vocabulary is enforced in the database by a check
+    constraint (models._in_enum), not by a Postgres enum type: adding a value is then a
+    constraint change, not an ALTER TYPE."""
+
+    impl = Text
+    cache_ok = True
+
+    def __init__(self, enum_type: type[E]) -> None:
+        super().__init__()
+        self.enum_type = enum_type
+
+    def process_bind_param(self, value: E | str | None, dialect: Dialect) -> str | None:
+        # Not validated here, so the check constraint stays what rejects a bad value.
+        return None if value is None else str(value)
+
+    def process_result_value(self, value: str | None, dialect: Dialect) -> E | None:
+        return None if value is None else self.enum_type(value)

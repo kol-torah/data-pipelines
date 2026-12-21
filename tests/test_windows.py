@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from pydantic import ValidationError
 
-from data_pipelines.processing.audio import FrameEnergies
+from data_pipelines.processing.frames import FrameEnergies
 from data_pipelines.processing.turns import DiarizationTurn
 from data_pipelines.processing.windows import WindowingParams, make_windows
 

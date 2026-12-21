@@ -15,6 +15,8 @@ import torch
 # so pyright reads it as private.
 from torchcodec.decoders import AudioDecoder  # type: ignore[attr-defined]
 
+from data_pipelines.processing.frames import FrameEnergies
+
 SAMPLE_RATE = 16_000
 
 # Frame length for energy measurements: splitting long regions and finding speech that
@@ -37,19 +39,6 @@ class DecodedAudio:
     @property
     def duration_ms(self) -> int:
         return samples_to_ms(self.sample_count)
-
-
-@dataclass(frozen=True)
-class FrameEnergies:
-    """RMS level of consecutive frames, in dB relative to full scale. Frame `i` covers
-    `[i * frame_ms, (i + 1) * frame_ms)`; a last partial frame is measured over what
-    there is."""
-
-    frame_ms: int
-    db: np.ndarray  # 1-D float64
-
-    def __len__(self) -> int:
-        return len(self.db)
 
 
 def samples_to_ms(samples: int) -> int:

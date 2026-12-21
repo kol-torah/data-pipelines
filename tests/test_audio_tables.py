@@ -143,6 +143,15 @@ def test_check_constraints_reject_unknown_values(db: Session, catalogue: Catalog
             stage_run(db, lesson, status="maybe")  # type: ignore[arg-type]
 
 
+def test_enum_columns_load_as_enums(db: Session, catalogue: Catalogue) -> None:
+    lesson = catalogue.lesson(catalogue.series("s"))
+    hold(db, lesson, HoldReason.SHORT)
+    db.expire_all()
+    loaded = db.scalars(select(LessonHold)).one()
+    assert type(loaded.reason) is HoldReason
+    assert type(loaded.source) is HoldSource
+
+
 def test_reset_refuses_a_series_with_a_diarized_lesson(db: Session, catalogue: Catalogue) -> None:
     series = catalogue.series("s")
     catalogue.lesson(series)

@@ -120,6 +120,16 @@ uv run python -m data_pipelines.pipelines.audio.holds resolve 4626 --note "liste
 uv run python -m data_pipelines.pipelines.audio.holds list [--open]
 ```
 
+Holds are created only when the lesson never had one for that reason, so a resolved
+hold stays resolved. Eligibility never resolves a hold itself: an open automatic hold
+whose cause is gone (a file re-downloaded, say) is reported as stale for a person to
+resolve. Resolving it automatically would make it impossible to tell later whether a
+person or the code decided. Duplicates are looked for across the whole catalogue, but
+only lessons of the five series are held. Lessons marked unavailable are left out of the
+`shared_url` comparison, since a lesson superseded by a reused URL shares it with its
+successor by definition. A dry run on 2026-12-21 found exactly the cases in the table
+above: 1,804 lessons selected, 12 held, 1,792 eligible.
+
 Report, not block: lessons with no stored audio (5 in the five series on 2026-12-21)
 are printed in the summary.
 
@@ -340,25 +350,30 @@ Operation, carried over from `audio-pipeline-plan.md` §3–§5:
 series = ["r-butbul-halichot-olam", "r-butbul-sichat-hulin", "r-eliyaho-q-a",
           "r-avraham-yosef-shamor-vezachor", "r-chaim-eideles-derech-chaim"]
 diarization_model = "ivrit-ai/pyannote-speaker-diarization-3.1"
-transcription = "turbo_greedy"           # the configuration that is activated
-fallback = "large_v3_beam5"
-min_duration_s = 600
+transcription_config = "turbo_greedy"    # the configuration that is activated
+fallback_config = "large_v3_beam5"
+min_duration_s = 600                     # per-series overrides in [audio.series_min_duration_s]
 
-[audio.transcription.turbo_greedy]
+[audio.transcription_configs.turbo_greedy]
 model_id = "ivrit-ai/whisper-large-v3-turbo"
 beam_size = 1
+# windowing parameters (§5.3) default; override in [audio.transcription_configs.<name>.windowing]
 
-[audio.transcription.turbo_beam5]
+[audio.transcription_configs.turbo_beam5]
 model_id = "ivrit-ai/whisper-large-v3-turbo"
 beam_size = 5
 
-[audio.transcription.large_v3_beam5]
+[audio.transcription_configs.large_v3_beam5]
 model_id = "ivrit-ai/whisper-large-v3"
 beam_size = 5
 ```
 
-The values for `transcription` and `fallback` above are placeholders until the decision
-in §8. Loaded into typed `AudioSettings` on `Settings`.
+The values for `transcription_config` and `fallback_config` above are placeholders until
+the decision in §8. Loaded into typed `AudioSettings` on `Settings`; the names must exist
+in `transcription_configs`. (The first draft used `transcription` both as a key and as a
+table, which TOML doesn't allow.) `TranscriptionConfig` lives in
+`processing/transcription_config.py`, and the windowing parameters are one nested
+`WindowingParams` rather than three flat fields.
 
 ## 7. The lab
 
@@ -473,7 +488,7 @@ Scores and spot-check results are exported to JSON beside it. No run ids.
 | --- | --- | --- | --- |
 | 1 | **Done 2026-12-21.** `processing/audio.py`, `windows.py`, `urls.py` with unit tests: long regions, gaps, overlaps, speaker-change preference, padding, uncovered speech, URL aliases | – | M |
 | 2 | **Done 2026-12-21.** Migration and models: `lesson_holds`, `stage_runs`, `diarizations`, `transcripts`; refusals in `reset_series.py` and the admin delete | – | S |
-| 3 | `[audio]` settings; eligibility with the automatic holds; holds CLI | 1, 2 | S |
+| 3 | **Done 2026-12-21.** `[audio]` settings; eligibility with the automatic holds; holds CLI | 1, 2 | S |
 | 4 | `processing/diarization.py` (with embeddings and decoded duration) and the diarize pass | 2, 3 | M |
 | 5 | `processing/transcription.py`, the checks and the transcribe pass; run on lesson 13 and compare with its known shift | 1, 4 | L |
 | 6 | Pilot manifest proposed and confirmed; diarize and transcribe the pilot with `turbo_greedy`; measure speed | 5 | S |

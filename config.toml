@@ -9,3 +9,34 @@ aws_user_name = "kol-torah-ingestion"
 # Download-staging area and post-store local cache (database-schema.md §4.2).
 # Relative to the repo root; gitignored the same way data/postgres is.
 local_cache_dir = "data/audio-cache"
+
+# Audio stages 4–6: eligibility, diarization, transcription
+# (documents/plans/m1-transcripts-plan.md §6).
+[audio]
+series = [
+    "r-butbul-halichot-olam",
+    "r-butbul-sichat-hulin",
+    "r-eliyaho-q-a",
+    "r-avraham-yosef-shamor-vezachor",
+    "r-chaim-eideles-derech-chaim",
+]
+diarization_model = "ivrit-ai/pyannote-speaker-diarization-3.1"
+# The configuration whose transcripts are activated, and the one a failing window is
+# retried with. Placeholders until the decision of the plan's §8.
+transcription_config = "turbo_greedy"
+fallback_config = "large_v3_beam5"
+# Shorter lessons are held as `short`. Per-series overrides go in
+# [audio.series_min_duration_s], by slug.
+min_duration_s = 600
+
+[audio.transcription_configs.turbo_greedy]
+model_id = "ivrit-ai/whisper-large-v3-turbo"
+beam_size = 1
+
+[audio.transcription_configs.turbo_beam5]
+model_id = "ivrit-ai/whisper-large-v3-turbo"
+beam_size = 5
+
+[audio.transcription_configs.large_v3_beam5]
+model_id = "ivrit-ai/whisper-large-v3"
+beam_size = 5
