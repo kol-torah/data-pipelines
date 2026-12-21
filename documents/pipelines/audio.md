@@ -11,6 +11,39 @@ transcription configurations, which one is activated (`transcription_config`) an
 one failing windows are retried with (`fallback_config`), and the minimum length below
 which a lesson is held.
 
+## Running
+
+```
+uv run python -m data_pipelines.pipelines.audio.run                       # everything eligible
+uv run python -m data_pipelines.pipelines.audio.run --manifest evaluation/qa/pilot.toml
+uv run python -m data_pipelines.pipelines.audio.run --series r-eliyaho-q-a --limit 5
+uv run python -m data_pipelines.pipelines.audio.run --lesson 13 --stage diarize
+```
+
+Every run starts with eligibility (stage 4), then runs the diarization pass, then the
+transcription pass (not built yet). Options:
+
+| Option | Meaning |
+| --- | --- |
+| `--lesson ID` (repeatable), `--manifest PATH`, `--series SLUG` | which lessons; default every eligible one. Named lessons may be outside `[audio] series`, but are skipped if held, unavailable or without stored audio. |
+| `--stage diarize` | only that pass |
+| `--limit N` | at most N lessons per pass |
+| `--order newest\|shortest` | newest broadcast first (default), or shortest file first |
+| `--retry-failed` | include lessons whose last attempt failed; otherwise they are left alone |
+| `--force` | a new row even where a current one exists (the old one is kept, inactive) |
+| `--quiet` | no line per lesson |
+
+**Resuming.** What is done is what has rows: a lesson needs diarization until it has an
+active diarization of its current file. An interrupted run loses at most the lesson in
+progress; run the same command again. Only one audio run can run at a time (a Postgres
+advisory lock); a second one exits at once.
+
+**Failures** are recorded in `stage_runs` with the traceback and the pass goes on. Five
+in a row stop the run, with a non-zero exit, since that is the GPU, the disk or the code
+rather than one bad file. Failed lessons are retried only with `--retry-failed`.
+
+A file missing from the local cache is fetched from the bucket first.
+
 ## Stage 4: eligibility
 
 ```
@@ -46,3 +79,11 @@ uv run python -m data_pipelines.pipelines.audio.holds resolve 4626 --note "liste
 An open hold keeps a lesson out of diarization and transcription. `resolve` resolves all
 of a lesson's open holds, or only `--reason`'s. Manual reasons: `wrong_recording`,
 `substitute_rabbi`, `not_qa`, `other` (the automatic ones can be added by hand too).
+
+## Stage 5: diarization
+
+ivrit.ai's pyannote fine-tune (`[audio] diarization_model`), on the 16 kHz mono decode of
+the stored file. Stored in `diarizations.result`: the turns, one embedding per speaker
+(null where pyannote had no centroid), and the decoded length, which is also
+`stage_runs.audio_duration_ms` and is what the `short` hold uses once it exists. On the
+GB10 it runs at about 32× realtime: an hour of audio in under two minutes.

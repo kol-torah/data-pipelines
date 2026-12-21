@@ -489,7 +489,7 @@ Scores and spot-check results are exported to JSON beside it. No run ids.
 | 1 | **Done 2026-12-21.** `processing/audio.py`, `windows.py`, `urls.py` with unit tests: long regions, gaps, overlaps, speaker-change preference, padding, uncovered speech, URL aliases | – | M |
 | 2 | **Done 2026-12-21.** Migration and models: `lesson_holds`, `stage_runs`, `diarizations`, `transcripts`; refusals in `reset_series.py` and the admin delete | – | S |
 | 3 | **Done 2026-12-21.** `[audio]` settings; eligibility with the automatic holds; holds CLI | 1, 2 | S |
-| 4 | `processing/diarization.py` (with embeddings and decoded duration) and the diarize pass | 2, 3 | M |
+| 4 | **Done 2026-12-21.** `processing/diarization.py` (with embeddings and decoded duration) and the diarize pass | 2, 3 | M |
 | 5 | `processing/transcription.py`, the checks and the transcribe pass; run on lesson 13 and compare with its known shift | 1, 4 | L |
 | 6 | Pilot manifest proposed and confirmed; diarize and transcribe the pilot with `turbo_greedy`; measure speed | 5 | S |
 | 7 | Old lab removed (§7.1), after its lesson 13 fixture is exported and step 5 has used it; new lab: lesson view, spot-check page, side-by-side (§7.2–§7.4) | 5, 6 | L |
@@ -501,6 +501,16 @@ Scores and spot-check results are exported to JSON beside it. No run ids.
 Steps 1–2 can be built in parallel. If the exit criteria fail in step 9, the cause decides
 what happens next: a packing or check bug is fixed and the pilot rerun; a model problem
 goes back to step 8.
+
+Step 4 notes (2026-12-21). Diarization runs at 31–33× realtime on the GB10 (lessons
+1708, 2183, 13), faster than the 21× the pilot estimate in §8.1 assumed: about 53 GPU-hours
+for the five series. Lesson 13's new diarization matches the old lab's closely (1,448
+turns against 1,393, the same seven speakers with the same shares of speech; half the
+lab's turn starts are matched exactly and 90% within 34 ms), so decoding at 16 kHz
+first changed nothing that matters. The shared operational loop (one lesson per commit,
+five consecutive failures abort, progress in audio seconds) is
+`pipelines/audio/passes.py`, for both passes. A failed attempt is a `stage_runs` row
+with the traceback; an attempt killed midway leaves nothing and is simply redone.
 
 ## 10. Tests
 
