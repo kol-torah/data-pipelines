@@ -306,6 +306,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/pipeline/lessons/{lesson_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Lesson View */
+        get: operations["get_lesson_view_api_pipeline_lessons__lesson_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pipeline/manifests/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Manifest */
+        get: operations["get_manifest_api_pipeline_manifests__name__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -340,6 +374,61 @@ export interface components {
          * @enum {string}
          */
         CacheStatus: "not_stored" | "stored" | "cached";
+        /**
+         * CheckStatus
+         * @description `transcripts.check_status`.
+         * @enum {string}
+         */
+        CheckStatus: "passed" | "flagged" | "failed";
+        /**
+         * ClipCheck
+         * @description A 12 s clip from the middle of a window, transcribed alone and found in the
+         *     transcript: where its words are in the transcript, against where they are in the
+         *     audio.
+         */
+        ClipCheck: {
+            /** At Ms */
+            at_ms: number;
+            /** Expected Offset Ms */
+            expected_offset_ms: number | null;
+            /** Matched */
+            matched: boolean;
+            /** Clip Words */
+            clip_words: number;
+            /** Matched Share */
+            matched_share: number;
+        };
+        /** DiarizationRead */
+        DiarizationRead: {
+            /** Id */
+            id: number;
+            /** Model Id */
+            model_id: string;
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Decoded Duration Ms */
+            decoded_duration_ms: number;
+            /** Elapsed S */
+            elapsed_s: number;
+            /** Turns */
+            turns: components["schemas"]["DiarizationTurn"][];
+            /** Speakers */
+            speakers: components["schemas"]["SpeakerShare"][];
+        };
+        /** DiarizationTurn */
+        DiarizationTurn: {
+            /** Start Ms */
+            start_ms: number;
+            /** End Ms */
+            end_ms: number;
+            /** Speaker */
+            speaker: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -350,6 +439,26 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** HoldRead */
+        HoldRead: {
+            /** Id */
+            id: number;
+            reason: components["schemas"]["HoldReason"];
+            /** Note */
+            note: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Resolved At */
+            resolved_at: string | null;
+        };
+        /**
+         * HoldReason
+         * @enum {string}
+         */
+        HoldReason: "shared_audio" | "shared_url" | "short" | "wrong_recording" | "substitute_rabbi" | "not_qa" | "other";
         /** JobCreate */
         JobCreate: {
             /** Lesson Id */
@@ -486,6 +595,29 @@ export interface components {
             recorded_at: string | null;
             cache_status: components["schemas"]["CacheStatus"];
         };
+        /** LessonPipelineView */
+        LessonPipelineView: {
+            /** Lesson Id */
+            lesson_id: number;
+            /** Title He */
+            title_he: string | null;
+            /** Series Slug */
+            series_slug: string;
+            /** Series Name He */
+            series_name_he: string;
+            /** Url */
+            url: string;
+            /** Date */
+            date: string | null;
+            /** Audio Cached */
+            audio_cached: boolean;
+            /** Holds */
+            holds: components["schemas"]["HoldRead"][];
+            diarization: components["schemas"]["DiarizationRead"] | null;
+            /** Transcripts */
+            transcripts: components["schemas"]["TranscriptSummary"][];
+            transcript: components["schemas"]["TranscriptRead"] | null;
+        };
         /**
          * LessonRead
          * @description Built explicitly (not from_attributes) — status is computed by
@@ -532,6 +664,38 @@ export interface components {
             name_he: string;
             /** Name En */
             name_en: string;
+        };
+        /** ManifestRow */
+        ManifestRow: {
+            /** Lesson Id */
+            lesson_id: number;
+            /** Reason */
+            reason: string;
+            /** Title He */
+            title_he: string | null;
+            /** Series Slug */
+            series_slug: string;
+            /** Series Name He */
+            series_name_he: string;
+            /** Duration Ms */
+            duration_ms: number | null;
+            /** Speakers */
+            speakers: number | null;
+            transcript_status: components["schemas"]["CheckStatus"] | null;
+            /** Config Name */
+            config_name: string | null;
+            /** Segments */
+            segments: number | null;
+            /** Unresolved Windows */
+            unresolved_windows: number | null;
+            /** Unresolved Speech Ms */
+            unresolved_speech_ms: number | null;
+            /** Worst Clip Offset Ms */
+            worst_clip_offset_ms: number | null;
+            /** Unmatched Clips */
+            unmatched_clips: number | null;
+            /** Open Holds */
+            open_holds: components["schemas"]["HoldReason"][];
         };
         /** MergeParams */
         MergeParams: {
@@ -591,6 +755,25 @@ export interface components {
         ResetResult: {
             /** Deleted Count */
             deleted_count: number;
+        };
+        /** SegmentRead */
+        SegmentRead: {
+            /** Index */
+            index: number;
+            /** Window */
+            window: number;
+            /** Start Ms */
+            start_ms: number;
+            /** End Ms */
+            end_ms: number;
+            /** Text */
+            text: string;
+            /** Speaker */
+            speaker: string | null;
+            /** Problems */
+            problems: ("timestamps" | "repetition" | "empty" | "word_rate")[];
+            /** From Fallback */
+            from_fallback: boolean;
         };
         /**
          * SeriesRead
@@ -680,6 +863,17 @@ export interface components {
          * @enum {string}
          */
         SpeakerRole: "host" | "other";
+        /** SpeakerShare */
+        SpeakerShare: {
+            /** Speaker */
+            speaker: string;
+            /** Speech Ms */
+            speech_ms: number;
+            /** Share */
+            share: number;
+            /** Turns */
+            turns: number;
+        };
         /**
          * SpeakerSummary
          * @description One per distinct diarization label — the label → role mapping the UI needs,
@@ -705,6 +899,56 @@ export interface components {
             /** Slug */
             slug: string;
         };
+        /** TranscriptRead */
+        TranscriptRead: {
+            /** Id */
+            id: number;
+            /** Config Name */
+            config_name: string;
+            check_status: components["schemas"]["CheckStatus"];
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Diarization Id */
+            diarization_id: number;
+            /** Stale */
+            stale: boolean;
+            /** Windows */
+            windows: components["schemas"]["Window"][];
+            /** Segments */
+            segments: components["schemas"]["SegmentRead"][];
+            /** Window Checks */
+            window_checks: components["schemas"]["WindowCheck"][];
+            /** Clip Checks */
+            clip_checks: components["schemas"]["ClipCheck"][];
+            /** Decoded Duration Ms */
+            decoded_duration_ms: number;
+            /** Elapsed S */
+            elapsed_s: number;
+            /** Words Per Minute */
+            words_per_minute: number;
+        };
+        /** TranscriptSummary */
+        TranscriptSummary: {
+            /** Id */
+            id: number;
+            /** Config Name */
+            config_name: string;
+            check_status: components["schemas"]["CheckStatus"];
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Diarization Id */
+            diarization_id: number;
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -717,6 +961,36 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** Window */
+        Window: {
+            /** Index */
+            index: number;
+            /** Start Ms */
+            start_ms: number;
+            /** End Ms */
+            end_ms: number;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "diarization" | "uncovered";
+            /** Speakers */
+            speakers: string[];
+        };
+        /** WindowCheck */
+        WindowCheck: {
+            /** Window */
+            window: number;
+            /**
+             * Problem
+             * @enum {string}
+             */
+            problem: "timestamps" | "repetition" | "empty" | "word_rate";
+            /** Retried With */
+            retried_with: string | null;
+            /** Resolved */
+            resolved: boolean;
         };
     };
     responses: never;
@@ -1360,6 +1634,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_lesson_view_api_pipeline_lessons__lesson_id__get: {
+        parameters: {
+            query?: {
+                transcript?: number | null;
+            };
+            header?: never;
+            path: {
+                lesson_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonPipelineView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_manifest_api_pipeline_manifests__name__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManifestRow"][];
                 };
             };
             /** @description Validation Error */

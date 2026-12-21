@@ -23,7 +23,7 @@ from data_pipelines.pipelines.audio.state import (
     record_transcript,
 )
 from data_pipelines.processing.audio import decode
-from data_pipelines.processing.diarization import DiarizationOutput
+from data_pipelines.processing.diarization_result import DiarizationOutput
 from data_pipelines.processing.transcription import Transcriber, clip_seed, status_of, transcribe_lesson
 
 

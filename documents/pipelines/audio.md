@@ -118,6 +118,24 @@ about 130× realtime: a 46-minute lesson in 20 s.
 To look at what was stored, `transcripts.result` is a `WindowedTranscript`: windows,
 segments (stable `index`, absolute times), `window_checks` and `clip_checks`.
 
+## Reviewing in the admin app
+
+Start the API (`uv run uvicorn data_pipelines.admin_lab_api.main:app --port 8000`) and
+the frontend (`npm run dev` in `frontend/`, port 5173, which proxies `/api` to 8000).
+Over SSH, forwarding port 5173 is enough.
+
+- `/pipeline/manifests/pilot`: the pilot's lessons by series, with each one's speakers,
+  status, marked windows (and how much speech they hold) and largest clip offset.
+  Refreshes every 30 s while lessons are waiting.
+- `/pipeline/lessons/{id}`: the audio, the transcript beside the diarization, scrolling
+  together. Segments carry the speaker with the most time in them (speakers numbered by
+  share of speech), and segments in a window still marked are striped and named. The
+  marked windows and the clip checks are buttons that play from that point; the track
+  has a tick at each marked window. `?transcript={id}` shows an inactive transcript.
+
+Read-only (`admin_lab_api/routers/pipeline.py`); the audio is the lab's range-request
+endpoint, so the file must be in the local cache (the page offers to download it).
+
 ## Tests on the GPU
 
 `uv run pytest -m gpu` diarizes and transcribes lesson 1778 (2 min 20 s) end to end on

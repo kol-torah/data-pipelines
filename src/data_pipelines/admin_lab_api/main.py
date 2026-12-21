@@ -12,12 +12,14 @@ from data_pipelines.admin_lab_api.routers.audio import router as audio_router
 from data_pipelines.admin_lab_api.routers.catalogue import router as catalogue_router
 from data_pipelines.admin_lab_api.routers.jobs import router as jobs_router
 from data_pipelines.admin_lab_api.routers.lessons import router as lessons_router
+from data_pipelines.admin_lab_api.routers.pipeline import router as pipeline_router
 
 app = FastAPI(title="Kol Torah — admin/lab API")
 app.include_router(catalogue_router)
 app.include_router(lessons_router)
 app.include_router(jobs_router)
 app.include_router(audio_router)
+app.include_router(pipeline_router)
 
 
 class HealthResponse(BaseModel):

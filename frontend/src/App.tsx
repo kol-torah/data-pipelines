@@ -6,6 +6,8 @@ import { SeriesPage } from './pages/SeriesPage'
 import { SeriesDetailPage } from './pages/SeriesDetailPage'
 import { LessonPickerPage } from './pages/LessonPickerPage'
 import { JobRunPage } from './pages/JobRunPage'
+import { ManifestPage } from './pages/ManifestPage'
+import { PipelineLessonPage } from './pages/PipelineLessonPage'
 
 function App() {
   return (
@@ -19,6 +21,8 @@ function App() {
           <Route path="/series/:seriesId" element={<SeriesDetailPage />} />
           <Route path="/lab" element={<LessonPickerPage />} />
           <Route path="/lab/lessons/:lessonId" element={<JobRunPage />} />
+          <Route path="/pipeline/manifests/:name" element={<ManifestPage />} />
+          <Route path="/pipeline/lessons/:lessonId" element={<PipelineLessonPage />} />
         </Routes>
       </main>
     </div>

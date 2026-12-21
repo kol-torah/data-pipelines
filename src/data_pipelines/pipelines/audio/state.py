@@ -38,7 +38,7 @@ from data_pipelines.db import (
 if TYPE_CHECKING:
     # Type-only: importing it at run time would load pyannote into every user of the
     # state queries.
-    from data_pipelines.processing.diarization import DiarizationOutput
+    from data_pipelines.processing.diarization_result import DiarizationOutput
 
 from data_pipelines.processing.transcript import CheckStatus, WindowedTranscript
 

@@ -140,3 +140,23 @@ dialog.kt-dialog .kt-card { border-radius: var(--kt-radius-lg); display: flex; f
    and its counterparts read as one thing. */
 .kt-row--peer { background: var(--kt-gold-soft); }
 .kt-column-params { margin-top: calc(-1 * var(--kt-space-2)); }
+
+/* ============ Audio pipeline review (PipelineLessonPage, ManifestPage) ============ */
+/* flagged: usable, with windows marked — a gold disc, between done's green disc and
+   failed's rubric square. */
+.kt-status--flagged .kt-status__glyph::before {
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--kt-gold);
+}
+.kt-status--flagged { color: var(--kt-gold-ink); font-weight: 600; }
+/* A segment in a window still marked after the retry. Stripes, because a solid
+   gold-wash is the playing row and gold-soft the hovered one; the row also carries
+   a chip naming the problem, so the mark doesn't depend on colour. */
+.kt-row--marked {
+  background: repeating-linear-gradient(-45deg, var(--kt-gold-soft) 0 6px, transparent 6px 12px);
+}
+.kt-note { font-size: var(--kt-size-small); color: var(--kt-text-subtle); margin-inline-start: var(--kt-space-2); }
+.kt-checks { display: flex; flex-wrap: wrap; gap: var(--kt-space-2); margin-top: var(--kt-space-2); }
+.kt-checks button { font-size: var(--kt-size-small); }
+.kt-tcell--narrow { flex: 0 0 6rem; }
+.kt-tcell--wide { flex: 3; }

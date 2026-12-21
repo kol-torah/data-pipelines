@@ -34,7 +34,7 @@ from data_pipelines.pipelines.audio.state import (
     record_diarization,
     record_failure,
 )
-from data_pipelines.processing.diarization import DiarizationOutput, DiarizationParams, SpeakerEmbedding
+from data_pipelines.processing.diarization_result import DiarizationOutput, DiarizationParams, SpeakerEmbedding
 from data_pipelines.processing.turns import DiarizationTurn
 
 ATTEMPT = Attempt(datetime(2026, 12, 21, tzinfo=UTC), datetime(2026, 12, 21, 0, 5, tzinfo=UTC), "abc", False)
