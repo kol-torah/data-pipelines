@@ -34,7 +34,7 @@ catalogue), pass order (transcribe first) and transcription method (long-form) d
 3. A 30-episode pilot, checked by ear at 300 points, and a written choice of
    transcription configuration.
 4. After the exit criteria are met, the audio passes over all eligible episodes of the
-   five series (§9, step 10). That is about 4.5 GPU-days and needs no further decisions,
+   five series (§9, step 10). That is about 4.5–6 GPU-days and needs no further decisions,
    so it runs while M2 is being built rather than waiting for M5.
 
 **Exit criteria** (from the parent plan): on the pilot, at least 98% of 300 listened
@@ -88,7 +88,9 @@ transcripts    (id, lesson_id → lessons, stage_run_id → stage_runs,
 - `is_active`: a partial unique index allows one active row per lesson in each artifact
   table. Rows are never updated except to move `is_active`.
 - `reset_series.py` and the admin lesson delete must refuse when a lesson has
-  diarizations or transcripts. Today they delete children. (The parent plan asks for this
+  diarizations or transcripts. Today they delete children. (There is no separate admin
+  lesson delete: the admin "reset series" endpoint calls `delete_series_lessons`, so the
+  refusal goes there and covers both.) (The parent plan asks for this
   when questions exist. Transcripts cost GPU-hours, so refusing earlier is cheap.)
 
 `result` holds typed Pydantic models (§5), dumped whole, as in the lab.
@@ -115,7 +117,13 @@ uv run python -m data_pipelines.pipelines.audio.holds resolve 4626 --note "liste
 uv run python -m data_pipelines.pipelines.audio.holds list [--open]
 ```
 
-Report, not block: lessons with no stored audio (14 today) are printed in the summary.
+Report, not block: lessons with no stored audio (5 in the five series on 2026-12-21)
+are printed in the summary.
+
+Eligibility applies to runs over series and "everything eligible". A lesson named
+explicitly (`--lesson`, or a manifest entry) is processed even outside `[audio] series`,
+which is how lesson 13 (Ariel) is run in step 5, but never if it has an open hold or a
+`lesson_unavailability` row.
 
 The canonical-URL function goes in `processing/urls.py` with tests. The emess plan's
 reused-URL rule should use it too, but changing discover is outside M1.
@@ -159,16 +167,33 @@ regenerating them later means rerunning diarization (about 58 GPU-hours over the
 
 1. Merge all turns, regardless of speaker, into speech regions, joining gaps under
    `merge_gap_ms` (300 to start).
-2. Pack consecutive regions into windows of at most `max_window_ms` (25,000), cutting
-   only at gaps. Among the gaps available near the limit, prefer one at a speaker change,
-   so a window more often holds one speaker.
-3. A region longer than the limit is split at the lowest-energy 100 ms frame in its last
-   5 s before the limit. (The test in the parent plan used a hard cut.)
-4. Pad each window by `pad_ms` (200) on both sides, without overlapping the neighbours.
-5. Gaps over 5 s between windows get an energy check on the waveform. A gap with speech
-   energy in more than a set share of its frames becomes its own window(s), marked
-   `source = "uncovered"`. This catches what diarization missed (lesson 2213 lost its
-   opening `שלום רב` this way).
+2. Pack consecutive regions into windows of at most `max_window_ms` (25,000, before
+   padding), cutting only at gaps. Among the gaps available near the limit, prefer one at
+   a speaker change, so a window more often holds one speaker. "Near" is
+   `speaker_change_search_ms` (5,000): the region before the gap ends at most that long
+   before the limit. Otherwise the last gap that fits is used.
+3. A region longer than the limit starts its own window and is split at the
+   lowest-energy 100 ms frame in its last 5 s before the limit (the latest of equals).
+   The remainder packs on like any region. (The test in the parent plan used a hard cut.)
+4. Pad each window by `pad_ms` (200) on both sides, or by half the gap to a neighbour if
+   that is less, and never past the audio's ends. Pieces of a split region abut and get
+   no padding between them. A padded window must fit Whisper's 30 s input; the settings
+   are validated for it.
+5. Gaps over 5 s between windows (and before the first and after the last) get an
+   energy check on the waveform. A frame is speech-level if it is within
+   `uncovered_margin_db` (15) of the median level of the lesson's diarized speech.
+   Speech-level frames less than `uncovered_join_ms` (1,000) apart form a stretch, and a
+   stretch with at least `uncovered_min_speech_ms` (500) of such frames becomes its own
+   window(s), marked `source = "uncovered"`. This catches what diarization missed
+   (lesson 2213 lost its opening `שלום רב` this way). Stretches rather than a share of
+   the whole gap, so a short greeting inside a long gap isn't diluted away. The test is
+   energy only: music at speech level also gets a window, which costs a little GPU and
+   transcribes to little or nothing.
+
+`DiarizationTurn` lives in `processing/turns.py`, so windowing doesn't import pyannote.
+The `START` assignment rule joins it there in step 7. Checked on lesson 13's old lab
+diarization: 1,393 turns become 150 windows (median 23.4 s) and one uncovered window
+over the first 10 s.
 
 ```python
 class Window(BaseModel):
@@ -443,7 +468,7 @@ Scores and spot-check results are exported to JSON beside it. No run ids.
 
 | # | Work | Depends on | Size |
 | --- | --- | --- | --- |
-| 1 | `processing/audio.py`, `windows.py`, `urls.py` with unit tests: long regions, gaps, overlaps, speaker-change preference, padding, uncovered speech, URL aliases | – | M |
+| 1 | **Done 2026-12-21.** `processing/audio.py`, `windows.py`, `urls.py` with unit tests: long regions, gaps, overlaps, speaker-change preference, padding, uncovered speech, URL aliases | – | M |
 | 2 | Migration and models: `lesson_holds`, `stage_runs`, `diarizations`, `transcripts`; refusals in `reset_series.py` and the admin delete | – | S |
 | 3 | `[audio]` settings; eligibility with the automatic holds; holds CLI | 1, 2 | S |
 | 4 | `processing/diarization.py` (with embeddings and decoded duration) and the diarize pass | 2, 3 | M |
@@ -470,6 +495,10 @@ goes back to step 8.
   active transcript; a changed `audio_hash` makes an artifact stale; held lessons are not
   selected; resolved automatic holds aren't recreated; deletion is refused.
 - **GPU** tests are marked and skipped by default: one short lesson end to end.
+
+The database tests run against a separate `kol_torah_test` database in the same Postgres
+container, migrated to head by a session fixture, and are skipped when Postgres is not
+reachable. Nothing in the suite touches `kol_torah`.
 
 ## 11. Documentation
 
