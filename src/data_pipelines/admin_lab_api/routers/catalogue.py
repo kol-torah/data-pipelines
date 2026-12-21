@@ -28,7 +28,11 @@ from data_pipelines.db.models import (
     Speaker,
 )
 from data_pipelines.db.status import lesson_status
-from data_pipelines.pipelines.discover.reset_series import delete_series_lessons
+from data_pipelines.pipelines.discover.reset_series import (
+    LessonsHaveArtifacts,
+    delete_series_lessons,
+    lessons_with_artifacts,
+)
 from data_pipelines.pipelines.discover.text import pluralize
 
 router = APIRouter(prefix="/api", tags=["catalogue"])
@@ -342,14 +346,25 @@ def preview_reset_series(series_id: int, db: DbSession) -> ResetPreview:
     warning = (
         f"Delete {pluralize(lesson_count, 'lesson')} for {series.slug!r} "
         f"(and their audio_files/lesson_downloads/lesson_speakers/lesson_duplicates/"
-        f"lesson_unavailability rows)? "
+        f"lesson_unavailability/lesson_holds/stage_runs rows)? "
         f"The S3 bucket is not touched."
     )
-    return ResetPreview(lesson_count=lesson_count, warning=warning)
+    transcribed = lessons_with_artifacts(db, series_id)
+    if transcribed:
+        warning += (
+            f" This also deletes the diarizations and transcripts of "
+            f"{pluralize(transcribed, 'lesson')}, which cost GPU-hours to make again."
+        )
+    return ResetPreview(lesson_count=lesson_count, transcribed_lesson_count=transcribed, warning=warning)
 
 
 @router.post("/series/{series_id}/reset")
-def reset_series(series_id: int, db: DbSession) -> ResetResult:
+def reset_series(series_id: int, db: DbSession, force: bool = False) -> ResetResult:
+    """Refused with 409 if any lesson has a diarization or a transcript, unless `force`,
+    which deletes those too."""
     series = _get_series_or_404(series_id, db)
-    deleted = delete_series_lessons(db, series)
+    try:
+        deleted = delete_series_lessons(db, series, force=force)
+    except LessonsHaveArtifacts as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
     return ResetResult(deleted_count=deleted)

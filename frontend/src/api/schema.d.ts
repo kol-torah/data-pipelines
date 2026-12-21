@@ -128,7 +128,11 @@ export interface paths {
         /** Preview Reset Series */
         get: operations["preview_reset_series_api_series__series_id__reset_get"];
         put?: never;
-        /** Reset Series */
+        /**
+         * Reset Series
+         * @description Refused with 409 if any lesson has a diarization or a transcript, unless `force`,
+         *     which deletes those too.
+         */
         post: operations["reset_series_api_series__series_id__reset_post"];
         delete?: never;
         options?: never;
@@ -578,6 +582,8 @@ export interface components {
         ResetPreview: {
             /** Lesson Count */
             lesson_count: number;
+            /** Transcribed Lesson Count */
+            transcribed_lesson_count: number;
             /** Warning */
             warning: string;
         };
@@ -620,7 +626,7 @@ export interface components {
          *     A series' speakers are derived from its lessons, so there is nothing to write. Its
          *     source wiring is an `ingest_rules` row, which is created by accepting a surveyed
          *     playlist rather than by typing an adapter key into a form — see
-         *     catalogue-redesign-plan.md §6. This form edits what a series *is*: its names, its
+         *     adding-series-plan.md §4. This form edits what a series *is*: its names, its
          *     slug, its subject.
          */
         SeriesWrite: {
@@ -1081,7 +1087,9 @@ export interface operations {
     };
     reset_series_api_series__series_id__reset_post: {
         parameters: {
-            query?: never;
+            query?: {
+                force?: boolean;
+            };
             header?: never;
             path: {
                 series_id: number;

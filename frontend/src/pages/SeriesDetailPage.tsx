@@ -32,7 +32,8 @@ export function SeriesDetailPage() {
   }
 
   const resetMutation = useMutation({
-    mutationFn: () => resetSeries(id),
+    // Forced only when the preview the user just confirmed said transcripts would go.
+    mutationFn: () => resetSeries(id, (preview?.transcribed_lesson_count ?? 0) > 0),
     onSuccess: (result) => {
       dialogRef.current?.close()
       setSuccessBanner(`נמחקו ${result.deleted_count} שיעורים. דלי ה-S3 לא נגע.`)
@@ -113,9 +114,14 @@ export function SeriesDetailPage() {
         <div className="kt-card">
           <h3>אפס את כל השיעורים?</h3>
           <p>{preview?.warning}</p>
+          {preview && preview.transcribed_lesson_count > 0 && (
+            <p className="kt-error">
+              {preview.transcribed_lesson_count} שיעורים כבר עברו דיאריזציה או תמלול. גם אלה יימחקו.
+            </p>
+          )}
           <div className="kt-form-actions">
             <button type="button" className="kt-btn" onClick={() => resetMutation.mutate()}>
-              אישור מחיקה
+              {preview && preview.transcribed_lesson_count > 0 ? 'מחק כולל התמלולים' : 'אישור מחיקה'}
             </button>
             <button type="button" className="kt-btn kt-btn--secondary" onClick={() => dialogRef.current?.close()}>
               ביטול

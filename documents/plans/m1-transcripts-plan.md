@@ -88,9 +88,12 @@ transcripts    (id, lesson_id → lessons, stage_run_id → stage_runs,
 - `is_active`: a partial unique index allows one active row per lesson in each artifact
   table. Rows are never updated except to move `is_active`.
 - `reset_series.py` and the admin lesson delete must refuse when a lesson has
-  diarizations or transcripts. Today they delete children. (There is no separate admin
+  diarizations or transcripts, unless forced (`--force`, `?force=true`), which deletes
+  them too (Itay, 2026-12-21). Today they delete children. (There is no separate admin
   lesson delete: the admin "reset series" endpoint calls `delete_series_lessons`, so the
-  refusal goes there and covers both.) (The parent plan asks for this
+  refusal goes there and covers both. The admin dialog says how many lessons have
+  transcripts and forces only after that is confirmed.) Whether questions, from M3, can
+  ever be forced away is decided with M3; the parent plan says never. (The parent plan asks for this
   when questions exist. Transcripts cost GPU-hours, so refusing earlier is cheap.)
 
 `result` holds typed Pydantic models (§5), dumped whole, as in the lab.
@@ -469,7 +472,7 @@ Scores and spot-check results are exported to JSON beside it. No run ids.
 | # | Work | Depends on | Size |
 | --- | --- | --- | --- |
 | 1 | **Done 2026-12-21.** `processing/audio.py`, `windows.py`, `urls.py` with unit tests: long regions, gaps, overlaps, speaker-change preference, padding, uncovered speech, URL aliases | – | M |
-| 2 | Migration and models: `lesson_holds`, `stage_runs`, `diarizations`, `transcripts`; refusals in `reset_series.py` and the admin delete | – | S |
+| 2 | **Done 2026-12-21.** Migration and models: `lesson_holds`, `stage_runs`, `diarizations`, `transcripts`; refusals in `reset_series.py` and the admin delete | – | S |
 | 3 | `[audio]` settings; eligibility with the automatic holds; holds CLI | 1, 2 | S |
 | 4 | `processing/diarization.py` (with embeddings and decoded duration) and the diarize pass | 2, 3 | M |
 | 5 | `processing/transcription.py`, the checks and the transcribe pass; run on lesson 13 and compare with its known shift | 1, 4 | L |

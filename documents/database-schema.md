@@ -325,6 +325,68 @@ source, writing `deleted_at_source`, is a planned follow-up
 (`emess-radio-plan.md` §6.1). The check constraint gains that reason in the same
 migration that introduces it.
 
+### 3.8 Audio stages: `lesson_holds`, `stage_runs`, `diarizations`, `transcripts`
+
+The tables of stages 4–6 (eligibility, diarize, transcribe), from
+`documents/plans/m1-transcripts-plan.md` §3. Models in `db/models.py`; text columns with
+a fixed vocabulary are kept in step with their `StrEnum` by check constraints.
+
+**`lesson_holds`.** A lesson a person has to look at before it is processed or shown.
+
+| Column          | Type        | Constraints                         | Notes |
+| --------------- | ----------- | ----------------------------------- | ----- |
+| `id`            | bigint      | PK                                  | |
+| `lesson_id`     | bigint      | FK → `lessons.id`, indexed          | |
+| `reason`        | text        | check: `HoldReason`                 | `shared_audio`, `shared_url`, `short` (automatic); `wrong_recording`, `substitute_rabbi`, `not_qa`, `other` (manual) |
+| `note`          | text        | nullable                            | |
+| `source`        | text        | check: `auto`, `manual`             | |
+| `created_at`    | timestamptz | default now()                       | |
+| `created_by`    | text        |                                     | `eligibility` for automatic holds |
+| `resolved_at`   | timestamptz | nullable                            | null = open; an open hold keeps the lesson out of stages 5–6 |
+| `resolved_note` | text        | nullable                            | |
+
+At most one open hold per lesson and reason (partial unique index). A hold is resolved,
+never deleted, so eligibility doesn't recreate an automatic hold a person cleared.
+
+**`stage_runs`.** One attempt of one stage on one lesson, written when the attempt ends.
+
+| Column              | Type        | Constraints              | Notes |
+| ------------------- | ----------- | ------------------------ | ----- |
+| `id`                | bigint      | PK                       | |
+| `lesson_id`         | bigint      | FK → `lessons.id`        | indexed with `stage` |
+| `stage`             | text        | check: `diarize`, `transcribe` | M2 adds the LLM stages |
+| `config_name`       | text        | nullable                 | the named transcription configuration |
+| `status`            | text        | check: `ok`, `failed`    | |
+| `params`            | jsonb       |                          | the stage's typed params, dumped whole |
+| `started_at`, `ended_at` | timestamptz |                     | |
+| `audio_duration_ms` | bigint      | nullable                 | decoded length, if decoding got that far |
+| `git_sha`, `git_dirty` | text, bool |                        | |
+| `error`             | text        | nullable                 | |
+
+**`diarizations`** and **`transcripts`.** The artifacts, never updated except to move
+`is_active`; a partial unique index allows one active row per lesson in each. Both carry
+`audio_hash`, the `audio_files.content_hash` they were made from: once it differs, the
+artifact is stale and treated as missing.
+
+| Column           | Type   | Notes |
+| ---------------- | ------ | ----- |
+| `id`             | bigint | PK |
+| `lesson_id`      | bigint | FK → `lessons.id` |
+| `stage_run_id`   | bigint | FK → `stage_runs.id`, unique |
+| `diarization_id` | bigint | transcripts only: FK → `diarizations.id`, the turns its windows came from |
+| `audio_hash`     | text   | |
+| `config_name`    | text   | transcripts only |
+| `model_id`       | text   | |
+| `params`         | jsonb  | `DiarizationParams` / `TranscriptionConfig` |
+| `result`         | jsonb  | `DiarizationOutput` / `WindowedTranscript` |
+| `check_status`   | text   | transcripts only: `passed`, `flagged` (usable, windows marked), `failed` |
+| `is_active`      | bool   | |
+| `created_at`     | timestamptz | |
+
+`reset_series` (and the admin reset that calls it) refuses a series any of whose lessons
+has a diarization or a transcript, unless forced (`--force`, `?force=true`), which
+deletes those too. Holds and stage runs are deleted with their lessons.
+
 ---
 
 ## 4. Design decisions and rationale

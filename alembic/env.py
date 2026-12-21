@@ -2,6 +2,7 @@ from logging.config import fileConfig
 
 from sqlalchemy import create_engine
 from sqlalchemy import pool
+from sqlalchemy.engine import Connection
 
 from alembic import context
 
@@ -71,17 +72,27 @@ def run_migrations_online() -> None:
     and associate a connection with the context.
 
     """
+    # A caller may hand in its own connection (tests/conftest.py migrates the test
+    # database this way); otherwise connect to the configured database.
+    given = config.attributes.get("connection")
+    if given is not None:
+        _run_on(given)
+        return
+
     connectable = create_engine(get_url(), poolclass=pool.NullPool)
-
     with connectable.connect() as connection:
-        context.configure(
-            connection=connection,
-            target_metadata=target_metadata,
-            include_object=include_object,
-        )
+        _run_on(connection)
 
-        with context.begin_transaction():
-            context.run_migrations()
+
+def _run_on(connection: Connection) -> None:
+    context.configure(
+        connection=connection,
+        target_metadata=target_metadata,
+        include_object=include_object,
+    )
+
+    with context.begin_transaction():
+        context.run_migrations()
 
 
 if context.is_offline_mode():

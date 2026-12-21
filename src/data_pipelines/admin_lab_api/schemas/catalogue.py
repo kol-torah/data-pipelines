@@ -98,6 +98,8 @@ class LessonRead(BaseModel):
 
 class ResetPreview(BaseModel):
     lesson_count: int
+    # Lessons with a diarization or transcript. The reset then needs force=true.
+    transcribed_lesson_count: int
     warning: str
 
 

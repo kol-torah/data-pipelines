@@ -6,10 +6,12 @@ from sqlalchemy import (
     Boolean,
     CheckConstraint,
     ForeignKey,
+    Index,
     Integer,
     Text,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -287,3 +289,185 @@ class LessonUnavailability(Base):
 
     lesson: Mapped["Lesson"] = relationship(foreign_keys=[lesson_id])
     superseded_by: Mapped["Lesson | None"] = relationship(foreign_keys=[superseded_by_id])
+
+
+def _in_enum(column: str, enum: type[StrEnum]) -> str:
+    """The SQL of a check constraint that keeps a text column inside a StrEnum, so the
+    two can't disagree. Migrations freeze the list they were written with."""
+    return f"{column} IN (" + ", ".join(f"'{member.value}'" for member in enum) + ")"
+
+
+# ============ Audio stages (m1-transcripts-plan.md §3) ============
+
+
+class HoldReason(StrEnum):
+    # Automatic (stage 4): two lessons share one file or one canonical URL, and which
+    # broadcast owns it is a person's decision.
+    SHARED_AUDIO = "shared_audio"
+    SHARED_URL = "shared_url"
+    # Automatic: shorter than [audio] min_duration_s.
+    SHORT = "short"
+    # Manual.
+    WRONG_RECORDING = "wrong_recording"
+    SUBSTITUTE_RABBI = "substitute_rabbi"
+    NOT_QA = "not_qa"
+    OTHER = "other"
+
+
+class HoldSource(StrEnum):
+    AUTO = "auto"
+    MANUAL = "manual"
+
+
+class LessonHold(Base):
+    """m1-transcripts-plan.md §3–§4. An open hold (resolved_at null) keeps a lesson out
+    of the audio stages, and later out of everything public.
+
+    A hold a person decides is fine is resolved, never deleted: eligibility looks at
+    resolved holds too, so it doesn't recreate an automatic hold someone already
+    cleared. At most one open hold per lesson and reason."""
+
+    __tablename__ = "lesson_holds"
+    __table_args__ = (
+        CheckConstraint(_in_enum("reason", HoldReason), name="reason"),
+        CheckConstraint(_in_enum("source", HoldSource), name="source"),
+        Index(
+            "uq_lesson_holds_open_lesson_reason",
+            "lesson_id",
+            "reason",
+            unique=True,
+            postgresql_where=text("resolved_at IS NULL"),
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"), index=True)
+    reason: Mapped[HoldReason] = mapped_column(Text)
+    note: Mapped[str | None]
+    source: Mapped[HoldSource] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    # Who: "eligibility" for automatic holds, a person's name for manual ones.
+    created_by: Mapped[str]
+    resolved_at: Mapped[datetime | None]
+    resolved_note: Mapped[str | None]
+
+    lesson: Mapped["Lesson"] = relationship()
+
+
+class Stage(StrEnum):
+    DIARIZE = "diarize"
+    TRANSCRIBE = "transcribe"
+
+
+class StageRunStatus(StrEnum):
+    OK = "ok"
+    FAILED = "failed"
+
+
+class StageRun(Base):
+    """m1-transcripts-plan.md §3: one attempt of one stage on one lesson, successful or
+    not. Written when the attempt ends; an attempt killed midway leaves no row and is
+    simply attempted again. M2 adds the LLM stages to the same table."""
+
+    __tablename__ = "stage_runs"
+    __table_args__ = (
+        CheckConstraint(_in_enum("stage", Stage), name="stage"),
+        CheckConstraint(_in_enum("status", StageRunStatus), name="status"),
+        Index("ix_stage_runs_lesson_id_stage", "lesson_id", "stage"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"))
+    stage: Mapped[Stage] = mapped_column(Text)
+    # The named transcription configuration; null for stages that have none (diarize).
+    config_name: Mapped[str | None]
+    status: Mapped[StageRunStatus] = mapped_column(Text)
+    # dict[str, Any]: the stage's own typed params model (DiarizationParams,
+    # TranscriptionConfig, ...) dumped whole. Which one depends on `stage`, so the
+    # column is opaque here; the stage validates it back into its model.
+    params: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    started_at: Mapped[datetime]
+    ended_at: Mapped[datetime]
+    # The decoded length, when decoding got that far.
+    audio_duration_ms: Mapped[int | None]
+    git_sha: Mapped[str]
+    git_dirty: Mapped[bool] = mapped_column(Boolean)
+    error: Mapped[str | None]
+
+    lesson: Mapped["Lesson"] = relationship()
+
+
+class Diarization(Base):
+    """m1-transcripts-plan.md §3, §5.2. Never updated except to move is_active; at most
+    one active row per lesson. Stale, and treated as missing, once audio_hash no longer
+    matches audio_files.content_hash."""
+
+    __tablename__ = "diarizations"
+    __table_args__ = (
+        Index(
+            "uq_diarizations_active_lesson_id",
+            "lesson_id",
+            unique=True,
+            postgresql_where=text("is_active"),
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"), index=True)
+    stage_run_id: Mapped[int] = mapped_column(ForeignKey("stage_runs.id"), unique=True)
+    audio_hash: Mapped[str]
+    model_id: Mapped[str]
+    # dict[str, Any]: DiarizationParams dumped whole, opaque at the database layer.
+    params: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    # dict[str, Any]: DiarizationOutput dumped whole (processing/diarization.py).
+    result: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    is_active: Mapped[bool] = mapped_column(Boolean)
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+    lesson: Mapped["Lesson"] = relationship()
+    stage_run: Mapped["StageRun"] = relationship()
+
+
+class CheckStatus(StrEnum):
+    PASSED = "passed"
+    # Usable, with some windows marked.
+    FLAGGED = "flagged"
+    # Not usable.
+    FAILED = "failed"
+
+
+class Transcript(Base):
+    """m1-transcripts-plan.md §3, §5.4. Same rules as Diarization. A run with
+    `--no-activate` inserts an inactive row, which is how configurations are compared
+    without touching the active transcript."""
+
+    __tablename__ = "transcripts"
+    __table_args__ = (
+        CheckConstraint(_in_enum("check_status", CheckStatus), name="check_status"),
+        Index(
+            "uq_transcripts_active_lesson_id",
+            "lesson_id",
+            unique=True,
+            postgresql_where=text("is_active"),
+        ),
+        Index("ix_transcripts_lesson_id_config_name", "lesson_id", "config_name"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"))
+    stage_run_id: Mapped[int] = mapped_column(ForeignKey("stage_runs.id"), unique=True)
+    diarization_id: Mapped[int] = mapped_column(ForeignKey("diarizations.id"), index=True)
+    audio_hash: Mapped[str]
+    config_name: Mapped[str]
+    model_id: Mapped[str]
+    # dict[str, Any]: TranscriptionConfig dumped whole, opaque at the database layer.
+    params: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    # dict[str, Any]: WindowedTranscript dumped whole (processing/transcription.py).
+    result: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    check_status: Mapped[CheckStatus] = mapped_column(Text)
+    is_active: Mapped[bool] = mapped_column(Boolean)
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+    lesson: Mapped["Lesson"] = relationship()
+    stage_run: Mapped["StageRun"] = relationship()
+    diarization: Mapped["Diarization"] = relationship()

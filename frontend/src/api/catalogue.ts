@@ -39,5 +39,7 @@ export const listSeriesLessons = (seriesId: number) =>
   apiFetch<Lesson[]>(`/api/series/${seriesId}/lessons`)
 export const previewResetSeries = (seriesId: number) =>
   apiFetch<ResetPreview>(`/api/series/${seriesId}/reset`)
-export const resetSeries = (seriesId: number) =>
-  apiFetch<ResetResult>(`/api/series/${seriesId}/reset`, { method: 'POST' })
+// force: also delete the series' diarizations and transcripts. Without it, the server
+// refuses (409) a series that has any.
+export const resetSeries = (seriesId: number, force: boolean) =>
+  apiFetch<ResetResult>(`/api/series/${seriesId}/reset${force ? '?force=true' : ''}`, { method: 'POST' })
