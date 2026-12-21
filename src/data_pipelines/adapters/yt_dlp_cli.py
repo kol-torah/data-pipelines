@@ -31,6 +31,12 @@ YT_DLP = str(Path(sys.executable).parent / "yt-dlp")
 
 _PYPI_URL = "https://pypi.org/pypi/yt-dlp/json"
 
+# Both packages, always together: yt-dlp-ejs is the JS challenge solver, and each
+# yt-dlp release accepts exactly one version of it. Upgrading yt-dlp alone leaves a
+# solver the new release rejects, and every download then fails with "Sign in to
+# confirm you're not a bot" (this happened on 2026-12-21).
+UPGRADE_COMMAND = "uv lock --upgrade-package yt-dlp --upgrade-package yt-dlp-ejs && uv sync"
+
 # Advisory check on the way into a long pipeline run — worth a couple of seconds to
 # save a wasted run, not worth stalling one when PyPI is unreachable.
 _PYPI_TIMEOUT_S = 5.0
@@ -115,5 +121,5 @@ def warn_if_outdated() -> None:
             f"WARNING: yt-dlp {check.installed} is behind the latest stable "
             f"{check.latest_stable}. YouTube downloads commonly start failing with "
             f"HTTP 403 on an outdated yt-dlp — upgrade with "
-            f"`uv lock --upgrade-package yt-dlp && uv sync` if downloads are failing."
+            f"`{UPGRADE_COMMAND}` if downloads are failing."
         )

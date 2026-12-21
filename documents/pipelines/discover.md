@@ -294,8 +294,14 @@ A few properties worth keeping:
 The fix when it fires:
 
 ```bash
-uv lock --upgrade-package yt-dlp && uv sync
+uv lock --upgrade-package yt-dlp --upgrade-package yt-dlp-ejs && uv sync
 ```
+
+Both packages, always together. `yt-dlp-ejs` is the JS challenge solver, and each yt-dlp
+release accepts exactly one version of it. On 2026-12-21 yt-dlp had been upgraded alone
+(2026.12.12 with `yt-dlp-ejs` 0.8.0, where 0.9.0 was required): the challenge failed and
+every YouTube download was refused with "Sign in to confirm you're not a bot", which
+reads like an IP block rather than a stale package.
 
 Note that the version floor in `pyproject.toml` is bumped along with the lock when a
 version is found broken, so a later re-lock can't silently slide back onto it.

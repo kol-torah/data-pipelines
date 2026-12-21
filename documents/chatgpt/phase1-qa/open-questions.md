@@ -111,7 +111,7 @@ Item 10 stands as a caution: the design names three top-level topics with their 
 | Item | Outcome |
 | --- | --- |
 | 19. Error reports | Stored in the website's database. Itay reads them and decides what to do with the question in the pipeline. The pipeline doesn't store or read them. |
-| 20. Topic structure | Two levels: a main topic (שבת) and subtopics (מלאכות, נרות שבת). Designed once there are enough questions. No third level. |
+| 20. Topic structure | Two levels to start: a main topic (שבת) and subtopics (מלאכות, נרות שבת). Designed once there are enough questions. **Revised 21 December 2026:** a subtopic that grows large may be split into sub-subtopics, so the tree may reach three levels and no more. This raises a design question: the question page's topic path gets a third part, and a split subtopic's page needs to list its sub-subtopics (the existing section headings could do it). |
 | 21. Topic images and descriptions | Every topic gets an image, with a placeholder for now. Descriptions are drafted by an LLM or written by Itay. |
 | 22. Motzaei Shabbat | The question of the day changes at the end of Shabbat, not at midnight. |
 

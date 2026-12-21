@@ -3,7 +3,8 @@
 **Status:** Proposed, for review. Nothing here is implemented. Product decisions taken
 on 2026-11-28 are recorded in §3. Questions still open for product are in `../chatgpt/phase1-qa/open-questions.md`.
 **Written:** 2026-11-22. **Updated:** 2026-11-28 (decisions, Figma version 11 review);
-2026-11-30 (follow-up decisions D11–D16, Figma page 12 review, §9.2 and §9.6).
+2026-11-30 (follow-up decisions D11–D16, Figma page 12 review, §9.2 and §9.6);
+2026-12-21 (D17: topics may reach three levels).
 **Scope:** everything between "audio is stored" and "a reviewed question is available to
 the public site", for the Q&A programs only.
 **Product input:** `../documentation/product-management/` (mainly `phase-1-scope.md` and
@@ -182,10 +183,10 @@ Decided by Itay on 2026-11-28. Questions still open are in `../chatgpt/phase1-qa
 | D11 | Are a question's circumstances shown? | **Yes.** Page 12 shows a paragraph under the headline on the question page. | `circumstances_he` is public text and gets the same review as the headline (§7). |
 | D12 | Is review status public? | **No.** It is internal. Every page carries a general notice that errors may occur. | `site` views don't expose who approved a question or whether a person did. |
 | D13 | Where do error reports go? | **The website's database, against a question.** Description is required, name and email are optional. The website's admin screen lists them. Itay reads them and decides what to do with the question in the pipeline. (2026-11-30) | The pipeline doesn't store or read reports. It needs a way to act on one: find the question by public id in the review screen, then fix, re-extract or withdraw it (§8.2). |
-| D17 | How are topics structured? | **Two levels:** a main topic (שבת) and subtopics (מלאכות, נרות שבת). Designed once there are enough questions. Every topic gets an image, a placeholder until then. Descriptions are drafted by an LLM or written by Itay. (2026-11-30) | §7.1. `topics` has a description and an image. |
+| D17 | How are topics structured? | **Two levels to start, three at most:** a main topic (שבת) and subtopics (מלאכות, נרות שבת). As questions accumulate, a subtopic that has grown large may be split into sub-subtopics. The limit of three is enforced by the code that builds the tree, not by the database. Designed once there are enough questions. Every topic gets an image, a placeholder until then. Descriptions are drafted by an LLM or written by Itay. (2026-11-30, revised 2026-12-21) | §7.1. `topics` is a tree with a description and an image. A question's primary topic is a leaf. |
 | D18 | When does Saturday night's question appear? | **At the end of Shabbat**, not at midnight. (2026-11-30) | The site resolves the occasion by time, not by civil date (§9.6). |
 | D14 | What does a shared link show? | **Question headline, rabbi and program, with one fixed branded image.** | No per-question image. Nothing new for the pipeline. |
-| D15 | What are related questions? | **The same subtopic**, at launch. | Needs every published question to have a primary subtopic (§7.1). |
+| D15 | What are related questions? | **The same subtopic**, at launch. | Needs every published question to have a primary topic that is a leaf (§7.1): a subtopic, or a sub-subtopic once its subtopic has been split (D17). |
 | D16 | How does the question of the day work? | **A few questions to start, growing over time, scheduled by the calendar:** a holiday question before the holiday, Shabbat before Shabbat, Havdalah or Rabbeinu Tam after Shabbat. No intro. Rabbi, then program and broadcast date if known. | The pool records an occasion per question (§9.6). |
 
 On D2: at a guessed 10–30 questions per hour, the launch archive holds 17,000–50,000
@@ -402,8 +403,9 @@ a topics library, topic and subtopic pages, a topic filter in search, a topic la
 question of the day, and related questions by subtopic (D15). Once the list of approved
 questions is large enough:
 
-The hierarchy has exactly two levels (D17): a main topic, such as שבת, and its
-subtopics, such as מלאכות or נרות שבת. It is designed once there are enough questions:
+The hierarchy starts with two levels (D17): a main topic, such as שבת, and its
+subtopics, such as מלאכות or נרות שבת. It may later reach three, and never more (see
+"Splitting a subtopic" below). It is designed once there are enough questions:
 
 1. An LLM proposes the main topics and their subtopics from the question wordings only.
    The design already names three main topics with their own icons and images:
@@ -413,13 +415,43 @@ subtopics, such as מלאכות or נרות שבת. It is designed once there ar
    list.
 3. Every topic has an image. Until one exists, the site shows a placeholder. Images are
    design assets, referenced from `topics` by key.
-4. Each question gets one **primary subtopic**, which gives the question page its path and
-   its related questions, and optionally further subtopics. Assignments are reviewed like
-   wording.
+4. Each question gets one **primary topic**, always a leaf of the tree: a subtopic, or a
+   sub-subtopic where its subtopic has been split. It gives the question page its path
+   and its related questions. A question may optionally have further leaf topics.
+   Assignments are reviewed like wording.
+
+**No topic exists until a person has approved it.** The LLM only drafts proposals, for
+the first list, for later additions and for splits alike. It never adds, renames, merges
+or splits a topic in the tree by itself, and assignment can only choose among approved
+topics. A question that fits none is flagged for review rather than given a new topic.
 
 The topic list grows as questions are added. Renaming or merging topics never changes a
-question's public id. Section headings on topic and subtopic pages ("כותרת מדור") are
-presentation, decided with the site; there is no third level in the data.
+question's public id.
+
+**Splitting a subtopic (D17).** At launch every leaf is a subtopic. When a subtopic has
+accumulated too many questions to browse, or for "related questions" to mean much, it is
+split into sub-subtopics:
+
+1. An LLM proposes the sub-subtopics from that subtopic's question wordings. Itay edits
+   and approves them, with descriptions, as for the original list.
+2. Every question whose primary topic was the subtopic is reassigned to one of the new
+   leaves, and the assignments are reviewed. A split is complete only when the subtopic
+   has no questions of its own left, so that primary topics are always leaves.
+3. The size that triggers a split is a setting, chosen when real counts exist. The split
+   itself is always a person's decision, never automatic.
+
+The depth limit of three lives in the code that builds and edits the tree
+(`processing/topics.py` and the review screen), which refuses to add a child to a
+sub-subtopic. The `topics` table is a plain parent-child tree with no depth constraint,
+so raising the limit later needs no migration.
+
+The design (page 12) has main-topic and subtopic pages and a two-part topic path. A split
+subtopic needs a three-part path on the question page and somewhere to list its
+sub-subtopics. The section headings on the subtopic page ("כותרת מדור") are the natural
+place: a split subtopic shows its questions under one heading per sub-subtopic. Whether a
+sub-subtopic also gets a page of its own is a design question, open until the first
+split is near. Section headings on main-topic pages stay presentation, decided with the
+site.
 
 ## 8. Stages 9–10: verification and review
 
@@ -427,8 +459,22 @@ presentation, decided with the site; there is no third level in the data.
 
 Wording, timing and attribution get separate results, with no combined confidence score.
 
-- **Timing:** re-transcribe about 12 s from `play_start_ms` and match it to the expected
-  words. The same test separated right from wrong times in §2.2.
+- **Timing:** cut the question's own audio out of the lesson file, from `play_start_ms`
+  to the end of the question spans, transcribe that clip alone and compare it with the
+  transcript text of the same spans (Itay, 2026-12-21). The texts should nearly agree. If
+  they don't, the clip is aligned against the transcript around it to measure the offset:
+  a clean match some seconds away is a timing error of that size, and no match anywhere
+  is a transcription problem. The same test, on 12 s clips, separated right from wrong
+  times in §2.2. The whole question is used rather than its first seconds because calls
+  open with the same greetings, and a short clip of one can match the wrong call. There
+  is no cap on length: a question can take two or three minutes of back and forth
+  between the caller and the rabbi before it is understood, and the pilot measures how
+  long questions really are. GPU time on the GB10 is not a constraint here. A clip longer
+  than one transcription window is windowed like a lesson (§5.3), starting from the
+  question's own boundary rather than reusing the lesson's windows, so the two
+  transcriptions are not the same computation twice. This checks the transcript's times against the stored audio. It
+  does not check that the source's player shares that timeline (§2.5, M4), nor that
+  segmentation chose the right place to start.
 - **Wording:** a second LLM call compares the text with its evidence for dropped or added
   conditions and reversed negation.
 - **Attribution:** no hold on the episode, and the voice matches.
@@ -481,21 +527,21 @@ error-report admin and share) on 2026-11-30.
 | Home | question of the day: topic label, headline, rabbi, then program and broadcast date if known | `daily_question_pool` and its schedule (§9.6), primary topic. Hidden when nothing is scheduled. |
 | Home | topics, four rabbis, "how it works" | `topics`, catalogue limited to those with published questions; the text is editorial |
 | Search | text search | headline, circumstances, search terms |
-| Search | optional rabbi and topic filters | structured columns. A topic includes its subtopics. |
+| Search | optional rabbi and topic filters | structured columns. A topic includes everything beneath it. |
 | Search, rabbi, topic, subtopic | question cards | headline, rabbi, program, broadcast date or none. Order is open, possibly a relevance score. |
 | Search | no results, loading, load error | site only |
 | Topics library | topics with their subtopics, description, image or icon | `topics`, limited to those with published questions; images and icons are design assets |
-| Topic, subtopic | page title, description and image, questions under subtopic headings | `topics` (§7.1) |
+| Topic, subtopic | page title, description and image, questions under subtopic headings (sub-subtopic headings on a split subtopic's page) | `topics` (§7.1) |
 | Rabbis list, rabbi | portrait, description, programs, questions | portraits and descriptions are editorial; catalogue plus published questions. Each of the other three rabbis has one program. |
 | About | static | editorial |
-| Question | topic path | primary subtopic and its parent (§7.1) |
+| Question | topic path | primary topic and its ancestors: two parts, or three under a split subtopic (§7.1) |
 | Question | headline and circumstances paragraph | approved version (D11) |
 | Question | broadcast date, if known | broadcast date (D10) as a `date` in Asia/Jerusalem, otherwise null. The no-date state is designed. |
 | Question | MP3 player: start of question, position, total length | source MP3 URL (D6), `play_start_ms`, decoded duration |
 | Question | YouTube player (304×209 on mobile, above YouTube's 200×200 minimum) | video id, `play_start_ms` |
 | Question | link to source: "available at the source", "the question starts at 12:18" | source page URL, `play_start_ms`. Used when the host can't be streamed from our page (M4). |
 | Question | share, share card | public id, headline, rabbi, program (D14) |
-| Question | related questions ("עוד שאלות בנושא · <subtopic>") | same primary subtopic (D15) |
+| Question | related questions ("עוד שאלות בנושא · <subtopic>") | same primary topic (D15), which is the leaf |
 | Withdrawn question | "removed" state | `withdrawn_questions`, and questions whose lesson became unavailable or held (410) |
 | Report: choose a question | search questions by headline | the same search |
 | Report form and confirmation | question, description (required), name and email (optional) | the website's own database (D13); the pipeline provides the public id |
@@ -615,6 +661,9 @@ evaluation/qa/             # pilot manifest, gold annotations, query set
 
 ### M1: trustworthy transcripts (next)
 
+Detailed in `m1-transcripts-plan.md`, which also moves M5's audio passes to the end of
+M1.
+
 1. Commit the pilot manifest of **30 episodes**: six from each of the five launch series
    (the two קול חי programs, Halichot Olam, Sichat Hulin and Eliyahu). Spread them over
    years, audio quality and length. Include 1886 and 2210. Ariel's lesson 13 is kept as
@@ -670,7 +719,7 @@ from a provisional list until M5. The site can be built against pilot data from 
    over the whole archive is about 61 million transcript characters of input.
 3. Review to the launch size, then continue by priority.
 4. Once enough questions exist, and **before launch**, the topics stage (§7.1): propose
-   the list with descriptions, approve it, assign a primary subtopic to every published
+   the list with descriptions, approve it, assign a primary topic (a leaf) to every published
    question and review.
 5. Grow the question-of-the-day pool so that Shabbat and the coming holidays are covered.
 6. Incremental runs after each discover run. New episodes enter the review queue and are
