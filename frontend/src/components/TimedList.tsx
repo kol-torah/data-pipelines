@@ -10,7 +10,7 @@ export interface TimedItem {
 
 /** The row that holds `ms` — or, if it falls in a gap between rows, the one
  *  starting after it, so a moment of silence still anchors somewhere sensible. */
-function indexAtTime(items: TimedItem[], ms: number): number {
+export function indexAtTime(items: TimedItem[], ms: number): number {
   if (items.length === 0) return -1
   const after = items.findIndex((item) => item.end_ms > ms)
   return after === -1 ? items.length - 1 : after
@@ -33,6 +33,7 @@ export function TimedList<T extends TimedItem>({
   emptyLabel,
   rowClassName,
   focusIndex,
+  jump,
   syncId,
   onHoverItem,
 }: {
@@ -43,6 +44,9 @@ export function TimedList<T extends TimedItem>({
   rowClassName?: (item: T, index: number) => string | undefined
   // Scroll this row into view when it changes — search jumps (§4.3).
   focusIndex?: number
+  // Go to this row now, playing or not. A new object goes there again, even to the same
+  // row: the operator may have scrolled away since.
+  jump?: { index: number }
   // Identity for timestamp scroll sync across comparison columns. Omit for a
   // standalone list (run-comparison-plan.md §4.2).
   syncId?: string
@@ -97,6 +101,13 @@ export function TimedList<T extends TimedItem>({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusIndex])
+
+  // After the effect that follows the playhead: a jump usually moves the playhead too,
+  // and this is the scroll that should win.
+  useEffect(() => {
+    if (jump !== undefined && jump.index >= 0) scrollToIndex(jump.index, 'center')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [jump])
 
   // Follow an anchor somebody else published: put *that moment of the lesson* at
   // this column's top edge. Columns have different row counts and different

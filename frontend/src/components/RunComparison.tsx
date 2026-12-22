@@ -6,7 +6,7 @@ import { AudioPlayer } from './AudioPlayer'
 import { JumpControls } from './JumpControls'
 import { MarkedText } from './MarkedText'
 import { PlaybackProvider, usePlayback } from '../contexts/PlaybackContext'
-import { TimedList } from './TimedList'
+import { TimedList, indexAtTime } from './TimedList'
 import { TranscriptSearchBar } from './TranscriptSearchBar'
 import { useTranscriptSearch } from '../lib/useTranscriptSearch'
 import { isTyping } from '../lib/keyboard'
@@ -99,8 +99,20 @@ export function RunComparison({
   // worth seeing, since it shows how the runs chunked the same speech.
   const [hoveredSpan, setHoveredSpan] = useState<{ start_ms: number; end_ms: number } | null>(null)
 
-  const [currentGroup, setCurrentGroup] = useState<number | null>(null)
-  useEffect(() => setCurrentGroup(null), [places.length])
+  // An object, so that going to the same place again is a change.
+  const [visit, setVisit] = useState<{ group: number } | null>(null)
+  useEffect(() => setVisit(null), [places.length])
+  const currentGroup = visit?.group ?? null
+
+  // Each column goes to its own marked words; one that has none there, to the time.
+  const jumps = useMemo(() => {
+    const place = visit === null ? undefined : places[visit.group]
+    if (place === undefined) return undefined
+    return columns.map((column, i) => {
+      const mark = diff?.marksPerRun[i].find((m) => m.groupIndex === place.group)
+      return { index: mark?.segmentIndex ?? indexAtTime(column.segments, place.startMs) }
+    })
+  }, [visit, places, columns, diff])
 
   const search = useTranscriptSearch(useMemo(() => first.segments.map((s) => s.text), [first]))
 
@@ -123,7 +135,7 @@ export function RunComparison({
           <DifferenceNav
             places={places}
             current={currentGroup}
-            onStep={setCurrentGroup}
+            onStep={(group) => setVisit({ group })}
             isSerious={isSerious}
             isDone={isDone}
             renderPlace={renderPlace}
@@ -149,6 +161,7 @@ export function RunComparison({
             column={column}
             marks={marksByColumn[index]}
             currentGroup={currentGroup ?? undefined}
+            jump={jumps?.[index]}
             search={index === 0 ? search : undefined}
             speakerByLabel={speakerByLabel}
             hoveredSpan={hoveredSpan}
@@ -167,8 +180,7 @@ const LEAD_MS = 2_000
 const TAIL_MS = 1_500
 
 /** Moves between the places the runs disagree, by button, list or key. Going to one
- *  publishes its time as the shared anchor, which moves every column to the same moment
- *  (run-comparison-plan.md §4.3), and plays just that passage. */
+ *  moves every column to its words there, and plays just that passage. */
 function DifferenceNav({
   places,
   current,
@@ -184,7 +196,7 @@ function DifferenceNav({
   isDone?: (place: Disagreement) => boolean
   renderPlace?: (place: Disagreement, goOn: () => void) => ReactNode
 }) {
-  const { currentMs, isPlaying, play, pause, seek, setAnchor } = usePlayback()
+  const { currentMs, isPlaying, play, pause, seek } = usePlayback()
   // Most differences are one word spelled or heard differently; start from the bigger.
   const [minWords, setMinWords] = useState(3)
   const [autoPlay, setAutoPlay] = useState(true)
@@ -210,7 +222,6 @@ function DifferenceNav({
   const goTo = (to: Disagreement | undefined) => {
     if (to === undefined) return
     onStep(to.group)
-    setAnchor(to.startMs, `difference-${to.group}`)
     if (autoPlay) listen(to)
     else seek(to.startMs - LEAD_MS)
   }
@@ -328,6 +339,7 @@ function TranscriptColumn({
   column,
   marks,
   currentGroup,
+  jump,
   search,
   speakerByLabel,
   hoveredSpan,
@@ -336,6 +348,7 @@ function TranscriptColumn({
   column: RunColumn
   marks: Map<number, SegmentMark[]>
   currentGroup: number | undefined
+  jump: { index: number } | undefined
   search: ReturnType<typeof useTranscriptSearch> | undefined
   speakerByLabel: Map<string, ColumnSpeaker>
   hoveredSpan: { start_ms: number; end_ms: number } | null
@@ -352,6 +365,7 @@ function TranscriptColumn({
         emptyLabel="אין קטעי תמלול."
         syncId={`run-${column.key}`}
         focusIndex={search?.focusIndex}
+        jump={jump}
         onHoverItem={(item) =>
           onHoverSpan(item === null ? null : { start_ms: item.start_ms, end_ms: item.end_ms })
         }
