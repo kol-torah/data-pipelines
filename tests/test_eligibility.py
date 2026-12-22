@@ -32,8 +32,7 @@ def settings(*series: str, **overrides: object) -> AudioSettings:
     values: dict[str, object] = {
         "series": list(series),
         "diarization_model": "d",
-        "transcription_config": "a",
-        "fallback_config": "a",
+        "transcription_efforts": ["a"],
         "transcription_configs": {"a": config},
     } | overrides
     return AudioSettings.model_validate(values)
@@ -195,6 +194,10 @@ def test_manual_holds_block_and_resolve(db: Session, catalogue: Catalogue) -> No
 
 def test_audio_settings_reject_undefined_configuration_names() -> None:
     with pytest.raises(ValueError):
-        settings("qa", transcription_config="nope")
+        settings("qa", transcription_efforts=["a", "nope"])
+    with pytest.raises(ValueError):
+        settings("qa", transcription_efforts=["a", "a"])
+    with pytest.raises(ValueError):
+        settings("qa", transcription_efforts=[])
     with pytest.raises(ValueError):
         settings("qa", series_min_duration_s={"not-listed": 10})

@@ -5,11 +5,8 @@ As in discover, the state is the presence of rows: no status column on lessons.
 - A lesson **needs diarization** if it has no active diarization made from its current
   file (`audio_hash`), and its latest diarize attempt didn't fail (unless retrying
   failures). Forcing makes every candidate need it.
-- A lesson **needs transcription** with configuration C if it has an active, current
-  diarization, and no transcript of C made from the current file and that diarization
-  (an active one, when the run activates what it makes), and its latest attempt with C
-  didn't fail (unless retrying failures). Forcing skips the transcript test, not the
-  diarization one.
+
+Transcription and post-processing: transcription_state.py.
 """
 
 from collections.abc import Iterator
@@ -32,15 +29,12 @@ from data_pipelines.db import (
     Stage,
     StageRun,
     StageRunStatus,
-    Transcript,
 )
 
 if TYPE_CHECKING:
     # Type-only: importing it at run time would load pyannote into every user of the
     # state queries.
     from data_pipelines.processing.diarization_result import DiarizationOutput
-
-from data_pipelines.processing.transcript import CheckStatus, WindowedTranscript
 
 # pg_try_advisory_lock key for "an audio pass is running": one pass at a time, since two
 # would compete for the GPU and could diarize the same lesson twice.
@@ -86,6 +80,23 @@ def audio_lock(engine: Engine) -> Iterator[None]:
             yield
         finally:
             connection.execute(text("SELECT pg_advisory_unlock(:key)"), {"key": _AUDIO_LOCK_KEY})
+
+
+def audio_lock_held(session: Session) -> bool:
+    """Whether some connection holds the audio pass lock: a run is alive. Read from
+    pg_locks, never by trying the lock, which could refuse a run starting that moment.
+    A bigint advisory key appears there split into classid (high half) and objid."""
+    return bool(
+        session.execute(
+            text(
+                "SELECT EXISTS (SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND granted"
+                " AND classid = :high AND objid = :low AND objsubid = 1"
+                # Advisory locks belong to a database; pg_locks lists the cluster's.
+                " AND database = (SELECT oid FROM pg_database WHERE datname = current_database()))"
+            ),
+            {"high": _AUDIO_LOCK_KEY >> 32, "low": _AUDIO_LOCK_KEY & 0xFFFF_FFFF},
+        ).scalar()
+    )
 
 
 def check_explicit(session: Session, lesson_ids: list[int]) -> tuple[list[int], list[tuple[int, str]]]:
@@ -153,58 +164,11 @@ def needs_diarization(
             )
         )
     )
-    failed = set() if retry_failed else _latest_attempt_failed(session, ids, Stage.DIARIZE)
+    failed = set() if retry_failed else latest_attempt_failed(session, ids, Stage.DIARIZE)
     return [job for job in jobs if job.lesson_id not in current and job.lesson_id not in failed]
 
 
-@dataclass(frozen=True)
-class TranscriptionJob:
-    job: LessonJob
-    diarization_id: int
-
-
-def needs_transcription(
-    session: Session,
-    jobs: list[LessonJob],
-    config_name: str,
-    *,
-    activate: bool = True,
-    retry_failed: bool = False,
-    force: bool = False,
-) -> list[TranscriptionJob]:
-    ids = [job.lesson_id for job in jobs]
-    diarized = dict(
-        session.execute(
-            select(Diarization.lesson_id, Diarization.id)
-            .join(AudioFile, AudioFile.lesson_id == Diarization.lesson_id)
-            .where(
-                Diarization.lesson_id.in_(ids),
-                Diarization.is_active,
-                Diarization.audio_hash == AudioFile.content_hash,
-            )
-        ).all()
-    )
-    candidates = [TranscriptionJob(job, diarized[job.lesson_id]) for job in jobs if job.lesson_id in diarized]
-    if force:
-        return candidates
-    done_query = (
-        select(Transcript.lesson_id)
-        .join(AudioFile, AudioFile.lesson_id == Transcript.lesson_id)
-        .join(Diarization, and_(Diarization.id == Transcript.diarization_id, Diarization.is_active))
-        .where(
-            Transcript.lesson_id.in_(ids),
-            Transcript.config_name == config_name,
-            Transcript.audio_hash == AudioFile.content_hash,
-        )
-    )
-    if activate:
-        done_query = done_query.where(Transcript.is_active)
-    done = set(session.scalars(done_query))
-    failed = set() if retry_failed else _latest_attempt_failed(session, ids, Stage.TRANSCRIBE, config_name)
-    return [c for c in candidates if c.job.lesson_id not in done and c.job.lesson_id not in failed]
-
-
-def _latest_attempt_failed(
+def latest_attempt_failed(
     session: Session, lesson_ids: list[int], stage: Stage, config_name: str | None = None
 ) -> set[int]:
     latest_query = select(StageRun.lesson_id, func.max(StageRun.id).label("id")).where(
@@ -226,7 +190,7 @@ def record_diarization(
     session: Session, job: LessonJob, output: "DiarizationOutput", attempt: Attempt
 ) -> Diarization:
     """A successful attempt: its stage run, and the diarization, made active. Committed."""
-    run = _stage_run(
+    run = stage_run(
         job.lesson_id,
         Stage.DIARIZE,
         None,
@@ -257,53 +221,6 @@ def record_diarization(
     return row
 
 
-def record_transcript(
-    session: Session,
-    work: TranscriptionJob,
-    transcript: WindowedTranscript,
-    status: CheckStatus,
-    attempt: Attempt,
-    *,
-    activate: bool,
-) -> Transcript:
-    """A successful attempt (whatever its check status): its stage run, and the
-    transcript, made active if `activate`. Committed."""
-    params = transcript.config.model_dump(mode="json")
-    run = _stage_run(
-        work.job.lesson_id,
-        Stage.TRANSCRIBE,
-        transcript.config_name,
-        StageRunStatus.OK,
-        params,
-        attempt,
-        transcript.decoded_duration_ms,
-        None,
-    )
-    session.add(run)
-    session.flush()
-    if activate:
-        session.execute(
-            update(Transcript)
-            .where(Transcript.lesson_id == work.job.lesson_id, Transcript.is_active)
-            .values(is_active=False)
-        )
-    row = Transcript(
-        lesson_id=work.job.lesson_id,
-        stage_run_id=run.id,
-        diarization_id=work.diarization_id,
-        audio_hash=work.job.content_hash,
-        config_name=transcript.config_name,
-        model_id=transcript.config.model_id,
-        params=params,
-        result=transcript.model_dump(mode="json"),
-        check_status=status,
-        is_active=activate,
-    )
-    session.add(row)
-    session.commit()
-    return row
-
-
 def record_failure(
     session: Session,
     lesson_id: int,
@@ -317,12 +234,12 @@ def record_failure(
 ) -> None:
     session.rollback()
     session.add(
-        _stage_run(lesson_id, stage, config_name, StageRunStatus.FAILED, params, attempt, audio_duration_ms, error)
+        stage_run(lesson_id, stage, config_name, StageRunStatus.FAILED, params, attempt, audio_duration_ms, error)
     )
     session.commit()
 
 
-def _stage_run(
+def stage_run(
     lesson_id: int,
     stage: Stage,
     config_name: str | None,

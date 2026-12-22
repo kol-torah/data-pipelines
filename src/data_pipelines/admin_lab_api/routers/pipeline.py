@@ -15,6 +15,7 @@ from data_pipelines.admin_lab_api.schemas.pipeline import (
     HoldRead,
     LessonPipelineView,
     ManifestRow,
+    RunView,
     SegmentRead,
     SpeakerShare,
     TranscriptRead,
@@ -23,6 +24,8 @@ from data_pipelines.admin_lab_api.schemas.pipeline import (
 from data_pipelines.config import REPO_ROOT, get_settings
 from data_pipelines.db.models import Diarization, Lesson, LessonHold, Transcript
 from data_pipelines.pipelines.audio.manifest import load_manifest
+from data_pipelines.pipelines.audio.progress import RunStatus, read_run_state
+from data_pipelines.pipelines.audio.state import audio_lock_held
 from data_pipelines.processing.diarization_result import DiarizationOutput
 from data_pipelines.processing.transcript import Problem, WindowedTranscript
 from data_pipelines.processing.transcript_checks import speech_ms, words_per_minute
@@ -87,10 +90,12 @@ def _transcript_read(row: Transcript, diarization: Diarization, active_diarizati
     turns = sorted(DiarizationOutput.model_validate(diarization.result).turns, key=lambda t: t.start_ms)
     ends = running_ends(turns)
     unresolved: dict[int, list[Problem]] = {}
-    fallback: set[int] = set()
+    retried: set[int] = set()
     for check in result.window_checks:
         if check.resolved:
-            fallback.add(check.window)
+            # A filled gap replaces nothing: its own segments say so (`filled`).
+            if check.problem != "gap":
+                retried.add(check.window)
         else:
             unresolved.setdefault(check.window, []).append(check.problem)
     return TranscriptRead(
@@ -101,8 +106,8 @@ def _transcript_read(row: Transcript, diarization: Diarization, active_diarizati
             SegmentRead(
                 **segment.model_dump(),
                 speaker=dominant_speaker(segment.start_ms, segment.end_ms, turns, ends),
-                problems=unresolved.get(segment.window, []),
-                from_fallback=segment.window in fallback,
+                problems=[] if segment.no_speech else unresolved.get(segment.window, []),
+                from_retry=segment.filled or segment.window in retried,
             )
             for segment in result.segments
         ],
@@ -158,6 +163,16 @@ def get_lesson_view(lesson_id: int, db: DbSession, transcript: int | None = None
             else None
         ),
     )
+
+
+@router.get("/run")
+def get_run(db: DbSession) -> RunView:
+    state = read_run_state()
+    held = audio_lock_held(db)
+    status = None if state is None else state.status.value
+    if state is not None and state.status == RunStatus.RUNNING and not held:
+        status = "interrupted"
+    return RunView(state=state, lock_held=held, status=status)
 
 
 @router.get("/manifests/{name}")

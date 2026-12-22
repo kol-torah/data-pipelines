@@ -25,6 +25,7 @@ from data_pipelines.config import get_settings
 from data_pipelines.db import (
     AudioFile,
     Diarization,
+    EffortRequest,
     Lesson,
     LessonDownload,
     LessonDuplicate,
@@ -34,6 +35,7 @@ from data_pipelines.db import (
     Series,
     StageRun,
     Transcript,
+    Transcription,
 )
 from data_pipelines.pipelines.discover.text import pluralize
 
@@ -46,6 +48,7 @@ def lessons_with_artifacts(session: Session, series_id: int) -> int:
     """How many of the series' lessons have a diarization or a transcript."""
     has_artifact = or_(
         exists().where(Diarization.lesson_id == Lesson.id),
+        exists().where(Transcription.lesson_id == Lesson.id),
         exists().where(Transcript.lesson_id == Lesson.id),
     )
     return len(list(session.scalars(select(Lesson.id).where(Lesson.series_id == series_id, has_artifact))))
@@ -67,8 +70,12 @@ def delete_series_lessons(session: Session, series: Series, *, force: bool = Fal
             f"not deleting without force"
         )
     lesson_ids = list(session.scalars(select(Lesson.id).where(Lesson.series_id == series.id)))
-    # Transcripts reference diarizations, and both reference stage runs.
+    # Transcripts reference transcriptions, both reference diarizations, and all of them
+    # and the requests reference stage runs. A transcription may reference another, which
+    # one statement deletes together.
     session.execute(delete(Transcript).where(Transcript.lesson_id.in_(lesson_ids)))
+    session.execute(delete(Transcription).where(Transcription.lesson_id.in_(lesson_ids)))
+    session.execute(delete(EffortRequest).where(EffortRequest.lesson_id.in_(lesson_ids)))
     session.execute(delete(Diarization).where(Diarization.lesson_id.in_(lesson_ids)))
     session.execute(
         delete(LessonDuplicate).where(

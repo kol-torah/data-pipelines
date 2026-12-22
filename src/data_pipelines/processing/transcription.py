@@ -1,15 +1,15 @@
-"""Windowed transcription (m1-transcripts-plan.md §5.3–§5.4).
+"""Windowed transcription (m1-transcripts-plan.md §5.3, §5.6): the model part.
 
 `Transcriber` loads one named configuration once and transcribes many clips in batches.
-`transcribe_lesson` does one lesson: windows from its diarization, every window
-transcribed, problem windows retried with the fallback configuration, five clips
-re-transcribed and found in the result, and a status.
+`transcribe_whole` does a lesson, `transcribe_sections` the parts of one that need more
+effort. Both return everything the model said; what to make of it is postprocess.py's,
+which needs no model.
 """
 
 import copy
 import hashlib
 import time
-from collections.abc import Callable
+from collections.abc import Sequence
 from typing import Any
 
 import numpy as np
@@ -19,19 +19,8 @@ from transformers import pipeline as hf_pipeline
 
 from data_pipelines.processing.audio import SAMPLE_RATE, DecodedAudio, clip, frame_energies
 from data_pipelines.processing.text import clean
-from data_pipelines.processing.transcript import CheckStatus, WindowCheck, WindowedSegment, WindowedTranscript
-from data_pipelines.processing.transcript_checks import (
-    RETRYABLE,
-    CheckThresholds,
-    RawSegment,
-    choose_clip_points,
-    match_clip,
-    place_segments,
-    speech_ms,
-    transcript_status,
-    window_problems,
-    words_per_minute,
-)
+from data_pipelines.processing.transcript import RawSection, RawSegment, RawTranscription, Section, SectionKind
+from data_pipelines.processing.transcript_checks import CheckThresholds, choose_clip_points
 from data_pipelines.processing.transcription_config import TranscriptionConfig
 from data_pipelines.processing.turns import DiarizationTurn
 from data_pipelines.processing.windows import Window, make_windows
@@ -102,90 +91,58 @@ def clip_seed(lesson_id: int, audio_hash: str) -> int:
     return int.from_bytes(hashlib.sha256(f"{lesson_id}:{audio_hash}".encode()).digest()[:8], "big")
 
 
-def transcribe_lesson(
+def transcribe_whole(
     audio: DecodedAudio,
     turns: list[DiarizationTurn],
     *,
     config_name: str,
     transcriber: Transcriber,
-    fallback_name: str,
-    fallback: Callable[[], Transcriber],
     thresholds: CheckThresholds,
     seed: int,
-) -> WindowedTranscript:
-    """`fallback` is called only if a window needs a retry, so a pass whose lessons are
-    all clean never loads the second model."""
-    started = time.monotonic()
-    config = transcriber.config
-    windows = make_windows(turns, frame_energies(audio), audio.duration_ms, config.windowing)
-    speech = {w.index: speech_ms(w, turns) for w in windows}
-    raw = transcriber.transcribe([clip(audio, w.start_ms, w.end_ms) for w in windows])
-
-    problems = {w.index: window_problems(w, raw[w.index], speech[w.index], thresholds) for w in windows}
-    to_retry = [w for w in windows if RETRYABLE & set(problems[w.index])]
-    checks: list[WindowCheck] = []
-    if to_retry and fallback_name != config_name:
-        retried = fallback().transcribe([clip(audio, w.start_ms, w.end_ms) for w in to_retry])
-        for w, segments in zip(to_retry, retried):
-            after = window_problems(w, segments, speech[w.index], thresholds)
-            resolved = not (RETRYABLE & set(after))
-            for problem in problems[w.index]:
-                if problem in RETRYABLE:
-                    checks.append(WindowCheck(window=w.index, problem=problem, retried_with=fallback_name, resolved=resolved))
-            if resolved:
-                raw[w.index] = segments
-                problems[w.index] = after
-    else:
-        for w in to_retry:
-            checks.extend(
-                WindowCheck(window=w.index, problem=p, retried_with=None, resolved=False)
-                for p in problems[w.index]
-                if p in RETRYABLE
-            )
-    # Word rate is marked, not retried; judged on the text that is kept.
-    checks.extend(
-        WindowCheck(window=w.index, problem="word_rate", retried_with=None, resolved=False)
-        for w in windows
-        if "word_rate" in problems[w.index]
-    )
-    checks.sort(key=lambda c: (c.window, c.problem))
-
-    segments = _number(windows, raw)
-    points = choose_clip_points(windows, audio.duration_ms, seed, thresholds)
-    clip_texts = transcriber.transcribe([clip(audio, at, at + thresholds.clip_ms) for at in points])
-    clip_window = Window(index=-1, start_ms=0, end_ms=thresholds.clip_ms, source="uncovered", speakers=[])
-    clip_checks = [
-        match_clip(
-            at,
-            [(at + s, at + e, t) for s, e, t in place_segments(clip_window, clip_raw)],
-            segments,
-            thresholds,
-        )
-        for at, clip_raw in zip(points, clip_texts)
+) -> RawTranscription:
+    """Effort 1: windows from the diarization, every window transcribed, and the clips
+    the timing is checked with."""
+    windows = make_windows(turns, frame_energies(audio), audio.duration_ms, transcriber.config.windowing)
+    sections = [Section(kind=SectionKind.WINDOW, start_ms=w.start_ms, end_ms=w.end_ms) for w in windows]
+    # Apart from the windows, so a clip is never batched with the window it checks.
+    clips = [
+        Section(kind=SectionKind.CLIP, start_ms=at, end_ms=at + thresholds.clip_ms)
+        for at in choose_clip_points(windows, audio.duration_ms, seed, thresholds)
     ]
+    return _transcribe(audio, [sections, clips], windows, config_name=config_name, transcriber=transcriber, effort=1)
 
-    return WindowedTranscript(
+
+def transcribe_sections(
+    audio: DecodedAudio, sections: Sequence[Section], *, config_name: str, transcriber: Transcriber, effort: int
+) -> RawTranscription:
+    """Effort 2 and up: only the sections post-processing asked for."""
+    return _transcribe(audio, [sections], [], config_name=config_name, transcriber=transcriber, effort=effort)
+
+
+def _transcribe(
+    audio: DecodedAudio,
+    groups: Sequence[Sequence[Section]],
+    windows: list[Window],
+    *,
+    config_name: str,
+    transcriber: Transcriber,
+    effort: int,
+) -> RawTranscription:
+    started = time.monotonic()
+    heard = [
+        RawSection(kind=section.kind, start_ms=section.start_ms, end_ms=section.end_ms, segments=segments)
+        for group in groups
+        for section, segments in zip(
+            group, transcriber.transcribe([clip(audio, s.start_ms, s.end_ms) for s in group]), strict=True
+        )
+    ]
+    return RawTranscription(
         config_name=config_name,
-        config=config,
+        config=transcriber.config,
+        effort=effort,
         windows=windows,
-        segments=segments,
-        window_checks=checks,
-        clip_checks=clip_checks,
+        sections=heard,
         decoded_duration_ms=audio.duration_ms,
         elapsed_s=time.monotonic() - started,
         device=transcriber.device,
     )
-
-
-def status_of(transcript: WindowedTranscript, turns: list[DiarizationTurn], thresholds: CheckThresholds) -> CheckStatus:
-    speech = {w.index: speech_ms(w, turns) for w in transcript.windows}
-    rate = words_per_minute(transcript.segments, transcript.decoded_duration_ms)
-    return transcript_status(transcript.window_checks, transcript.clip_checks, speech, thresholds, words_per_min=rate)
-
-
-def _number(windows: list[Window], raw: list[list[RawSegment]]) -> list[WindowedSegment]:
-    segments: list[WindowedSegment] = []
-    for w in windows:
-        for start, end, text in place_segments(w, raw[w.index]):
-            segments.append(WindowedSegment(index=len(segments), window=w.index, start_ms=start, end_ms=end, text=text))
-    return segments

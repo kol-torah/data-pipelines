@@ -3,6 +3,7 @@ from data_pipelines.db.models import (
     AudioFile,
     CheckStatus,
     Diarization,
+    EffortRequest,
     HoldReason,
     HoldSource,
     IngestRule,
@@ -21,6 +22,7 @@ from data_pipelines.db.models import (
     StageRun,
     StageRunStatus,
     Transcript,
+    Transcription,
     UnavailabilityReason,
 )
 
@@ -29,6 +31,7 @@ __all__ = [
     "Base",
     "CheckStatus",
     "Diarization",
+    "EffortRequest",
     "HoldReason",
     "HoldSource",
     "IngestRule",
@@ -47,5 +50,6 @@ __all__ = [
     "StageRun",
     "StageRunStatus",
     "Transcript",
+    "Transcription",
     "UnavailabilityReason",
 ]

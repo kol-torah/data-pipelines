@@ -4,6 +4,7 @@
 import numpy as np
 import pytest
 import torch
+from inmemory import transcribe_lesson
 
 from data_pipelines.processing.audio import SAMPLE_RATE, DecodedAudio, ms_to_samples
 from data_pipelines.processing.text import clean, words
@@ -12,13 +13,14 @@ from data_pipelines.processing.transcript_checks import (
     CheckThresholds,
     RawSegment,
     choose_clip_points,
+    is_known,
     match_clip,
     place_segments,
+    speech_gaps,
     speech_ms,
     transcript_status,
     window_problems,
 )
-from data_pipelines.processing.transcription import transcribe_lesson
 from data_pipelines.processing.transcription_config import TranscriptionConfig
 from data_pipelines.processing.turns import DiarizationTurn
 from data_pipelines.processing.windows import Window
@@ -137,7 +139,8 @@ def test_clip_points_are_seeded_and_in_the_middle_of_windows() -> None:
     points = choose_clip_points(windows, 600_000, seed=42, thresholds=T)
     assert points == choose_clip_points(windows, 600_000, seed=42, thresholds=T)
     assert points != choose_clip_points(windows, 600_000, seed=43, thresholds=T)
-    assert len(points) == 5 and points == sorted(points)
+    # One in every two minutes.
+    assert [at // 120_000 for at in points] == [0, 1, 2, 3, 4]
     for at in points:
         offset = at % 20_000
         assert 5_000 <= offset <= 15_000
@@ -146,7 +149,8 @@ def test_clip_points_are_seeded_and_in_the_middle_of_windows() -> None:
 def test_clip_points_avoid_uncovered_windows_and_the_end() -> None:
     windows = _windows(3)
     windows[0] = windows[0].model_copy(update={"source": "uncovered"})
-    points = choose_clip_points(windows, 60_000, seed=1, thresholds=T)
+    every_window = T.model_copy(update={"clip_every_ms": 20_000})
+    points = choose_clip_points(windows, 60_000, seed=1, thresholds=every_window)
     assert len(points) == 2
     assert all(20_000 <= at <= 48_000 for at in points)
 
@@ -194,13 +198,17 @@ def test_a_clip_with_too_few_words_proves_nothing() -> None:
 
 def test_status() -> None:
     good_clip = ClipCheck(at_ms=0, expected_offset_ms=0, matched=True, clip_words=10, matched_share=1.0)
-    bad_clip = good_clip.model_copy(update={"matched": False})
+    far_off = good_clip.model_copy(update={"matched": False, "expected_offset_ms": 4_000})
+    not_found = good_clip.model_copy(update={"matched": False, "expected_offset_ms": None})
     resolved = WindowCheck(window=0, problem="empty", retried_with="fb", resolved=True)
     unresolved = WindowCheck(window=1, problem="repetition", retried_with="fb", resolved=False)
     speech = {0: 10_000, 1: 10_000, 2: 80_000}
     assert transcript_status([resolved], [good_clip], speech, T, words_per_min=100) == CheckStatus.PASSED
     assert transcript_status([unresolved], [good_clip], speech, T, words_per_min=100) == CheckStatus.FLAGGED
-    assert transcript_status([], [bad_clip], speech, T, words_per_min=100) == CheckStatus.FAILED
+    # One clip in the wrong place is a wrong time; one not found is a place to listen to.
+    assert transcript_status([], [far_off, *[good_clip] * 20], speech, T, words_per_min=100) == CheckStatus.FAILED
+    assert transcript_status([], [not_found, *[good_clip] * 4], speech, T, words_per_min=100) == CheckStatus.FLAGGED
+    assert transcript_status([], [not_found, not_found, *[good_clip] * 4], speech, T, words_per_min=100) == CheckStatus.FAILED
     strict = T.model_copy(update={"max_unresolved_share": 0.05})
     assert transcript_status([unresolved], [good_clip], speech, strict, words_per_min=100) == CheckStatus.FAILED
     # A silent file (lesson 1847): no words, no clips, nothing marked, and still failed.
@@ -273,7 +281,7 @@ def test_transcribe_lesson_puts_every_segment_at_its_true_time() -> None:
     assert [(s.start_ms, s.end_ms, s.text) for s in transcript.segments] == script
     assert [s.index for s in transcript.segments] == list(range(len(script)))
     assert transcript.window_checks == []
-    assert len(transcript.clip_checks) == 5
+    assert len(transcript.clip_checks) == 2  # 200 s
     assert all(c.matched and c.expected_offset_ms is not None and abs(c.expected_offset_ms) < 500 for c in transcript.clip_checks)
     assert fallback.calls == 0  # never loaded
 
@@ -306,13 +314,17 @@ def test_a_window_the_fallback_cant_fix_stays_marked() -> None:
         fallback_name="fb", fallback=lambda: FakeTranscriber(script, loops=loops),  # type: ignore[arg-type, return-value]
         thresholds=T, seed=7,
     )
-    assert transcript.window_checks == [WindowCheck(window=0, problem="repetition", retried_with="fb", resolved=False)]
+    # The speech the loop stood in for, past its 8 s, is filled as a gap; the loop stays.
+    assert transcript.window_checks == [
+        WindowCheck(window=0, problem="gap", retried_with="fb", resolved=True),
+        WindowCheck(window=0, problem="repetition", retried_with="fb", resolved=False),
+    ]
     # Kept, marked, not dropped.
     assert transcript.segments[0].text.startswith("אה,")
 
 
 def test_a_silent_lesson_fails() -> None:
-    from data_pipelines.processing.transcription import status_of
+    from data_pipelines.processing.postprocess import status_of
 
     silence = DecodedAudio(waveform=torch.zeros(1, ms_to_samples(120_000)))
     transcript = transcribe_lesson(
@@ -321,3 +333,126 @@ def test_a_silent_lesson_fails() -> None:
     )
     assert transcript.windows == [] and transcript.segments == [] and transcript.clip_checks == []
     assert status_of(transcript, [], T) == CheckStatus.FAILED
+
+
+# ---- too few words, and gaps ----
+
+
+def _turn(start: int, end: int) -> DiarizationTurn:
+    return DiarizationTurn(start_ms=start, end_ms=end, speaker="A")
+
+
+def test_speech_gaps() -> None:
+    # Overlapping turns count once; short leftovers are not gaps.
+    assert speech_gaps([_turn(0, 10_000), _turn(5_000, 12_000)], [(0, 4_000), (9_000, 11_000)], T) == [(4_000, 9_000)]
+    # Lesson 4795: three short stretches with nothing between them are one gap.
+    turns = [_turn(0, 2_000), _turn(2_400, 4_000), _turn(4_300, 6_000)]
+    assert speech_gaps(turns, [], T) == [(0, 6_000)]
+    # Text between them keeps them apart, and each is too short.
+    assert speech_gaps(turns, [(1_900, 2_500), (3_900, 4_400)], T) == []
+    assert speech_gaps([_turn(0, 30_000)], [], T) == [(0, 25_000), (25_000, 30_000)]
+
+
+def test_text_already_beside_a_gap_is_known() -> None:
+    assert is_known("כן, בבקשה", ["כן, בבקשה."], T)
+    assert not is_known("נכנסתי לשלג ונכנס שלג לתוך הנעל", ["שלום וברכה בבקשה כבודו"], T)
+
+
+def test_a_window_with_too_few_words_is_retried() -> None:
+    turns, script = lesson_script()
+    # The primary skips the first window but for one word.
+    lost = [(1_200, 1_900, "שלום")] + [s for s in script if s[0] > 22_000]
+    transcript = transcribe_lesson(
+        position_audio(), turns, config_name="p", transcriber=FakeTranscriber(lost),  # type: ignore[arg-type]
+        fallback_name="fb", fallback=lambda: FakeTranscriber(script), thresholds=T, seed=7,  # type: ignore[arg-type, return-value]
+    )
+    assert WindowCheck(window=0, problem="word_rate", retried_with="fb", resolved=True) in transcript.window_checks
+    assert [(s.start_ms, s.end_ms, s.text) for s in transcript.segments] == script
+
+
+def test_a_skipped_stretch_is_filled_in_place() -> None:
+    turns, script = lesson_script()
+    transcript = transcribe_lesson(
+        position_audio(), turns, config_name="p", transcriber=FakeTranscriber(script[:10] + script[11:]),  # type: ignore[arg-type]
+        fallback_name="fb", fallback=lambda: FakeTranscriber(script), thresholds=T, seed=7,  # type: ignore[arg-type, return-value]
+    )
+    # Its text differs from its neighbours' by one number, so it counts as known: resolved, not repeated.
+    assert [c.problem for c in transcript.window_checks] == ["gap"] and transcript.window_checks[0].resolved
+    assert len(transcript.segments) == len(script) - 1
+
+    new = [*script[:10], (script[10][0], script[10][1], "נכנסתי לשלג ונכנס שלג לתוך הנעל"), *script[11:]]
+    transcript = transcribe_lesson(
+        position_audio(), turns, config_name="p", transcriber=FakeTranscriber(script[:10] + script[11:]),  # type: ignore[arg-type]
+        fallback_name="fb", fallback=lambda: FakeTranscriber(new), thresholds=T, seed=7,  # type: ignore[arg-type, return-value]
+    )
+    assert [(s.start_ms, s.end_ms, s.text) for s in transcript.segments] == new
+    assert [s.index for s in transcript.segments if s.filled] == [10]
+    assert [s.index for s in transcript.segments] == list(range(len(new)))
+
+
+def test_a_gap_with_nothing_in_it_stays_marked() -> None:
+    turns, script = lesson_script()
+    lost = script[:10] + script[11:]
+    transcript = transcribe_lesson(
+        position_audio(), turns, config_name="p", transcriber=FakeTranscriber(lost),  # type: ignore[arg-type]
+        fallback_name="fb", fallback=lambda: FakeTranscriber(lost), thresholds=T, seed=7,  # type: ignore[arg-type, return-value]
+    )
+    assert [(c.problem, c.resolved) for c in transcript.window_checks] == [("gap", False)]
+
+
+def test_a_loop_where_nobody_speaks_is_marked_no_speech_and_does_not_flag() -> None:
+    from data_pipelines.processing.postprocess import status_of
+
+    # Loud audio throughout, and nobody diarized in the first 20 s: an uncovered window.
+    turns, script = lesson_script()
+    audio = DecodedAudio(waveform=position_audio().waveform * 0.5 + 0.4)
+
+    class Jingle(FakeTranscriber):
+        def transcribe(self, clips: list[np.ndarray]) -> list[list[RawSegment]]:
+            out = super().transcribe([(c - 0.4) / 0.5 for c in clips])
+            return [[RawSegment(0, 5_000, "א" + "ה" * 60)] if not o else o for o in out]
+
+    late = [t for t in turns if t.start_ms > 20_000]
+    model = Jingle([s for s in script if s[0] > 20_000])
+    transcript = transcribe_lesson(
+        audio, late, config_name="p", transcriber=model,  # type: ignore[arg-type]
+        fallback_name="fb", fallback=lambda: model, thresholds=T, seed=7,  # type: ignore[arg-type, return-value]
+    )
+    marked = {s.window for s in transcript.segments if s.no_speech}
+    assert marked and all(transcript.windows[w].source == "uncovered" for w in marked)
+    assert {c.window for c in transcript.window_checks if not c.resolved} == marked
+    assert not any(s.no_speech for s in transcript.segments if s.start_ms > 22_000)
+    assert status_of(transcript, late, T) == CheckStatus.PASSED
+
+    # The same loop where someone was diarized is lost speech: marked as a fault.
+    loop = FakeTranscriber(script, loops={800})
+    transcript = transcribe_lesson(
+        position_audio(), turns, config_name="p", transcriber=loop,  # type: ignore[arg-type]
+        fallback_name="fb", fallback=lambda: loop, thresholds=T, seed=7,  # type: ignore[arg-type, return-value]
+    )
+    assert not any(s.no_speech for s in transcript.segments)
+    # Without its clips: one of them falls inside the loop.
+    assert status_of(transcript.model_copy(update={"clip_checks": []}), turns, T) == CheckStatus.FLAGGED
+
+
+def test_a_bad_clip_gets_another_attempt() -> None:
+    """Lesson 1852: the transcript was right, and the clip's own transcription wasn't."""
+    from data_pipelines.processing.postprocess import status_of
+
+    turns, script = lesson_script()
+
+    class BadAtClips(FakeTranscriber):
+        def transcribe(self, clips: list[np.ndarray]) -> list[list[RawSegment]]:
+            is_clip = [len(c) == ms_to_samples(T.clip_ms) for c in clips]
+            garbled = [RawSegment(0, 12_000, "איך אתה שומע אותי עכשיו טוב מאוד חבר")]
+            return [garbled if bad else out for bad, out in zip(is_clip, super().transcribe(clips))]
+
+    def run(fallback: FakeTranscriber) -> CheckStatus:
+        transcript = transcribe_lesson(
+            position_audio(), turns, config_name="p", transcriber=BadAtClips(script),  # type: ignore[arg-type]
+            fallback_name="fb", fallback=lambda: fallback, thresholds=T, seed=7,  # type: ignore[arg-type, return-value]
+        )
+        return status_of(transcript, turns, T)
+
+    assert run(FakeTranscriber(script)) == CheckStatus.PASSED
+    assert run(BadAtClips(script)) == CheckStatus.FAILED  # none of them found

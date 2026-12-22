@@ -16,3 +16,8 @@ export const getLessonView = (lessonId: number, transcriptId?: number) =>
   apiFetch<LessonPipelineView>(
     `/api/pipeline/lessons/${lessonId}${transcriptId !== undefined ? `?transcript=${transcriptId}` : ''}`,
   )
+
+export type RunView = components['schemas']['RunView']
+export type PassProgress = components['schemas']['PassProgress']
+
+export const getRun = () => apiFetch<RunView>('/api/pipeline/run')

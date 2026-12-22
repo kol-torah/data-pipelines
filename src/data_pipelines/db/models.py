@@ -360,6 +360,7 @@ class LessonHold(Base):
 class Stage(StrEnum):
     DIARIZE = "diarize"
     TRANSCRIBE = "transcribe"
+    POSTPROCESS = "postprocess"
 
 
 class StageRunStatus(StrEnum):
@@ -431,8 +432,63 @@ class Diarization(Base):
     stage_run: Mapped["StageRun"] = relationship()
 
 
+class Transcription(Base):
+    """m1-transcripts-plan.md §5.6: what a model said, as it came. Never updated. Effort 1
+    is a whole lesson; a higher effort is the sections post-processing asked for, and
+    points to the effort 1 row it adds to. Which row is current follows from audio_hash
+    and the active diarization, so there is no is_active."""
+
+    __tablename__ = "transcriptions"
+    __table_args__ = (
+        CheckConstraint("(effort = 1) = (whole_id IS NULL)", name="whole_id"),
+        Index("ix_transcriptions_lesson_id_config_name", "lesson_id", "config_name"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"))
+    stage_run_id: Mapped[int] = mapped_column(ForeignKey("stage_runs.id"), unique=True)
+    diarization_id: Mapped[int] = mapped_column(ForeignKey("diarizations.id"), index=True)
+    whole_id: Mapped[int | None] = mapped_column(ForeignKey("transcriptions.id"), index=True)
+    audio_hash: Mapped[str]
+    config_name: Mapped[str]
+    model_id: Mapped[str]
+    # dict[str, Any]: TranscriptionConfig dumped whole, opaque at the database layer.
+    params: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    effort: Mapped[int]
+    # dict[str, Any]: RawTranscription dumped whole (processing/transcript.py).
+    result: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class EffortRequest(Base):
+    """m1-transcripts-plan.md §5.6: a stretch of a lesson to do again with more effort.
+    For any stage that has efforts, so `kind` and `reason` are the stage's own words.
+    Open while done_run_id is null; post-processing replaces the open ones."""
+
+    __tablename__ = "effort_requests"
+    __table_args__ = (
+        CheckConstraint("effort > 1", name="effort"),
+        CheckConstraint(_in_enum("stage", Stage), name="stage"),
+        Index("uq_effort_requests_section", "base_run_id", "effort", "kind", "start_ms", "end_ms", unique=True),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"), index=True)
+    stage: Mapped[Stage] = mapped_column(TextEnum(Stage))
+    # The run whose output is to be improved: for transcription, the effort 1 run.
+    base_run_id: Mapped[int] = mapped_column(ForeignKey("stage_runs.id"))
+    effort: Mapped[int]
+    kind: Mapped[str]
+    reason: Mapped[str]
+    start_ms: Mapped[int]
+    end_ms: Mapped[int]
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    done_run_id: Mapped[int | None] = mapped_column(ForeignKey("stage_runs.id"), index=True)
+
+
 class Transcript(Base):
-    """m1-transcripts-plan.md §3, §5.4. Same rules as Diarization. A run with
+    """m1-transcripts-plan.md §3, §5.6: what post-processing made of the transcriptions,
+    and what everything later reads. Same rules as Diarization. A run with
     `--no-activate` inserts an inactive row, which is how configurations are compared
     without touching the active transcript."""
 
@@ -452,12 +508,15 @@ class Transcript(Base):
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"))
     stage_run_id: Mapped[int] = mapped_column(ForeignKey("stage_runs.id"), unique=True)
     diarization_id: Mapped[int] = mapped_column(ForeignKey("diarizations.id"), index=True)
+    # The effort 1 transcription it was made from; null for transcripts from before
+    # post-processing was a step of its own.
+    transcription_id: Mapped[int | None] = mapped_column(ForeignKey("transcriptions.id"), index=True)
     audio_hash: Mapped[str]
     config_name: Mapped[str]
     model_id: Mapped[str]
     # dict[str, Any]: TranscriptionConfig dumped whole, opaque at the database layer.
     params: Mapped[dict[str, Any]] = mapped_column(JSONB)
-    # dict[str, Any]: WindowedTranscript dumped whole (processing/transcription.py).
+    # dict[str, Any]: WindowedTranscript dumped whole (processing/transcript.py).
     result: Mapped[dict[str, Any]] = mapped_column(JSONB)
     check_status: Mapped[CheckStatus] = mapped_column(TextEnum(CheckStatus))
     is_active: Mapped[bool] = mapped_column(Boolean)

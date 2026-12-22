@@ -10,6 +10,7 @@ import { JumpControls } from '../components/JumpControls'
 import { SourceLink } from '../components/SourceLink'
 import { TimedList } from '../components/TimedList'
 import { PlaybackProvider, usePlayback } from '../contexts/PlaybackContext'
+import { offsetStats } from '../lib/clipOffsets'
 import { formatTime } from '../lib/formatTime'
 
 // One lesson's stored diarization and transcript against its audio: what the pilot's
@@ -20,6 +21,7 @@ const PROBLEMS: Record<string, string> = {
   repetition: 'חזרה',
   empty: 'ריק',
   word_rate: 'קצב מילים',
+  gap: 'דיבור ללא תמלול',
 }
 
 interface SpeakerInfo {
@@ -249,17 +251,61 @@ function Checks({ transcript }: { transcript: TranscriptRead }) {
           </button>
         ))}
       </div>
-      <p className="kt-meta" style={{ marginTop: 'var(--kt-space-3)' }}>
+      <ClipChecks clips={transcript.clip_checks} />
+    </div>
+  )
+}
+
+// The clips are random samples, not problem spots: only those that failed get a button.
+function ClipChecks({ clips }: { clips: TranscriptRead['clip_checks'] }) {
+  const { seek } = usePlayback()
+  const spacing = { marginTop: 'var(--kt-space-3)' }
+  if (clips.length === 0) {
+    return (
+      <p className="kt-meta" style={spacing}>
         בדיקות קטעים: קטע של 12 שנ׳ תומלל לבד ונמצא בתמלול. היסט = כמה התמלול מקדים (−) או מאחר (+).
       </p>
+    )
+  }
+  const failed = clips.filter((c) => !c.matched)
+  const stats = offsetStats(clips.map((c) => c.expected_offset_ms))
+  const summary = stats && (
+    <>
+      היסט ממוצע <Seconds ms={stats.meanMs} /> שנ׳
+      {stats.sdMs !== null && (
+        <>
+          , סטיית תקן <Seconds ms={stats.sdMs} /> שנ׳
+        </>
+      )}{' '}
+      ({stats.count === 1 ? 'קטע אחד' : `${stats.count} קטעים`})
+    </>
+  )
+
+  if (failed.length === 0) {
+    return (
+      <p className="kt-meta" style={spacing}>
+        {summary ? <>תזמון תקין: {summary}</> : 'לא ניתן היה למדוד את התזמון: בקטעים שנבדקו היו מעט מדי מילים.'}
+      </p>
+    )
+  }
+  return (
+    <>
+      {summary && (
+        <p className="kt-meta" style={spacing}>
+          בדיקות קטעים: {summary}
+        </p>
+      )}
+      <p className="kt-meta" style={spacing}>
+        במקומות הבאים קטע הבדיקה לא נמצא בתמלול, או נמצא בהיסט של יותר מ־3 שנ׳. כדאי להאזין להם.
+      </p>
       <div className="kt-checks">
-        {transcript.clip_checks.map((c) => (
+        {failed.map((c) => (
           <button key={c.at_ms} type="button" className="kt-btn kt-btn--secondary" onClick={() => seek(c.at_ms)}>
             <span className="kt-time">{formatTime(c.at_ms)}</span> ·{' '}
-            {c.expected_offset_ms != null ? (
-              <span className="kt-time">{(c.expected_offset_ms / 1000).toFixed(2)} שנ׳</span>
-            ) : c.matched ? (
-              'מעט מדי מילים'
+            {c.expected_offset_ms !== null ? (
+              <>
+                היסט <Seconds ms={c.expected_offset_ms} /> שנ׳
+              </>
             ) : (
               <span className="kt-error">לא נמצא</span>
             )}{' '}
@@ -267,8 +313,15 @@ function Checks({ transcript }: { transcript: TranscriptRead }) {
           </button>
         ))}
       </div>
-    </div>
+    </>
   )
+}
+
+// kt-time isolates the number as ltr, so its sign stays on its left inside Hebrew text.
+function Seconds({ ms }: { ms: number }) {
+  // Rounding first avoids "-0.00".
+  const seconds = Math.round(ms / 10) / 100 || 0
+  return <span className="kt-time">{seconds.toFixed(2).replace('-', '−')}</span>
 }
 
 function TranscriptList({ segments, speakers }: { segments: SegmentRead[]; speakers: Map<string, SpeakerInfo> }) {
@@ -285,13 +338,18 @@ function TranscriptList({ segments, speakers }: { segments: SegmentRead[]; speak
             <div className="kt-row-time kt-time">{formatTime(segment.start_ms)}</div>
             <div className="kt-row-summary">
               {changed && <SpeakerChip info={segment.speaker ? speakers.get(segment.speaker) : undefined} />}
+              {segment.no_speech && (
+                <span className="kt-chip kt-chip--other" style={{ marginInlineEnd: 'var(--kt-space-2)' }}>
+                  ללא דיבור
+                </span>
+              )}
               {segment.problems.map((p) => (
                 <span key={p} className="kt-chip kt-chip--other" style={{ marginInlineEnd: 'var(--kt-space-2)' }}>
                   {PROBLEMS[p] ?? p}
                 </span>
               ))}
               {segment.text}
-              {segment.from_fallback && <span className="kt-note">(ניסיון חוזר)</span>}
+              {segment.from_retry && <span className="kt-note">(ניסיון חוזר)</span>}
             </div>
           </>
         )

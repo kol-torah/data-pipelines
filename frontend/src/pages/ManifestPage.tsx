@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getManifest } from '../api/pipeline'
 import type { ManifestRow } from '../api/pipeline'
 import { CheckStatusBadge } from '../components/CheckStatusBadge'
+import { RunStatusCard } from '../components/RunStatus'
+import { useRun } from '../lib/useRun'
 import { formatTime } from '../lib/formatTime'
 
 // A manifest's lessons (the pilot, m1-transcripts-plan.md §8.1) and what stages 5 and
@@ -11,11 +13,12 @@ import { formatTime } from '../lib/formatTime'
 export function ManifestPage() {
   const { name = 'pilot' } = useParams()
   const navigate = useNavigate()
+  const { data: run } = useRun()
   const { data: rows, error } = useQuery({
     queryKey: ['pipeline', 'manifest', name],
     queryFn: () => getManifest(name),
-    refetchInterval: (query) =>
-      query.state.data?.some((r) => r.transcript_status === null && r.open_holds.length === 0) ? 30_000 : false,
+    // Lessons fill in while a run is going.
+    refetchInterval: run?.status === 'running' ? 15_000 : false,
   })
 
   if (error) return <p className="kt-error">{error.message}</p>
@@ -35,6 +38,7 @@ export function ManifestPage() {
           {waiting > 0 && <> · ממתינים {waiting}</>}
         </p>
       </div>
+      <RunStatusCard />
       {[...bySeries].map(([series, seriesRows]) => (
         <div className="kt-card" key={series}>
           <h3>{series}</h3>
@@ -90,7 +94,11 @@ export function ManifestPage() {
                   {row.worst_clip_offset_ms != null && (
                     <span className="kt-time">{(row.worst_clip_offset_ms / 1000).toFixed(1)} שנ'</span>
                   )}
-                  {(row.unmatched_clips ?? 0) > 0 && <span className="kt-error"> {row.unmatched_clips} לא נמצאו</span>}
+                  {(row.unmatched_clips ?? 0) > 0 && (
+                    <span className="kt-error" style={{ display: 'block' }}>
+                      <bdi>קטעים שלא נמצאו: {row.unmatched_clips}</bdi>
+                    </span>
+                  )}
                 </span>
               </div>
             ))}

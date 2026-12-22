@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 from data_pipelines.config import AudioSettings
 from data_pipelines.db import Stage
 from data_pipelines.pipelines.audio.passes import PassSummary, cached_audio, now, run_pass
+from data_pipelines.pipelines.audio.progress import RunTracker
 from data_pipelines.pipelines.audio.state import Attempt, LessonJob, record_diarization, record_failure
 from data_pipelines.processing.audio import decode
 from data_pipelines.processing.diarization import DiarizationParams, Diarizer
@@ -38,6 +39,7 @@ def diarize_pass(
     git_sha: str,
     git_dirty: bool,
     quiet: bool = False,
+    tracker: RunTracker | None = None,
 ) -> PassSummary:
     if not jobs:
         print("diarize: nothing to do")
@@ -47,13 +49,14 @@ def diarize_pass(
     diarizer = Diarizer(params, hf_token)
     current = _Current()
 
-    def process(job: LessonJob) -> None:
+    def process(job: LessonJob) -> str:
         started = current.started_at = now()
         current.decoded_ms = None
         audio = decode(cached_audio(job, cache_root))
         current.decoded_ms = audio.duration_ms
         output = diarizer.run(audio)
         record_diarization(session, job, output, Attempt(started, now(), git_sha, git_dirty))
+        return f"{len({t.speaker for t in output.turns})} speakers"
 
     def on_failure(job: LessonJob, error: BaseException) -> None:
         attempt = Attempt(current.started_at or now(), now(), git_sha, git_dirty)
@@ -68,4 +71,4 @@ def diarize_pass(
             "".join(traceback.format_exception(error)),
         )
 
-    return run_pass("diarize", jobs, process, on_failure, quiet=quiet)
+    return run_pass("diarize", jobs, process, on_failure, quiet=quiet, tracker=tracker)

@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import markUrl from '../assets/logo/mark.svg'
+import { RunIndicator } from './RunStatus'
 
 // .kt-header/.kt-logo/.kt-wordmark, vendored from ../documentation/design/ui
 // (admin-lab-plan.md §0.1) — drops .kt-searchbar, not used by this app.
@@ -13,6 +14,7 @@ export function Header() {
       <span className="kt-meta" style={{ flex: 1 }}>
         מעבדה — עיבוד שיעורים
       </span>
+      <RunIndicator />
       <nav className="kt-admin-nav">
         <NavLink to="/speakers" className={({ isActive }) => (isActive ? 'is-active' : undefined)}>
           דוברים

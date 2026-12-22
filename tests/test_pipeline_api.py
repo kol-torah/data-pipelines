@@ -14,9 +14,25 @@ from data_pipelines.admin_lab_api.main import app
 from data_pipelines.admin_lab_api.routers import pipeline
 from data_pipelines.db import HoldReason, Lesson
 from data_pipelines.pipelines.audio.holds import add_hold
-from data_pipelines.pipelines.audio.state import Attempt, Order, jobs_for, needs_transcription, record_diarization, record_transcript
+from data_pipelines.pipelines.audio.state import Attempt, Order, jobs_for, record_diarization
+from data_pipelines.pipelines.audio.transcription_state import (
+    PostprocessParams,
+    needs_postprocessing,
+    needs_transcription,
+    record_postprocessed,
+    record_transcription,
+)
 from data_pipelines.processing.diarization_result import DiarizationOutput, DiarizationParams
-from data_pipelines.processing.transcript import CheckStatus, ClipCheck, WindowCheck, WindowedSegment, WindowedTranscript
+from data_pipelines.processing.postprocess import Postprocessed
+from data_pipelines.processing.transcript import (
+    CheckStatus,
+    ClipCheck,
+    RawTranscription,
+    WindowCheck,
+    WindowedSegment,
+    WindowedTranscript,
+)
+from data_pipelines.processing.transcript_checks import CheckThresholds
 from data_pipelines.processing.transcription_config import TranscriptionConfig
 from data_pipelines.processing.turns import DiarizationTurn, dominant_speaker, running_ends
 from data_pipelines.processing.windows import Window
@@ -52,7 +68,8 @@ def diarized(db: Session, lesson: Lesson) -> None:
 
 
 def transcribed(db: Session, lesson: Lesson, status: CheckStatus = CheckStatus.FLAGGED) -> int:
-    [work] = needs_transcription(db, jobs_for(db, [lesson.id], Order.NEWEST), "turbo", force=True)
+    """A transcript with these contents, recorded the way the pipeline does."""
+    jobs = jobs_for(db, [lesson.id], Order.NEWEST)
     windows = [
         Window(index=0, start_ms=0, end_ms=20_000, source="diarization", speakers=["RABBI", "CALLER"]),
         Window(index=1, start_ms=25_000, end_ms=29_000, source="uncovered", speakers=[]),
@@ -75,7 +92,17 @@ def transcribed(db: Session, lesson: Lesson, status: CheckStatus = CheckStatus.F
         elapsed_s=1.0,
         device="cpu",
     )
-    return record_transcript(db, work, result, status, ATTEMPT, activate=True).id
+    [work] = needs_transcription(db, jobs, "turbo", force=True)
+    raw = RawTranscription(
+        config_name="turbo", config=result.config, effort=1, windows=windows, sections=[],
+        decoded_duration_ms=30_000, elapsed_s=1.0, device="cpu",
+    )
+    record_transcription(db, work, raw, ATTEMPT)
+    [post] = needs_postprocessing(db, jobs, ["turbo"])
+    params = PostprocessParams(thresholds=CheckThresholds(), max_effort=1)
+    row = record_postprocessed(db, post, Postprocessed(result, status, []), params, ATTEMPT, activate=True)
+    assert row is not None
+    return row.id
 
 
 @pytest.fixture
@@ -100,7 +127,7 @@ def test_lesson_view(db: Session, catalogue: Catalogue, client: TestClient) -> N
     assert [t["id"] for t in view["transcripts"]] == [second, first]
     transcript = view["transcript"]
     assert transcript["id"] == second and transcript["check_status"] == "flagged" and not transcript["stale"]
-    assert [(s["speaker"], s["problems"], s["from_fallback"]) for s in transcript["segments"]] == [
+    assert [(s["speaker"], s["problems"], s["from_retry"]) for s in transcript["segments"]] == [
         ("RABBI", [], True),
         ("CALLER", [], True),
         (None, ["repetition"], False),

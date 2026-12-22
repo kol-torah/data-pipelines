@@ -21,10 +21,10 @@ series = [
     "r-chaim-eideles-derech-chaim",
 ]
 diarization_model = "ivrit-ai/pyannote-speaker-diarization-3.1"
-# The configuration whose transcripts are activated, and the one a failing window is
-# retried with. Placeholders until the decision of the plan's §8.
-transcription_config = "turbo_greedy"
-fallback_config = "large_v3_beam5"
+# By effort: the first transcribes whole lessons, each next one only the sections the one
+# before didn't do well enough. Any number of levels. Placeholders until the decision of
+# the plan's §8.
+transcription_efforts = ["turbo_greedy", "large_v3_beam5"]
 # Shorter lessons are held as `short`. Per-series overrides go in
 # [audio.series_min_duration_s], by slug.
 min_duration_s = 600

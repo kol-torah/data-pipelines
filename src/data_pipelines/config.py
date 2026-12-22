@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Self
 
-from pydantic import BaseModel, SecretStr, field_validator, model_validator
+from pydantic import BaseModel, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import (
     BaseSettings,
     PydanticBaseSettingsSource,
@@ -23,10 +23,10 @@ class AudioSettings(BaseModel):
     # enter by accident.
     series: list[str]
     diarization_model: str
-    # Names of entries in transcription_configs: the one whose transcripts are
-    # activated, and the one a failing window is retried with.
-    transcription_config: str
-    fallback_config: str
+    # Names of entries in transcription_configs, by effort: the first transcribes whole
+    # lessons, each next one only the sections the one before didn't do well enough
+    # (m1-transcripts-plan.md §5.6).
+    transcription_efforts: list[str] = Field(min_length=1)
     transcription_configs: dict[str, TranscriptionConfig]
     # Shorter lessons are held (`short`). Per-series overrides by slug.
     min_duration_s: float = 600
@@ -36,13 +36,19 @@ class AudioSettings(BaseModel):
 
     @model_validator(mode="after")
     def _names_exist(self) -> Self:
-        for name in (self.transcription_config, self.fallback_config):
+        for name in self.transcription_efforts:
             if name not in self.transcription_configs:
                 raise ValueError(f"[audio] names transcription config {name!r}, which isn't defined")
+        if len(set(self.transcription_efforts)) != len(self.transcription_efforts):
+            raise ValueError("[audio] transcription_efforts names a configuration twice")
         unknown = set(self.series_min_duration_s) - set(self.series)
         if unknown:
             raise ValueError(f"[audio] series_min_duration_s names series not in [audio] series: {sorted(unknown)}")
         return self
+
+    def efforts_for(self, config_name: str) -> list[str]:
+        """The configurations by effort when whole lessons are done with this one."""
+        return [config_name, *(name for name in self.transcription_efforts[1:] if name != config_name)]
 
     def min_duration_for(self, series_slug: str) -> float:
         return self.series_min_duration_s.get(series_slug, self.min_duration_s)

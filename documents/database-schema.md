@@ -325,10 +325,10 @@ source, writing `deleted_at_source`, is a planned follow-up
 (`emess-radio-plan.md` §6.1). The check constraint gains that reason in the same
 migration that introduces it.
 
-### 3.8 Audio stages: `lesson_holds`, `stage_runs`, `diarizations`, `transcripts`
+### 3.8 Audio stages: `lesson_holds`, `stage_runs`, `diarizations`, `transcriptions`, `effort_requests`, `transcripts`
 
 The tables of stages 4–6 (eligibility, diarize, transcribe), from
-`documents/plans/m1-transcripts-plan.md` §3. Models in `db/models.py`; text columns with
+`documents/plans/m1-transcripts-plan.md` §3 and §5.6. Models in `db/models.py`; text columns with
 a fixed vocabulary are kept in step with their `StrEnum` by check constraints.
 
 **`lesson_holds`.** A lesson a person has to look at before it is processed or shown.
@@ -354,7 +354,7 @@ never deleted, so eligibility doesn't recreate an automatic hold a person cleare
 | ------------------- | ----------- | ------------------------ | ----- |
 | `id`                | bigint      | PK                       | |
 | `lesson_id`         | bigint      | FK → `lessons.id`        | indexed with `stage` |
-| `stage`             | text        | check: `diarize`, `transcribe` | M2 adds the LLM stages |
+| `stage`             | text        | check: `diarize`, `transcribe`, `postprocess` | M2 adds the LLM stages |
 | `config_name`       | text        | nullable                 | the named transcription configuration |
 | `status`            | text        | check: `ok`, `failed`    | |
 | `params`            | jsonb       |                          | the stage's typed params, dumped whole |
@@ -374,8 +374,9 @@ artifact is stale and treated as missing.
 | `lesson_id`      | bigint | FK → `lessons.id` |
 | `stage_run_id`   | bigint | FK → `stage_runs.id`, unique |
 | `diarization_id` | bigint | transcripts only: FK → `diarizations.id`, the turns its windows came from |
+| `transcription_id` | bigint | transcripts only, nullable: FK → `transcriptions.id`, the effort 1 row it was made from; null for transcripts older than post-processing |
 | `audio_hash`     | text   | |
-| `config_name`    | text   | transcripts only |
+| `config_name`    | text   | transcripts only: the effort 1 configuration |
 | `model_id`       | text   | |
 | `params`         | jsonb  | `DiarizationParams` / `TranscriptionConfig` |
 | `result`         | jsonb  | `DiarizationOutput` / `WindowedTranscript` |
@@ -383,8 +384,34 @@ artifact is stale and treated as missing.
 | `is_active`      | bool   | |
 | `created_at`     | timestamptz | |
 
+**`transcriptions`.** What a model said, as it came; never updated. It has `lesson_id`,
+`stage_run_id`, `diarization_id`, `audio_hash`, `config_name`, `model_id`, `params` and
+`created_at` as above, and no `is_active`: which row is current follows from the hash and
+the active diarization.
+
+| Column     | Type   | Notes |
+| ---------- | ------ | ----- |
+| `effort`   | bigint | 1: a whole lesson. Above it: the sections asked for |
+| `whole_id` | bigint | nullable, FK → `transcriptions.id`: the effort 1 row it adds to; null exactly at effort 1 (check) |
+| `result`   | jsonb  | `RawTranscription` |
+
+**`effort_requests`.** A stretch of a lesson to do again with more effort. For every stage
+that has efforts, so `kind` and `reason` are the stage's own words and unchecked.
+
+| Column        | Type   | Notes |
+| ------------- | ------ | ----- |
+| `id`          | bigint | PK |
+| `lesson_id`   | bigint | FK → `lessons.id` |
+| `stage`       | text   | the stage that is to do it |
+| `base_run_id` | bigint | FK → `stage_runs.id`: the run whose output is to be improved |
+| `effort`      | bigint | above 1 |
+| `kind`, `reason` | text | transcription: `window`, `gap` or `clip`, and the problem |
+| `start_ms`, `end_ms` | bigint | unique with `base_run_id`, `effort` and `kind` |
+| `created_at`  | timestamptz | |
+| `done_run_id` | bigint | nullable, FK → `stage_runs.id`: the run that did it; null = open |
+
 `reset_series` (and the admin reset that calls it) refuses a series any of whose lessons
-has a diarization or a transcript, unless forced (`--force`, `?force=true`), which
+has a diarization, a transcription or a transcript, unless forced (`--force`, `?force=true`), which
 deletes those too. Holds and stage runs are deleted with their lessons.
 
 ---

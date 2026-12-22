@@ -1,13 +1,11 @@
-"""Stage 6: transcription pass (m1-transcripts-plan.md §5.3–§5.4). Run through run.py.
+"""Stage 6, the model part: transcription at one effort (m1-transcripts-plan.md §5.3,
+§5.6). Run through run.py.
 
-Loads the named configuration once (and the fallback only when a window first needs a
-retry), then for each lesson: decode, window from its active diarization, transcribe,
-check, and store the transcript with its check status, active unless told otherwise.
+At effort 1 a job is a whole lesson; above it, the sections post-processing asked for.
+Everything the model says is stored as it came. s06_postprocess.py makes the transcript.
 """
 
 import traceback
-from dataclasses import dataclass
-from datetime import datetime
 from pathlib import Path
 
 from sqlalchemy.orm import Session
@@ -15,84 +13,74 @@ from sqlalchemy.orm import Session
 from data_pipelines.config import AudioSettings
 from data_pipelines.db import Diarization, Stage
 from data_pipelines.pipelines.audio.passes import PassSummary, cached_audio, now, run_pass
-from data_pipelines.pipelines.audio.state import (
-    Attempt,
-    LessonJob,
-    TranscriptionJob,
-    record_failure,
-    record_transcript,
-)
+from data_pipelines.pipelines.audio.progress import RunTracker
+from data_pipelines.pipelines.audio.state import Attempt, LessonJob, record_failure
+from data_pipelines.pipelines.audio.transcription_state import TranscriptionJob, record_transcription
 from data_pipelines.processing.audio import decode
 from data_pipelines.processing.diarization_result import DiarizationOutput
-from data_pipelines.processing.transcription import Transcriber, clip_seed, status_of, transcribe_lesson
+from data_pipelines.processing.transcription import Transcriber, clip_seed, transcribe_sections, transcribe_whole
 
 
-@dataclass
-class _Current:
-    started_at: datetime | None = None
-    decoded_ms: int | None = None
+class Transcribers:
+    """The models of a run, each loaded when first needed and kept: the loop comes back
+    to them."""
+
+    def __init__(self, audio_settings: AudioSettings) -> None:
+        self._configs = audio_settings.transcription_configs
+        self._loaded: dict[str, Transcriber] = {}
+
+    def get(self, config_name: str) -> Transcriber:
+        if config_name not in self._loaded:
+            config = self._configs[config_name]
+            print(f"loading {config_name}: {config.model_id} (beam {config.beam_size})")
+            self._loaded[config_name] = Transcriber(config)
+        return self._loaded[config_name]
 
 
 def transcribe_pass(
     session: Session,
     work: list[TranscriptionJob],
     audio_settings: AudioSettings,
+    transcribers: Transcribers,
     *,
     config_name: str,
-    activate: bool,
+    effort: int,
     cache_root: Path,
     git_sha: str,
     git_dirty: bool,
     quiet: bool = False,
+    tracker: RunTracker | None = None,
 ) -> PassSummary:
-    label = f"transcribe[{config_name}]"
     if not work:
-        print(f"{label}: nothing to do")
         return PassSummary()
-    config = audio_settings.transcription_configs[config_name]
-    fallback_name = audio_settings.fallback_config
-    thresholds = audio_settings.checks
-    print(f"{label}: loading {config.model_id} (beam {config.beam_size})")
-    transcriber = Transcriber(config)
-    loaded: dict[str, Transcriber] = {}
-
-    def fallback() -> Transcriber:
-        if fallback_name not in loaded:
-            fallback_config = audio_settings.transcription_configs[fallback_name]
-            print(f"{label}: loading fallback {fallback_name} ({fallback_config.model_id})")
-            loaded[fallback_name] = Transcriber(fallback_config)
-        return loaded[fallback_name]
-
+    transcriber = transcribers.get(config_name)
     by_lesson = {w.job.lesson_id: w for w in work}
-    current = _Current()
+    # Of the lesson in progress, for the record if it fails.
+    started = now()
+    decoded_ms: int | None = None
 
-    def process(job: LessonJob) -> None:
-        started = current.started_at = now()
-        current.decoded_ms = None
+    def process(job: LessonJob) -> str:
+        nonlocal started, decoded_ms
+        started, decoded_ms = now(), None
         item = by_lesson[job.lesson_id]
-        diarization = session.get_one(Diarization, item.diarization_id)
-        turns = DiarizationOutput.model_validate(diarization.result).turns
         audio = decode(cached_audio(job, cache_root))
-        current.decoded_ms = audio.duration_ms
-        transcript = transcribe_lesson(
-            audio,
-            turns,
-            config_name=config_name,
-            transcriber=transcriber,
-            fallback_name=fallback_name,
-            fallback=fallback,
-            thresholds=thresholds,
-            seed=clip_seed(job.lesson_id, job.content_hash),
-        )
-        status = status_of(transcript, turns, thresholds)
-        record_transcript(session, item, transcript, status, Attempt(started, now(), git_sha, git_dirty), activate=activate)
-        if not quiet:
-            unresolved = len({c.window for c in transcript.window_checks if not c.resolved})
-            off = [c.expected_offset_ms for c in transcript.clip_checks if c.expected_offset_ms is not None]
-            print(
-                f"  {job.lesson_id}: {status.value}; {len(transcript.windows)} windows, "
-                f"{unresolved} unresolved; clip offsets {off} ms"
+        decoded_ms = audio.duration_ms
+        if item.whole_id is None:
+            diarization = session.get_one(Diarization, item.diarization_id)
+            raw = transcribe_whole(
+                audio,
+                DiarizationOutput.model_validate(diarization.result).turns,
+                config_name=config_name,
+                transcriber=transcriber,
+                thresholds=audio_settings.checks,
+                seed=clip_seed(job.lesson_id, job.content_hash),
             )
+        else:
+            raw = transcribe_sections(
+                audio, item.requests, config_name=config_name, transcriber=transcriber, effort=effort
+            )
+        record_transcription(session, item, raw, Attempt(started, now(), git_sha, git_dirty))
+        return f"{len(raw.sections)} sections"
 
     def on_failure(job: LessonJob, error: BaseException) -> None:
         record_failure(
@@ -100,10 +88,11 @@ def transcribe_pass(
             job.lesson_id,
             Stage.TRANSCRIBE,
             config_name,
-            config.model_dump(mode="json"),
-            Attempt(current.started_at or now(), now(), git_sha, git_dirty),
-            current.decoded_ms,
+            transcriber.config.model_dump(mode="json"),
+            Attempt(started, now(), git_sha, git_dirty),
+            decoded_ms,
             "".join(traceback.format_exception(error)),
         )
 
-    return run_pass(label, [w.job for w in work], process, on_failure, quiet=quiet)
+    label = f"transcribe[{config_name}]" + (f" effort {effort}" if effort > 1 else "")
+    return run_pass(label, [w.job for w in work], process, on_failure, quiet=quiet, tracker=tracker)

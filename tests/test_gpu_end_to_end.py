@@ -5,6 +5,7 @@ itself never processes it)."""
 
 import pytest
 import torch
+from inmemory import transcribe_lesson
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
@@ -12,7 +13,8 @@ from data_pipelines.config import get_settings
 from data_pipelines.db import AudioFile
 from data_pipelines.processing.audio import decode
 from data_pipelines.processing.diarization import DiarizationParams, Diarizer
-from data_pipelines.processing.transcription import Transcriber, clip_seed, status_of, transcribe_lesson
+from data_pipelines.processing.postprocess import status_of
+from data_pipelines.processing.transcription import Transcriber, clip_seed
 
 LESSON = 1778
 
@@ -33,7 +35,7 @@ def test_diarize_and_transcribe_a_short_lesson() -> None:
     diarization = Diarizer(DiarizationParams(model_id=settings.audio.diarization_model), settings.hf_token.get_secret_value()).run(audio)
     assert diarization.turns and diarization.decoded_duration_ms == audio.duration_ms
 
-    name = settings.audio.transcription_config
+    name = settings.audio.transcription_efforts[0]
     transcriber = Transcriber(settings.audio.transcription_configs[name])
     transcript = transcribe_lesson(
         audio,

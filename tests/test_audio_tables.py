@@ -13,6 +13,7 @@ from data_pipelines.db import (
     Base,
     CheckStatus,
     Diarization,
+    EffortRequest,
     HoldReason,
     HoldSource,
     Lesson,
@@ -21,6 +22,7 @@ from data_pipelines.db import (
     StageRun,
     StageRunStatus,
     Transcript,
+    Transcription,
 )
 from data_pipelines.lab import models as _lab_models  # noqa: F401  (lab.lab_jobs on Base)
 from data_pipelines.pipelines.discover.reset_series import LessonsHaveArtifacts, delete_series_lessons
@@ -167,11 +169,30 @@ def test_a_forced_reset_deletes_transcripts_and_diarizations(db: Session, catalo
     d = diarization(db, lesson, active=False)
     transcript(db, lesson, d, active=False)
     transcript(db, lesson, diarization(db, lesson, active=True), active=True)
+    whole = Transcription(
+        lesson_id=lesson.id, stage_run_id=stage_run(db, lesson, Stage.TRANSCRIBE).id, diarization_id=d.id,
+        audio_hash="h", config_name="a", model_id="a", params={}, effort=1, result={},
+    )
+    db.add(whole)
+    db.flush()
+    more = stage_run(db, lesson, Stage.TRANSCRIBE)
+    db.add_all([
+        Transcription(
+            lesson_id=lesson.id, stage_run_id=more.id, diarization_id=d.id, whole_id=whole.id,
+            audio_hash="h", config_name="b", model_id="b", params={}, effort=2, result={},
+        ),
+        EffortRequest(
+            lesson_id=lesson.id, stage=Stage.TRANSCRIBE, base_run_id=whole.stage_run_id, effort=2, kind="gap",
+            reason="gap", start_ms=0, end_ms=5_000, done_run_id=more.id,
+        ),
+    ])
+    db.flush()
     other = catalogue.lesson(catalogue.series("other"))
     kept = transcript(db, other, diarization(db, other, active=True), active=True)
 
     assert delete_series_lessons(db, series, force=True) == 1
     assert db.scalars(select(Transcript.id)).all() == [kept.id]
+    assert db.scalars(select(Transcription)).all() == [] and db.scalars(select(EffortRequest)).all() == []
     assert db.scalars(select(Diarization.id)).all() == [kept.diarization_id]
     assert db.scalars(select(StageRun.lesson_id).distinct()).all() == [other.id]
 

@@ -352,6 +352,22 @@ missed questions become visible.
 - `end_ms`: the end of the last contiguous answer span. It is a hint, and the player
   doesn't stop there, so a late qualification by the rabbi is not cut off.
 
+### 6.4 Effort levels
+
+Decided by Itay on 2026-12-22. The LLM stages use the loop built for transcription
+(`m1-transcripts-plan.md` §5.6): the model step stores its raw output, a step without a
+model checks it, and what isn't good enough is asked for again at the next level, for
+those questions or stretches of text only. The levels are an ordered list in
+`config.toml`: a local model first, then hosted ones from the cheapest up, starting with
+gpt-6-luna. Requests go in `effort_requests`.
+
+Open, for M2: what tells a good result from a bad one here (transcription has mechanical
+checks, segmentation needs its own), and a spending limit on hosted levels, which local
+ones don't need.
+
+A question stores its audio start and end beside its segment indices, and the transcript
+it came from, because rebuilding a transcript can renumber segments.
+
 ## 7. Stage 8: formulation
 
 A separate call from segmentation, so that wording can be rerun without moving

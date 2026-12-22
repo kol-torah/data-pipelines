@@ -2,10 +2,12 @@
 lesson, and the pilot's overview (m1-transcripts-plan.md §8)."""
 
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel
 
 from data_pipelines.db.models import HoldReason
+from data_pipelines.pipelines.audio.progress import RunState
 from data_pipelines.processing.transcript import CheckStatus, ClipCheck, Problem, WindowCheck
 from data_pipelines.processing.turns import DiarizationTurn
 from data_pipelines.processing.windows import Window
@@ -59,8 +61,10 @@ class SegmentRead(BaseModel):
     speaker: str | None
     # Problems of the segment's window that the retry didn't resolve.
     problems: list[Problem]
-    # The window's text came from the fallback configuration.
-    from_fallback: bool
+    # From an attempt above effort 1.
+    from_retry: bool
+    # Nobody speaks here: a jingle written as a loop.
+    no_speech: bool
 
 
 class TranscriptRead(TranscriptSummary):
@@ -110,3 +114,14 @@ class ManifestRow(BaseModel):
     worst_clip_offset_ms: int | None
     unmatched_clips: int | None
     open_holds: list[HoldReason]
+
+
+class RunView(BaseModel):
+    # The latest audio run's own account (pipelines/audio/progress.py); None if there
+    # has never been one.
+    state: RunState | None
+    # Its advisory lock is held: a run is alive.
+    lock_held: bool
+    # The state's status, except that a run that says it is running but no longer holds
+    # the lock was killed: interrupted.
+    status: Literal["running", "done", "aborted", "stopped", "interrupted"] | None

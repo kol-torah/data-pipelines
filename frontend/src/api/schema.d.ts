@@ -323,6 +323,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/pipeline/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Run */
+        get: operations["get_run_api_pipeline_run_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/pipeline/manifests/{name}": {
         parameters: {
             query?: never;
@@ -398,6 +415,20 @@ export interface components {
             /** Matched Share */
             matched_share: number;
         };
+        /** CurrentLesson */
+        CurrentLesson: {
+            /** Lesson Id */
+            lesson_id: number;
+            /** Series Slug */
+            series_slug: string;
+            /** Duration S */
+            duration_s: number;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+        };
         /** DiarizationRead */
         DiarizationRead: {
             /** Id */
@@ -428,6 +459,21 @@ export interface components {
             end_ms: number;
             /** Speaker */
             speaker: string;
+        };
+        /** FinishedLesson */
+        FinishedLesson: {
+            /** Lesson Id */
+            lesson_id: number;
+            /** Series Slug */
+            series_slug: string;
+            /** Ok */
+            ok: boolean;
+            /** Elapsed S */
+            elapsed_s: number;
+            /** Duration S */
+            duration_s: number;
+            /** Note */
+            note: string | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -742,6 +788,52 @@ export interface components {
             /** Speaker */
             speaker: string | null;
         };
+        /** PassProgress */
+        PassProgress: {
+            /** Label */
+            label: string;
+            /** Lessons Total */
+            lessons_total: number;
+            /**
+             * Lessons Done
+             * @default 0
+             */
+            lessons_done: number;
+            /**
+             * Lessons Failed
+             * @default 0
+             */
+            lessons_failed: number;
+            /** Audio Total S */
+            audio_total_s: number;
+            /**
+             * Audio Done S
+             * @default 0
+             */
+            audio_done_s: number;
+            /**
+             * Elapsed S
+             * @default 0
+             */
+            elapsed_s: number;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Ended At */
+            ended_at?: string | null;
+            /**
+             * Aborted
+             * @default false
+             */
+            aborted: boolean;
+            /**
+             * Remaining S
+             * @description At the pass's realtime factor so far.
+             */
+            readonly remaining_s: number | null;
+        };
         /** ResetPreview */
         ResetPreview: {
             /** Lesson Count */
@@ -755,6 +847,53 @@ export interface components {
         ResetResult: {
             /** Deleted Count */
             deleted_count: number;
+        };
+        /** RunState */
+        RunState: {
+            /** Pid */
+            pid: number;
+            /** Selection */
+            selection: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Ended At */
+            ended_at?: string | null;
+            /** @default running */
+            status: components["schemas"]["RunStatus"];
+            /** Error */
+            error?: string | null;
+            /**
+             * Passes
+             * @default []
+             */
+            passes: components["schemas"]["PassProgress"][];
+            current?: components["schemas"]["CurrentLesson"] | null;
+            /**
+             * Recent
+             * @default []
+             */
+            recent: components["schemas"]["FinishedLesson"][];
+        };
+        /**
+         * RunStatus
+         * @enum {string}
+         */
+        RunStatus: "running" | "done" | "aborted" | "stopped";
+        /** RunView */
+        RunView: {
+            state: components["schemas"]["RunState"] | null;
+            /** Lock Held */
+            lock_held: boolean;
+            /** Status */
+            status: ("running" | "done" | "aborted" | "stopped" | "interrupted") | null;
         };
         /** SegmentRead */
         SegmentRead: {
@@ -771,9 +910,11 @@ export interface components {
             /** Speaker */
             speaker: string | null;
             /** Problems */
-            problems: ("timestamps" | "repetition" | "empty" | "word_rate")[];
-            /** From Fallback */
-            from_fallback: boolean;
+            problems: ("timestamps" | "repetition" | "empty" | "word_rate" | "gap")[];
+            /** From Retry */
+            from_retry: boolean;
+            /** No Speech */
+            no_speech: boolean;
         };
         /**
          * SeriesRead
@@ -986,7 +1127,7 @@ export interface components {
              * Problem
              * @enum {string}
              */
-            problem: "timestamps" | "repetition" | "empty" | "word_rate";
+            problem: "timestamps" | "repetition" | "empty" | "word_rate" | "gap";
             /** Retried With */
             retried_with: string | null;
             /** Resolved */
@@ -1676,6 +1817,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_run_api_pipeline_run_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunView"];
                 };
             };
         };

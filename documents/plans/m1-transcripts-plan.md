@@ -2,8 +2,9 @@
 
 **Status:** Accepted by Itay on 2026-12-21 as the working plan, expected to change as the
 work goes. Implementation progress is tracked in §9.
-**Written:** 2026-11-30. **Updated:** 2026-12-21 (the old lab is removed and replaced by
-a read-only one, §2 and §7).
+**Written:** 2026-11-30. **Updated:** 2026-12-22 (post-processing
+and the effort loop, §5.6); 2026-12-21 (the old lab is removed and replaced by a
+read-only one, §2 and §7).
 **Parent plan:** `qa-preprocessing-plan.md`, milestone M1 (§12), stages 4–6 (§4–§5).
 This document turns that milestone into work items against the current code. Where the
 two disagree, this one is newer.
@@ -289,6 +290,9 @@ the same model on similar audio. It still guards the offset arithmetic, packing 
 batching code, which is where windowed transcription can go wrong. The ear check (§8)
 is the real test.
 
+*Changed by §5.6 (2026-12-22): retries and checks moved out of transcription, into
+post-processing.*
+
 ### 5.5 What "needs work" means
 
 As in discover, the state is the presence of rows (parent §10):
@@ -298,6 +302,134 @@ As in discover, the state is the presence of rows (parent §10):
 - **needs transcription:** the same against transcripts, plus an active diarization;
 - `--config NAME` checks for a transcript with that `config_name` instead of an active
   one, which is how the pilot fills in each configuration.
+
+### 5.6 Post-processing and the effort loop
+
+Decided by Itay on 2026-12-22, after the pilot. Two problems with §5.4 as built: any
+change to a rule meant running the models again, because transcription chose between
+attempts and threw the losers away; and there was exactly one level of retry.
+
+**The rule:** model steps record what the model said and decide nothing. One step without
+a model makes every decision. What it isn't satisfied with goes back to the model step,
+at a higher effort, for those sections only.
+
+```
+ diarize ─► transcribe, effort 1 ─► post-process ─► transcript, when nothing is asked for
+             (whole lesson)             │   ▲
+                              requests  ▼   │  raw output, added to the rest
+                              transcribe, effort 2, 3, …
+                              (the requested sections only)
+```
+
+| | Model step (`s06_transcribe`) | Post-processing (`s06_postprocess`) |
+| --- | --- | --- |
+| Needs | GPU, audio | the database only |
+| Reads | turns, or the open requests | turns and all raw output of the lesson |
+| Writes | `transcriptions`: every section, as it came | `transcripts`, `effort_requests` |
+| Decides | nothing | which attempt is used; where recovered speech goes; what is "no speech"; timing; status; what to ask for |
+
+**Effort** is a position in an ordered list of configurations, of any length:
+
+```toml
+[audio]
+transcription_efforts = ["turbo_greedy", "large_v3_beam5"]   # effort 1, 2, …
+```
+
+It replaces `transcription_config` and `fallback_config`. A section climbs one level at a
+time and stops at the first attempt that passes. After the last level, what is still bad
+stays marked and the lesson is `flagged` or `failed`, as before. `--config X` replaces
+effort 1, and X is left out of the levels above.
+
+**What is asked for**, always as a stretch of audio with a reason:
+
+| Kind | When |
+| --- | --- |
+| `window` | broken timestamps, repetition, empty, or too few words for its speech |
+| `gap` | at least 2.5 s of diarized speech with no text; given to the model alone |
+| `clip` | a timing clip not found. It may be the clip that is bad (lesson 1852) |
+
+Gaps in a window that is itself waiting, and clips while anything is waiting, are asked
+for a round later, because the next attempt may settle them.
+
+**Clips throughout the lesson** (Itay, 2026-12-22): one clip at a random point in every
+two minutes of the lesson, instead of five in all, so a problem in one part can't hide
+between them. About 10% more audio at effort 1. With 20–50 clips in a lesson, one that
+isn't found can no longer fail it (2 of the pilot's 150 weren't, one of them wrongly).
+After the last effort:
+
+| Clip | Lesson |
+| --- | --- |
+| found, more than 3 s off | `failed`: the times are wrong |
+| not found | `flagged`: listen there |
+| more than a fifth of the clips not found | `failed` |
+
+**Data model.** One Alembic revision, only additions:
+
+```
+transcriptions   (id, lesson_id, stage_run_id unique, diarization_id, whole_id null,
+                  audio_hash, config_name, model_id, params jsonb, effort, result jsonb,
+                  created_at)
+effort_requests  (id, lesson_id, stage, base_run_id → stage_runs, effort, kind, reason,
+                  start_ms, end_ms, created_at, done_run_id null → stage_runs)
+transcripts      + transcription_id null → transcriptions
+stage_runs.stage + 'postprocess'
+```
+
+- `transcriptions` is the raw output (`RawTranscription`), never updated. `whole_id` is
+  null at effort 1 and points to the effort 1 row above it.
+- `effort_requests` is shared by all stages that will have efforts, so it names a stage
+  and the run whose output is to be improved, not a transcription. `kind` and `reason` are
+  the stage's own words, without a check constraint. Open means `done_run_id` is null.
+  Post-processing replaces a lesson's open requests each time; done ones are history.
+- `transcripts` keeps its shape and its readers. It is now written by post-processing,
+  only when nothing is waiting, and not when it would equal the one it replaces. Rows from
+  before this step have no `transcription_id` and stay as they are.
+- A lesson whose attempt at a level failed with an error is finished without that level,
+  so it always gets a transcript; its requests stay open for `--retry-failed`.
+
+**Diarization** has one model and nothing to escalate to. `effort_requests.stage` allows
+it; no code asks for it until there is a second configuration worth running.
+
+**Later stages** (M2 on) use the same loop: a local model first, then, for the questions
+or sections that need it, hosted ones from the cheapest up (Itay: starting with
+gpt-6-luna). Not built here; see `qa-preprocessing-plan.md` §6.4.
+
+**Code changes.**
+
+| File | Change |
+| --- | --- |
+| `processing/transcript.py` | add `RawSegment` (moved here), `Section`, `RawSection`, `SectionRequest`, `RawTranscription` |
+| `processing/transcription.py` | `transcribe_lesson` goes. `transcribe_whole` and `transcribe_sections` return a `RawTranscription`. No checks left in it |
+| `processing/postprocess.py` | new, pure: `postprocess(whole, retries, turns, thresholds, max_effort)` → transcript, status, requests |
+| `processing/transcript_checks.py` | rules only; loses `RawSegment` |
+| `db/models.py`, one migration | the tables above |
+| `config.py`, `config.toml` | `transcription_efforts`, and `efforts_for(config)` |
+| `pipelines/audio/state.py` | diarization, holds and the lock stay. Transcription state moves to `transcription_state.py`, which would otherwise double it |
+| `pipelines/audio/s06_transcribe.py` | one pass function for any effort |
+| `pipelines/audio/s06_postprocess.py` | new pass |
+| `pipelines/audio/run.py` | the loop; `--stage postprocess`; `--effort N` with `--stage transcribe` |
+| `reset_series.py` | also deletes the two new tables' rows |
+| admin API and page | `from_fallback` becomes `from_retry`; nothing else |
+
+Removed with it: the retry code inside transcription, `fallback_config`, and every
+`fallback` name in code.
+
+**Running it.** The plain command does everything, looping until nothing is asked for.
+`--stage postprocess --force` rebuilds transcripts after a rule changed; if that asks for
+sections never tried, the plain command does them.
+
+**Done when:**
+
+1. The unit tests of the old retry behaviour pass unchanged in what they assert, and
+   new ones cover three levels, a level that fails, and a resumed run.
+2. The pilot is transcribed with the new code, and each lesson's status and recovered
+   speech match the last run of the old code, or the difference is explained.
+3. `--stage postprocess --force` over the pilot takes seconds and changes nothing.
+4. `grep -ri fallback src/data_pipelines/{processing,pipelines/audio,admin_lab_api}` is
+   empty.
+
+**Not solved:** rebuilding a transcript can renumber its segments. M2 must store a
+question's audio times beside its segment indices, and the transcript it was made from.
 
 ## 6. The pipeline
 
@@ -350,8 +482,7 @@ Operation, carried over from `audio-pipeline-plan.md` §3–§5:
 series = ["r-butbul-halichot-olam", "r-butbul-sichat-hulin", "r-eliyaho-q-a",
           "r-avraham-yosef-shamor-vezachor", "r-chaim-eideles-derech-chaim"]
 diarization_model = "ivrit-ai/pyannote-speaker-diarization-3.1"
-transcription_config = "turbo_greedy"    # the configuration that is activated
-fallback_config = "large_v3_beam5"
+transcription_efforts = ["turbo_greedy", "large_v3_beam5"]   # §5.6
 min_duration_s = 600                     # per-series overrides in [audio.series_min_duration_s]
 
 [audio.transcription_configs.turbo_greedy]
@@ -368,8 +499,7 @@ model_id = "ivrit-ai/whisper-large-v3"
 beam_size = 5
 ```
 
-The values for `transcription_config` and `fallback_config` above are placeholders until
-the decision in §8. Loaded into typed `AudioSettings` on `Settings`; the names must exist
+The values of `transcription_efforts` above are placeholders until the decision in §8. Loaded into typed `AudioSettings` on `Settings`; the names must exist
 in `transcription_configs`. (The first draft used `transcription` both as a key and as a
 table, which TOML doesn't allow.) `TranscriptionConfig` lives in
 `processing/transcription_config.py`, and the windowing parameters are one nested
@@ -492,6 +622,7 @@ Scores and spot-check results are exported to JSON beside it. No run ids.
 | 4 | **Done 2026-12-21.** `processing/diarization.py` (with embeddings and decoded duration) and the diarize pass | 2, 3 | M |
 | 5 | **Done 2026-12-21.** `processing/transcription.py`, the checks and the transcribe pass; run on lesson 13 and compare with its known shift | 1, 4 | L |
 | 6 | **Manifest confirmed 2026-12-21.** Pilot manifest proposed and confirmed; diarize and transcribe the pilot with `turbo_greedy`; measure speed | 5 | S |
+| 6b | Post-processing step and the effort loop (§5.6); pilot rerun with it | 6 | M |
 | 7 | Old lab removed (§7.1), after its lesson 13 fixture is exported and step 5 has used it; new lab: lesson view, spot-check page, side-by-side (§7.2–§7.4) | 5, 6 | L |
 | 8 | Gold excerpts corrected (Itay); scoring script; all configurations on the excerpts, then the prompt | 6 | M, plus Itay's time |
 | 9 | Chosen configuration over the whole pilot; 300-point ear check (Itay, about 2–3 hours); thresholds set from flags against what was heard; decision document | 7, 8 | M, plus Itay's time |
@@ -547,8 +678,36 @@ Step 6 notes (2026-12-21).
   for re-download. Two guards came of it: a transcript with under 20 words per minute of
   audio fails (`min_words_per_minute`; a Q&A lesson has about 100), and digital silence
   is never taken for missed speech (`uncovered_floor_db`, −60 dBFS).
-- **Lesson 5385 is dated 2026-11-26 + one year** (the source's title says 27.11.27 for
-  27.11.26), and so is 3928 in another series: a discover date problem, not fixed here.
+- **Lesson 5385 is dated 2027-11-26**: its title says 27.11.27, and it was published on
+  27.11.26. Lesson 3928 in another series has the same kind of date. A discover problem,
+  not fixed here.
+- **The pilot run** (2026-12-21, `turbo_greedy`): 30 of 30 diarized and transcribed, no
+  errors. Diarization ran at 33× realtime (53 min of GPU) and transcription at 109×
+  (16 min), including the retries and clip checks. 22 `passed`, 6 `flagged`, 2 `failed`.
+  - Of the 148 clips found (of 150), all were within 1.9 s, 146 within 0.71 s and 143
+    within 0.5 s. Lessons 1887 and
+    2191, whose long-form transcripts were 11.8 s and 15.2 s off, are within 1.9 s and
+    0.3 s.
+  - The six `flagged` are all קול חי (4192, 4521, 4580, 4795, 4880, 4994): one to three
+    marked windows each, 5–52 s of speech.
+  - **1852 failed falsely.** The clip's own transcription was the worse one (a loop of
+    "איך אתה", "12" for "שתים עשרה", misheard words); the stored transcript is right. 43%
+    of the clip's words were found.
+  - **5083 failed rightly.** Window 150 (2906–2916 s) lost a sentence after its first
+    segment; it is an advertisement, but the hole is real. The same loss as lesson 13's
+    window 67 (§12), here in the middle of a window.
+  - **After the pilot** (2026-12-22): the six flags were mostly jingles and adverts, but
+    4795 had lost most of a caller's question (15:52–16:09), and the pilot had 77
+    stretches of 2.5 s or more of speech with no text, 50 of them in the 12 קול חי
+    lessons. The recordings are fine: given the stretch alone, the same model transcribes
+    most of them. Hence the gap retry, the retry for too few words, and the "no speech"
+    mark for loops where nobody is speaking (jingles). Users never read the transcript, so
+    errors such as looping phone numbers are left alone.
+  - So a clip not found says "look here", not which side is wrong, and the drops are
+    real. Proposed: a clip not found re-transcribes the windows under it with the
+    fallback and checks again; if that finds it, the window's text is replaced, and if
+    not, the lesson is `flagged` rather than `failed`. Only a clip found far off in time
+    fails a lesson. *(Built in step 6b, §5.6.)*
 
 ## 10. Tests
 
