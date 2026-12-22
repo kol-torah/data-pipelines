@@ -410,6 +410,21 @@ that has efforts, so `kind` and `reason` are the stage's own words and unchecked
 | `created_at`  | timestamptz | |
 | `done_run_id` | bigint | nullable, FK → `stage_runs.id`: the run that did it; null = open |
 
+**`transcript_references`.** What was really said in a passage, picked or written by a
+person on the comparison page. Every model is scored against these
+(`processing/reference_score.py`). They refer to the audio, not to a transcription, so
+rerunning or replacing a model leaves them alone.
+
+| Column | Type | Notes |
+| ------ | ---- | ----- |
+| `id` | bigint | PK |
+| `lesson_id` | bigint | FK → `lessons.id` |
+| `audio_hash` | text | the file it was heard in |
+| `start_ms`, `end_ms` | bigint | approximate |
+| `before`, `after` | text | the words beside the passage, to find it by |
+| `text` | text | nullable: empty = nothing was said; null = can't be made out |
+| `created_at`, `updated_at` | timestamptz | |
+
 `reset_series` (and the admin reset that calls it) refuses a series any of whose lessons
 has a diarization, a transcription or a transcript, unless forced (`--force`, `?force=true`), which
 deletes those too. Holds and stage runs are deleted with their lessons.

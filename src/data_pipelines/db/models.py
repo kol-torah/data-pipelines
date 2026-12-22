@@ -460,6 +460,29 @@ class Transcription(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
 
+class TranscriptReference(Base):
+    """What was really said in a passage, written or picked by a person: what any
+    transcription, of any model, is scored against (processing/reference_score.py). It
+    belongs to the audio and refers to no transcription, so it outlives them all."""
+
+    __tablename__ = "transcript_references"
+    __table_args__ = (CheckConstraint("start_ms <= end_ms", name="span"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"), index=True)
+    audio_hash: Mapped[str]
+    # Approximate: a model gives times to segments, not to words.
+    start_ms: Mapped[int]
+    end_ms: Mapped[int]
+    # The words beside the passage, to find it by.
+    before: Mapped[str]
+    after: Mapped[str]
+    # Empty: nothing was said there. Null: a person listened and couldn't tell.
+    text: Mapped[str | None]
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), onupdate=func.now())
+
+
 class EffortRequest(Base):
     """m1-transcripts-plan.md §5.6: a stretch of a lesson to do again with more effort.
     For any stage that has efforts, so `kind` and `reason` are the stage's own words.

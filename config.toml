@@ -45,3 +45,7 @@ beam_size = 5
 [audio.transcription_configs.large_v3_beam5]
 model_id = "ivrit-ai/whisper-large-v3"
 beam_size = 5
+
+[audio.transcription_configs.large_v3_greedy]
+model_id = "ivrit-ai/whisper-large-v3"
+beam_size = 1

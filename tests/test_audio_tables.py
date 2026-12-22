@@ -23,6 +23,7 @@ from data_pipelines.db import (
     StageRunStatus,
     Transcript,
     Transcription,
+    TranscriptReference,
 )
 from data_pipelines.lab import models as _lab_models  # noqa: F401  (lab.lab_jobs on Base)
 from data_pipelines.pipelines.discover.reset_series import LessonsHaveArtifacts, delete_series_lessons
@@ -185,6 +186,9 @@ def test_a_forced_reset_deletes_transcripts_and_diarizations(db: Session, catalo
             lesson_id=lesson.id, stage=Stage.TRANSCRIBE, base_run_id=whole.stage_run_id, effort=2, kind="gap",
             reason="gap", start_ms=0, end_ms=5_000, done_run_id=more.id,
         ),
+        TranscriptReference(
+            lesson_id=lesson.id, audio_hash="h", start_ms=0, end_ms=1_000, before="", after="", text="א",
+        ),
     ])
     db.flush()
     other = catalogue.lesson(catalogue.series("other"))
@@ -193,6 +197,7 @@ def test_a_forced_reset_deletes_transcripts_and_diarizations(db: Session, catalo
     assert delete_series_lessons(db, series, force=True) == 1
     assert db.scalars(select(Transcript.id)).all() == [kept.id]
     assert db.scalars(select(Transcription)).all() == [] and db.scalars(select(EffortRequest)).all() == []
+    assert db.scalars(select(TranscriptReference)).all() == []
     assert db.scalars(select(Diarization.id)).all() == [kept.diarization_id]
     assert db.scalars(select(StageRun.lesson_id).distinct()).all() == [other.id]
 

@@ -23,6 +23,7 @@ from data_pipelines.db.models import (
     StageRunStatus,
     Transcript,
     Transcription,
+    TranscriptReference,
     UnavailabilityReason,
 )
 
@@ -50,6 +51,7 @@ __all__ = [
     "StageRun",
     "StageRunStatus",
     "Transcript",
+    "TranscriptReference",
     "Transcription",
     "UnavailabilityReason",
 ]

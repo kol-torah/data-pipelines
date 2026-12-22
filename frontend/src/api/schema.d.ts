@@ -357,6 +357,98 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/pipeline/comparisons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Compared
+         * @description Lessons at least two configurations transcribed.
+         */
+        get: operations["list_compared_api_pipeline_comparisons_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pipeline/comparisons/scores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Scores
+         * @description Every configuration against every corrected passage it transcribed.
+         */
+        get: operations["get_scores_api_pipeline_comparisons_scores_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pipeline/comparisons/{lesson_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Comparison */
+        get: operations["get_comparison_api_pipeline_comparisons__lesson_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pipeline/comparisons/{lesson_id}/references": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Reference */
+        post: operations["add_reference_api_pipeline_comparisons__lesson_id__references_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pipeline/comparisons/references/{reference_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change Reference */
+        put: operations["change_reference_api_pipeline_comparisons_references__reference_id__put"];
+        post?: never;
+        /** Delete Reference */
+        delete: operations["delete_reference_api_pipeline_comparisons_references__reference_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -414,6 +506,58 @@ export interface components {
             clip_words: number;
             /** Matched Share */
             matched_share: number;
+        };
+        /** ComparedLesson */
+        ComparedLesson: {
+            /** Lesson Id */
+            lesson_id: number;
+            /** Title He */
+            title_he: string | null;
+            /** Series Name He */
+            series_name_he: string;
+            /** Configs */
+            configs: string[];
+            /** References */
+            references: number;
+        };
+        /** ComparedRun */
+        ComparedRun: {
+            /** Transcription Id */
+            transcription_id: number;
+            /** Config Name */
+            config_name: string;
+            /** Model Id */
+            model_id: string;
+            /** Beam Size */
+            beam_size: number;
+            /** Elapsed S */
+            elapsed_s: number;
+            /** Segments */
+            segments: components["schemas"]["ComparedSegment"][];
+        };
+        /** ComparedSegment */
+        ComparedSegment: {
+            /** Start Ms */
+            start_ms: number;
+            /** End Ms */
+            end_ms: number;
+            /** Text */
+            text: string;
+            /** Speaker */
+            speaker: string | null;
+        };
+        /** ConfigScore */
+        ConfigScore: {
+            /** Config Name */
+            config_name: string;
+            /** Passages */
+            passages: number;
+            /** Exact */
+            exact: number;
+            /** Words */
+            words: number;
+            /** Errors */
+            errors: number;
         };
         /** CurrentLesson */
         CurrentLesson: {
@@ -641,6 +785,23 @@ export interface components {
             recorded_at: string | null;
             cache_status: components["schemas"]["CacheStatus"];
         };
+        /** LessonComparison */
+        LessonComparison: {
+            /** Lesson Id */
+            lesson_id: number;
+            /** Title He */
+            title_he: string | null;
+            /** Series Name He */
+            series_name_he: string;
+            /** Audio Cached */
+            audio_cached: boolean;
+            /** Speakers */
+            speakers: string[];
+            /** Runs */
+            runs: components["schemas"]["ComparedRun"][];
+            /** References */
+            references: components["schemas"]["ReferenceRead"][];
+        };
         /** LessonPipelineView */
         LessonPipelineView: {
             /** Lesson Id */
@@ -833,6 +994,34 @@ export interface components {
              * @description At the pass's realtime factor so far.
              */
             readonly remaining_s: number | null;
+        };
+        /** ReferenceRead */
+        ReferenceRead: {
+            /** Start Ms */
+            start_ms: number;
+            /** End Ms */
+            end_ms: number;
+            /** Before */
+            before: string;
+            /** After */
+            after: string;
+            /** Text */
+            text: string | null;
+            /** Id */
+            id: number;
+        };
+        /** ReferenceWrite */
+        ReferenceWrite: {
+            /** Start Ms */
+            start_ms: number;
+            /** End Ms */
+            end_ms: number;
+            /** Before */
+            before: string;
+            /** After */
+            after: string;
+            /** Text */
+            text: string | null;
         };
         /** ResetPreview */
         ResetPreview: {
@@ -1860,6 +2049,176 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ManifestRow"][];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_compared_api_pipeline_comparisons_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComparedLesson"][];
+                };
+            };
+        };
+    };
+    get_scores_api_pipeline_comparisons_scores_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConfigScore"][];
+                };
+            };
+        };
+    };
+    get_comparison_api_pipeline_comparisons__lesson_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lesson_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonComparison"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_reference_api_pipeline_comparisons__lesson_id__references_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lesson_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReferenceWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReferenceRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_reference_api_pipeline_comparisons_references__reference_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reference_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReferenceWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReferenceRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_reference_api_pipeline_comparisons_references__reference_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reference_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

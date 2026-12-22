@@ -36,6 +36,7 @@ from data_pipelines.db import (
     StageRun,
     Transcript,
     Transcription,
+    TranscriptReference,
 )
 from data_pipelines.pipelines.discover.text import pluralize
 
@@ -45,11 +46,13 @@ class LessonsHaveArtifacts(Exception):
 
 
 def lessons_with_artifacts(session: Session, series_id: int) -> int:
-    """How many of the series' lessons have a diarization or a transcript."""
+    """How many of the series' lessons have a diarization, a transcript, or passages
+    someone corrected."""
     has_artifact = or_(
         exists().where(Diarization.lesson_id == Lesson.id),
         exists().where(Transcription.lesson_id == Lesson.id),
         exists().where(Transcript.lesson_id == Lesson.id),
+        exists().where(TranscriptReference.lesson_id == Lesson.id),
     )
     return len(list(session.scalars(select(Lesson.id).where(Lesson.series_id == series_id, has_artifact))))
 
@@ -75,6 +78,7 @@ def delete_series_lessons(session: Session, series: Series, *, force: bool = Fal
     # one statement deletes together.
     session.execute(delete(Transcript).where(Transcript.lesson_id.in_(lesson_ids)))
     session.execute(delete(Transcription).where(Transcription.lesson_id.in_(lesson_ids)))
+    session.execute(delete(TranscriptReference).where(TranscriptReference.lesson_id.in_(lesson_ids)))
     session.execute(delete(EffortRequest).where(EffortRequest.lesson_id.in_(lesson_ids)))
     session.execute(delete(Diarization).where(Diarization.lesson_id.in_(lesson_ids)))
     session.execute(
