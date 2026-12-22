@@ -146,6 +146,11 @@ effort. A section climbs one effort at a time. The transcript is written when no
 waiting. If an effort ends in an error, the lesson is finished without it, and its
 requests wait for `--retry-failed`.
 
+**Comparing models.** `--stage transcribe --config NAME` stores what another model says
+for a lesson without touching its transcript. With two or more, the lesson appears in the
+admin app under השוואת מודלים, where the right version can be picked or written for each
+place they differ; every model is then scored against those passages.
+
 Thresholds are `CheckThresholds` (`[audio.checks]`). On the GB10 `turbo_greedy` runs at
 about 130× realtime: a 46-minute lesson in 20 s.
 

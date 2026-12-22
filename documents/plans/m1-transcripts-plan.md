@@ -576,6 +576,24 @@ in step 6 of §9.
 
 ### 8.2 Gold excerpts for text quality
 
+*Changed 2026-12-22: corrected passages, made on the comparison page, replace the ten
+excerpts and `score_text.py`.* The page (`/pipeline/compare`) shows what each
+configuration said for a whole lesson, side by side, and steps through the places where
+they differ. For each, Itay picks the version that was said,
+writes the right one, or says it can't be made out. That is stored in
+`transcript_references` by time and surrounding words, so a model tried later is scored
+against the same passages (`processing/reference_score.py`).
+
+What it can't show: mistakes all the compared models make alike, since nobody is sent
+there. The scores rank models; they aren't a lesson's error rate.
+
+To add a model: define it in `[audio.transcription_configs]`, then
+`run --lesson N --stage transcribe --config NAME` for lessons that have corrected
+passages. This stores its output and changes no transcript.
+
+*The original plan:*
+
+
 Timing is checked by ear (§7.3). Text quality needs a reference: 10 excerpts of about
 2 minutes, two per series, from pilot episodes, chosen to include a caller on the phone
 and a stretch of rabbinic terminology. Itay corrects the turbo-greedy text of each
@@ -596,7 +614,8 @@ each excerpt with every configuration, which takes minutes, and reports:
 | --- | --- | --- | --- |
 | `turbo_greedy` | ivrit-ai whisper-large-v3-turbo | 1 | none |
 | `turbo_beam5` | same | 5 | none |
-| `large_v3_beam5` | ivrit-ai whisper-large-v3 | 5 | none |
+| `large_v3_greedy` | ivrit-ai whisper-large-v3 | 1 | none |
+| `large_v3_beam5` | same | 5 | none |
 | `*_prompt` | the best of the above | | a list of rabbinic vocabulary |
 
 The prompt is a plain list of terms, drafted from the gold excerpts' errors and the
@@ -624,10 +643,11 @@ Scores and spot-check results are exported to JSON beside it. No run ids.
 | 6 | **Manifest confirmed 2026-12-21.** Pilot manifest proposed and confirmed; diarize and transcribe the pilot with `turbo_greedy`; measure speed | 5 | S |
 | 6b | Post-processing step and the effort loop (§5.6); pilot rerun with it | 6 | M |
 | 7 | Old lab removed (§7.1), after its lesson 13 fixture is exported and step 5 has used it; new lab: lesson view, spot-check page, side-by-side (§7.2–§7.4) | 5, 6 | L |
-| 8 | Gold excerpts corrected (Itay); scoring script; all configurations on the excerpts, then the prompt | 6 | M, plus Itay's time |
+| 8 | Comparison page and scoring (§8.2); `large_v3_greedy` and `large_v3_beam5` over the pilot; passages corrected (Itay); the model chosen, then the prompt | 6 | M, plus Itay's time |
 | 9 | Chosen configuration over the whole pilot; 300-point ear check (Itay, about 2–3 hours); thresholds set from flags against what was heard; decision document | 7, 8 | M, plus Itay's time |
 | 10 | If the exit criteria hold: both passes over everything eligible, newest first. About 4.5 GPU-days | 9 | runs unattended |
 | 11 | Documentation (§11) | along the way | S |
+| 12 | Cleanup, before any question-and-answer extraction (Itay, 2026-12-22): go over the whole code base, remove what the chosen model makes unnecessary, simplify the database schema | 8 | L |
 
 Steps 1–2 can be built in parallel. If the exit criteria fail in step 9, the cause decides
 what happens next: a packing or check bug is fixed and the pilot rerun; a model problem

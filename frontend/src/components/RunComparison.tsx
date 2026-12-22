@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import type { LabJob } from '../api/lab'
 import type { MergeResult, SpeakerSummary, TranscriptionResult } from '../api/labResults'
 import { AudioPlayer } from './AudioPlayer'
@@ -8,20 +9,27 @@ import { PlaybackProvider, usePlayback } from '../contexts/PlaybackContext'
 import { TimedList } from './TimedList'
 import { TranscriptSearchBar } from './TranscriptSearchBar'
 import { useTranscriptSearch } from '../lib/useTranscriptSearch'
+import { isTyping } from '../lib/keyboard'
+import { disagreements } from '../lib/disagreements'
+import type { Disagreement } from '../lib/disagreements'
 import { diffRunsMulti, marksBySegment, tokenizeRun } from '../lib/transcriptDiff'
-import { paramsSummary } from '../lib/runParams'
-import type { DiffGroup, SegmentMark, TimedText } from '../lib/transcriptDiff'
+import type { SegmentMark, TimedText } from '../lib/transcriptDiff'
 import { formatTime } from '../lib/formatTime'
 
 export interface RunColumn {
-  job: LabJob
+  key: string
+  title: string
+  /** What this run was: otherwise two columns of Hebrew are indistinguishable. */
+  details?: ReactNode
   /** Transcript segments, speaker-tagged when a diarization is selected. */
   segments: (TimedText & { speaker?: string | null })[]
 }
 
 // "מנחה" / "שואל N" — the display side of merge.py's SpeakerSummary. Roles come
 // from the one selected diarization, so every column agrees by construction.
-function speakerLabel(summary: SpeakerSummary | undefined): string | undefined {
+type ColumnSpeaker = Pick<SpeakerSummary, 'label' | 'role' | 'index'>
+
+function speakerLabel(summary: ColumnSpeaker | undefined): string | undefined {
   if (summary === undefined) return undefined
   return summary.role === 'host' ? 'מנחה' : `שואל ${summary.index}`
 }
@@ -42,10 +50,20 @@ export function RunComparison({
   lessonId,
   columns,
   speakers,
+  joinWithin = 0,
+  isDone,
+  renderPlace,
 }: {
   lessonId: number
   columns: RunColumn[]
-  speakers: SpeakerSummary[]
+  speakers: ColumnSpeaker[]
+  /** See diffRunsMulti. */
+  joinWithin?: number
+  /** Whether a disagreement needs no more attention. */
+  isDone?: (place: Disagreement) => boolean
+  /** Something to do about the current disagreement; `goOn` moves to the next one that
+   *  isn't done. */
+  renderPlace?: (place: Disagreement, goOn: () => void) => ReactNode
 }) {
   // Search and the tick track read the first column; disagreement marking reads
   // all of them equally (see diffRunsMulti — no run is a reference).
@@ -60,17 +78,17 @@ export function RunComparison({
   // run wherever the runs disagree, including the runs that agree with each
   // other. ~12k tokens per run for a 95-minute lesson; fast when the runs mostly
   // agree, which they do.
-  const diff = useMemo(
-    () => (columns.length < 2 ? null : diffRunsMulti(columns.map((column) => tokenizeRun(column.segments)))),
-    [columns],
-  )
+  const { diff, places } = useMemo(() => {
+    if (columns.length < 2) return { diff: null, places: [] }
+    const tokens = columns.map((column) => tokenizeRun(column.segments))
+    const compared = diffRunsMulti(tokens, joinWithin)
+    return { diff: compared, places: disagreements(columns.map((c) => c.segments), tokens[0], compared) }
+  }, [columns, joinWithin])
 
   const marksByColumn = useMemo(
     () => columns.map((_, index) => marksBySegment(diff?.marksPerRun[index] ?? [])),
     [columns, diff],
   )
-
-  const differences = useMemo(() => diff?.groups ?? [], [diff])
 
   // The moment under the pointer, shared across columns: hovering a row marks
   // the same stretch of lesson in the others. Segment boundaries differ between
@@ -78,8 +96,8 @@ export function RunComparison({
   // worth seeing, since it shows how the runs chunked the same speech.
   const [hoveredSpan, setHoveredSpan] = useState<{ start_ms: number; end_ms: number } | null>(null)
 
-  const [currentDifference, setCurrentDifference] = useState(0)
-  useEffect(() => setCurrentDifference(0), [differences.length])
+  const [currentGroup, setCurrentGroup] = useState<number | null>(null)
+  useEffect(() => setCurrentGroup(null), [places.length])
 
   const search = useTranscriptSearch(useMemo(() => first.segments.map((s) => s.text), [first]))
 
@@ -98,19 +116,20 @@ export function RunComparison({
 
       <div className="kt-card">
         <TranscriptSearchBar search={search} />
-        {differences.length > 0 && (
+        {places.length > 0 && (
           <DifferenceNav
-            count={differences.length}
-            current={currentDifference}
-            onStep={setCurrentDifference}
-            differences={differences}
+            places={places}
+            current={currentGroup}
+            onStep={setCurrentGroup}
+            isDone={isDone}
+            renderPlace={renderPlace}
           />
         )}
         {diff !== null && (
           <div className="kt-diff-summary">
             {columns.map((column, index) => (
-              <span key={column.job.id} className="kt-meta">
-                <span className="kt-time">#{column.job.id}</span>
+              <span key={column.key} className="kt-meta">
+                <bdi>{column.title}</bdi>
                 {` — ${((diff.changedPerRun[index] / Math.max(1, diff.tokensPerRun[index])) * 100).toFixed(1)}% מילים במחלוקת`}
                 {` · ${column.segments.length} קטעים`}
               </span>
@@ -122,15 +141,14 @@ export function RunComparison({
       <div className="kt-columns">
         {columns.map((column, index) => (
           <TranscriptColumn
-            key={column.job.id}
+            key={column.key}
             column={column}
             marks={marksByColumn[index]}
-            currentGroup={differences.length > 0 ? currentDifference : undefined}
+            currentGroup={currentGroup ?? undefined}
             search={index === 0 ? search : undefined}
             speakerByLabel={speakerByLabel}
             hoveredSpan={hoveredSpan}
             onHoverSpan={setHoveredSpan}
-            showModel={new Set(columns.map((c) => c.job.model_id)).size > 1}
           />
         ))}
       </div>
@@ -138,41 +156,156 @@ export function RunComparison({
   )
 }
 
-/** Stepping to a difference publishes its time as the shared anchor, which is what
- *  moves every column to the same moment (run-comparison-plan.md §4.3). */
+const SIZES = [1, 2, 3, 5, 10]
+// Listening starts a little before a place and stops a little after it: its times are
+// estimates.
+const LEAD_MS = 2_000
+const TAIL_MS = 1_500
+
+/** Moves between the places the runs disagree, by button, list or key. Going to one
+ *  publishes its time as the shared anchor, which moves every column to the same moment
+ *  (run-comparison-plan.md §4.3), and plays just that passage. */
 function DifferenceNav({
-  count,
+  places,
   current,
   onStep,
-  differences,
+  isDone,
+  renderPlace,
 }: {
-  count: number
-  current: number
-  onStep: (index: number) => void
-  differences: DiffGroup[]
+  places: Disagreement[]
+  current: number | null
+  onStep: (group: number) => void
+  isDone?: (place: Disagreement) => boolean
+  renderPlace?: (place: Disagreement, goOn: () => void) => ReactNode
 }) {
-  const { setAnchor } = usePlayback()
+  const { currentMs, isPlaying, play, pause, seek, setAnchor } = usePlayback()
+  // Most differences are one word spelled or heard differently; start from the bigger.
+  const [minWords, setMinWords] = useState(3)
+  const [autoPlay, setAutoPlay] = useState(true)
+  const stopAt = useRef<number | null>(null)
+  const shown = useMemo(() => places.filter((place) => place.words >= minWords), [places, minWords])
+  const place = current === null ? undefined : places[current]
+  const position = shown.findIndex((p) => p.group === current)
 
-  const step = (delta: number) => {
-    const next = (current + delta + count) % count
-    onStep(next)
-    setAnchor(differences[next].timeMs, 'difference-nav')
+  useEffect(() => {
+    if (stopAt.current !== null && isPlaying && currentMs >= stopAt.current) {
+      stopAt.current = null
+      pause()
+    }
+  }, [currentMs, isPlaying, pause])
+
+  const listen = (to: Disagreement) => {
+    stopAt.current = to.endMs + TAIL_MS
+    seek(to.startMs - LEAD_MS)
+    play()
+  }
+  const goTo = (to: Disagreement | undefined) => {
+    if (to === undefined) return
+    onStep(to.group)
+    setAnchor(to.startMs, `difference-${to.group}`)
+    if (autoPlay) listen(to)
+    else seek(to.startMs - LEAD_MS)
+  }
+  const step = (delta: 1 | -1) => {
+    if (delta === 1) goTo(shown.find((p) => p.group > (current ?? -1)) ?? shown[0])
+    else goTo([...shown].reverse().find((p) => p.group < (current ?? Infinity)) ?? shown[shown.length - 1])
+  }
+  const goOn = () => {
+    const left = shown.filter((p) => p.group !== current && !isDone?.(p))
+    goTo(left.find((p) => p.group > (current ?? -1)) ?? left[0])
   }
 
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (isTyping(event) || event.ctrlKey || event.metaKey || event.altKey) return
+      // By code: the same keys whether the keyboard is in Hebrew or in English.
+      if (event.code === 'KeyN') step(1)
+      else if (event.code === 'KeyP') step(-1)
+      else if (event.code === 'KeyR' && place) listen(place)
+      else if (event.code === 'Space' && !(event.target as HTMLElement).closest('button, a')) {
+        event.preventDefault()
+        stopAt.current = null
+        if (isPlaying) pause()
+        else play()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+
+  // Buttons clicked with the mouse don't take the focus, or Space would press them again.
+  const keepFocus = (event: React.MouseEvent) => event.preventDefault()
+  const done = isDone ? shown.filter(isDone).length : 0
   return (
-    <div className="kt-search">
-      <span className="kt-meta">הבדלים:</span>
-      <span className="kt-meta kt-search-count">
-        <span className="kt-time">
-          {current + 1} / {count}
+    <div>
+      <div className="kt-search" style={{ flexWrap: 'wrap' }}>
+        <label className="kt-meta">
+          הבדלים של{' '}
+          <select value={minWords} onChange={(event) => setMinWords(Number(event.target.value))}>
+            {SIZES.map((size) => (
+              <option key={size} value={size}>
+                {size === 1 ? 'מילה ומעלה' : `${size} מילים ומעלה`} ({places.filter((p) => p.words >= size).length})
+              </option>
+            ))}
+          </select>
+        </label>
+        <span className="kt-meta kt-search-count">
+          <span className="kt-time">
+            {position + 1 || '–'} / {shown.length}
+          </span>
+          {isDone && ` · נבדקו ${done}`}
         </span>
-      </span>
-      <button type="button" className="kt-btn kt-btn--secondary" aria-label="ההבדל הקודם" onClick={() => step(-1)}>
-        ▲
-      </button>
-      <button type="button" className="kt-btn kt-btn--secondary" aria-label="ההבדל הבא" onClick={() => step(1)}>
-        ▼
-      </button>
+        <button
+          type="button"
+          className="kt-btn kt-btn--secondary"
+          aria-label="ההבדל הקודם"
+          title="P"
+          disabled={shown.length === 0}
+          onMouseDown={keepFocus}
+          onClick={() => step(-1)}
+        >
+          ▲
+        </button>
+        <button
+          type="button"
+          className="kt-btn kt-btn--secondary"
+          aria-label="ההבדל הבא"
+          title="N"
+          disabled={shown.length === 0}
+          onMouseDown={keepFocus}
+          onClick={() => step(1)}
+        >
+          ▼
+        </button>
+        <label className="kt-meta">
+          <input type="checkbox" checked={autoPlay} onChange={(event) => setAutoPlay(event.target.checked)} /> ניגון
+          אוטומטי
+        </label>
+        <span className="kt-meta">
+          מקשים: <kbd>N</kbd> הבא · <kbd>P</kbd> הקודם · <kbd>R</kbd> שוב · <bdi>רווח</bdi> ניגון/עצירה
+          {renderPlace && (
+            <>
+              {' '}
+              · <kbd>1</kbd>–<kbd>9</kbd> בחירת נוסח
+            </>
+          )}
+        </span>
+      </div>
+      <div className="kt-places">
+        {shown.map((p) => (
+          <button
+            key={p.group}
+            type="button"
+            className={`kt-pill${p.group === current ? ' is-current' : ''}`}
+            onMouseDown={keepFocus}
+            onClick={() => goTo(p)}
+          >
+            {isDone?.(p) && '✓ '}
+            <span className="kt-time">{formatTime(p.startMs)}</span> · <bdi>{p.words}</bdi>
+          </button>
+        ))}
+      </div>
+      {place && renderPlace?.(place, goOn)}
     </div>
   )
 }
@@ -185,39 +318,25 @@ function TranscriptColumn({
   speakerByLabel,
   hoveredSpan,
   onHoverSpan,
-  showModel,
 }: {
   column: RunColumn
   marks: Map<number, SegmentMark[]>
   currentGroup: number | undefined
   search: ReturnType<typeof useTranscriptSearch> | undefined
-  speakerByLabel: Map<string, SpeakerSummary>
+  speakerByLabel: Map<string, ColumnSpeaker>
   hoveredSpan: { start_ms: number; end_ms: number } | null
   onHoverSpan: (span: { start_ms: number; end_ms: number } | null) => void
-  // Only when the columns disagree about it — otherwise it's a long identical
-  // string wrapping mid-token in every header.
-  showModel: boolean
 }) {
   return (
     <div className="kt-card kt-column">
       <h3>
-        <span className="kt-time">#{column.job.id}</span>
+        <bdi>{column.title}</bdi>
       </h3>
-      {/* What this run actually was — otherwise two columns of Hebrew are
-          indistinguishable without scrolling back up to the picker. */}
-      <p className="kt-meta kt-column-params">
-        {paramsSummary(column.job.params)}
-        {showModel && (
-          <>
-            {' · '}
-            <span className="kt-time">{column.job.model_id ?? '—'}</span>
-          </>
-        )}
-      </p>
+      {column.details && <p className="kt-meta kt-column-params">{column.details}</p>}
       <TimedList
         items={column.segments}
         emptyLabel="אין קטעי תמלול."
-        syncId={`run-${column.job.id}`}
+        syncId={`run-${column.key}`}
         focusIndex={search?.focusIndex}
         onHoverItem={(item) =>
           onHoverSpan(item === null ? null : { start_ms: item.start_ms, end_ms: item.end_ms })

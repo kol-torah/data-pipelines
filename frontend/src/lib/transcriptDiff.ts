@@ -47,11 +47,17 @@ export interface DiffGroup {
   timeMs: number
 }
 
+/** A group in the first run's token positions, inclusive. */
+export interface MultiDiffGroup extends DiffGroup {
+  from: number
+  to: number
+}
+
 export interface MultiDiff {
   /** Marks per run, in the order the runs were given. */
   marksPerRun: DiffMark[][]
   /** Every place the runs disagree, in time order. */
-  groups: DiffGroup[]
+  groups: MultiDiffGroup[]
   /** Tokens marked, per run. */
   changedPerRun: number[]
   tokensPerRun: number[]
@@ -225,8 +231,11 @@ export function marksBySegment(marks: DiffMark[]): Map<number, SegmentMark[]> {
  *  The pivot only shapes how the alignment is drawn, not who gets marked; a
  *  different pivot can group adjacent edits slightly differently, but no run is
  *  privileged in the result.
+ *
+ *  `joinWithin`: disagreements with at most this many agreed words between them are
+ *  one group, agreed words included. A listener judges a phrase, not each word in it.
  */
-export function diffRunsMulti(runs: RunTokens[]): MultiDiff {
+export function diffRunsMulti(runs: RunTokens[], joinWithin = 0): MultiDiff {
   const empty: MultiDiff = {
     marksPerRun: runs.map(() => []),
     groups: [],
@@ -285,12 +294,14 @@ export function diffRunsMulti(runs: RunTokens[]): MultiDiff {
     if (!disputed[i]) continue
     const start = i
     while (i + 1 < pivotLength && disputed[i + 1]) i++
-    spans.push([start, i])
+    const previous = spans[spans.length - 1]
+    if (previous !== undefined && start - previous[1] - 1 <= joinWithin) previous[1] = i
+    else spans.push([start, i])
   }
   if (spans.length === 0) return empty
 
   const marksPerRun: DiffMark[][] = runs.map(() => [])
-  const groups: DiffGroup[] = []
+  const groups: MultiDiffGroup[] = []
 
   spans.forEach(([from, to], groupIndex) => {
     const times: number[] = []
@@ -320,7 +331,7 @@ export function diffRunsMulti(runs: RunTokens[]): MultiDiff {
       times.push(run.timeOf[low])
     })
 
-    groups.push({ timeMs: Math.min(...times) })
+    groups.push({ timeMs: Math.min(...times), from, to })
   })
 
   return {

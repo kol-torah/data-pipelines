@@ -5,7 +5,7 @@ import { createJob, getJob, listLabLessons, listLessonJobs, mergePreview } from 
 import type { LabJob, LabJobSummary } from '../api/lab'
 import { JobStatusBadge } from '../components/JobStatusBadge'
 import { RunPicker } from '../components/RunPicker'
-import { MAX_COMPARED_RUNS } from '../lib/runParams'
+import { MAX_COMPARED_RUNS, paramsSummary } from '../lib/runParams'
 import { RunComparison, segmentsFor } from '../components/RunComparison'
 import type { RunColumn } from '../components/RunComparison'
 
@@ -166,7 +166,20 @@ export function JobRunPage() {
   const columns: RunColumn[] = useMemo(
     () =>
       loadedRuns.map((job, index) => ({
-        job,
+        key: String(job.id),
+        title: `#${job.id}`,
+        details: (
+          <>
+            {paramsSummary(job.params)}
+            {/* Only when the runs disagree about it: it is long. */}
+            {new Set(loadedRuns.map((run) => run.model_id)).size > 1 && (
+              <>
+                {' · '}
+                <span className="kt-time">{job.model_id ?? '—'}</span>
+              </>
+            )}
+          </>
+        ),
         segments: segmentsFor(job, previews?.[index]),
       })),
     // eslint-disable-next-line react-hooks/exhaustive-deps

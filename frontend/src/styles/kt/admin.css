@@ -120,6 +120,23 @@
 .kt-column { flex: 1 0 22rem; min-width: 22rem; }
 .kt-column h3 { display: flex; align-items: center; gap: var(--kt-space-2); }
 
+/* The places to jump to: a few rows, then it scrolls. */
+.kt-places {
+  display: flex; flex-wrap: wrap; gap: var(--kt-space-1);
+  max-height: 6.5rem; overflow-y: auto; margin-bottom: var(--kt-space-3);
+}
+.kt-places .kt-pill { font-size: var(--kt-size-small); }
+.kt-places .kt-pill.is-current { background: var(--kt-gold-avatar); font-weight: 600; }
+
+.kt-judge {
+  border-top: 1px solid var(--kt-border); padding-top: var(--kt-space-3); margin-bottom: var(--kt-space-3);
+}
+.kt-judge-options { display: flex; flex-direction: column; align-items: flex-start; gap: var(--kt-space-2); margin-block: var(--kt-space-3); }
+/* A model that loops writes a "word" hundreds of letters long. */
+.kt-judge, .kt-column { overflow-wrap: anywhere; }
+.kt-judge-options button { text-align: start; white-space: normal; max-width: 100%; max-height: 8rem; overflow-y: auto; }
+.kt-judge-runs { opacity: 0.7; }
+
 .kt-diff-summary { display: flex; flex-wrap: wrap; gap: var(--kt-space-4); }
 .kt-params-diff { margin-top: var(--kt-space-3); font-size: var(--kt-size-small); }
 .kt-params-diff ul { margin: var(--kt-space-1) 0 0; padding-inline-start: var(--kt-space-4); }
