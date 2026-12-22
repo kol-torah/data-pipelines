@@ -49,6 +49,9 @@ class LessonComparison(BaseModel):
     speakers: list[str]
     runs: list[ComparedRun]
     references: list[ReferenceRead]
+    # The words in these runs that can change an answer's meaning, normalised, and the
+    # idea each stands for (processing/meaning.py).
+    meaning_words: dict[str, str]
 
 
 class ConfigScore(BaseModel):
@@ -56,5 +59,7 @@ class ConfigScore(BaseModel):
     # Passages someone corrected in lessons this configuration transcribed.
     passages: int
     exact: int
+    # Passages where a word that can change the answer is missing, added or another one.
+    meaning_changed: int
     words: int
     errors: int

@@ -7,7 +7,7 @@ import { ensureCached } from '../api/lab'
 import { PassageJudge } from '../components/PassageJudge'
 import { RunComparison } from '../components/RunComparison'
 import type { RunColumn } from '../components/RunComparison'
-import { samePassage } from '../lib/disagreements'
+import { changesMeaning, samePassage } from '../lib/disagreements'
 import type { Disagreement } from '../lib/disagreements'
 
 // What several models heard in the same lesson, and a person deciding what was really
@@ -60,7 +60,7 @@ function Scores() {
       {data.map((score) => (
         <p key={score.config_name}>
           <bdi className="kt-time">{score.config_name}</bdi>: נכון ב־<bdi>{score.exact}</bdi> מתוך{' '}
-          <bdi>{score.passages}</bdi> קטעים · <bdi>{score.errors}</bdi> שגיאות על <bdi>{score.words}</bdi> מילים
+          <bdi>{score.passages}</bdi> קטעים · שינוי משמעות ב־<bdi>{score.meaning_changed}</bdi> · <bdi>{score.errors}</bdi> שגיאות על <bdi>{score.words}</bdi> מילים
         </p>
       ))}
       <p className="kt-meta">רק מקומות שבהם המודלים נחלקו, בכל השיעורים שנבדקו. לא שיעור השגיאות בשיעור כולו.</p>
@@ -132,6 +132,7 @@ function Comparison({ view }: { view: LessonComparison }) {
         columns={columns}
         speakers={speakers}
         joinWithin={2}
+        isSerious={(place) => changesMeaning(place.texts, view.meaning_words)}
         isDone={(place) => savedFor(place) !== undefined}
         renderPlace={(place, goOn) => {
           const saved = savedFor(place)

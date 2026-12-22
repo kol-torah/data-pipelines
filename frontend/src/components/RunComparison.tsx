@@ -51,6 +51,7 @@ export function RunComparison({
   columns,
   speakers,
   joinWithin = 0,
+  isSerious,
   isDone,
   renderPlace,
 }: {
@@ -59,6 +60,8 @@ export function RunComparison({
   speakers: ColumnSpeaker[]
   /** See diffRunsMulti. */
   joinWithin?: number
+  /** Whether a disagreement matters whatever its length; these can be shown alone. */
+  isSerious?: (place: Disagreement) => boolean
   /** Whether a disagreement needs no more attention. */
   isDone?: (place: Disagreement) => boolean
   /** Something to do about the current disagreement; `goOn` moves to the next one that
@@ -121,6 +124,7 @@ export function RunComparison({
             places={places}
             current={currentGroup}
             onStep={setCurrentGroup}
+            isSerious={isSerious}
             isDone={isDone}
             renderPlace={renderPlace}
           />
@@ -169,12 +173,14 @@ function DifferenceNav({
   places,
   current,
   onStep,
+  isSerious,
   isDone,
   renderPlace,
 }: {
   places: Disagreement[]
   current: number | null
   onStep: (group: number) => void
+  isSerious?: (place: Disagreement) => boolean
   isDone?: (place: Disagreement) => boolean
   renderPlace?: (place: Disagreement, goOn: () => void) => ReactNode
 }) {
@@ -183,7 +189,9 @@ function DifferenceNav({
   const [minWords, setMinWords] = useState(3)
   const [autoPlay, setAutoPlay] = useState(true)
   const stopAt = useRef<number | null>(null)
-  const shown = useMemo(() => places.filter((place) => place.words >= minWords), [places, minWords])
+  const [seriousOnly, setSeriousOnly] = useState(isSerious !== undefined)
+  const serious = isSerious ? places.filter(isSerious) : []
+  const shown = seriousOnly ? serious : places.filter((place) => place.words >= minWords)
   const place = current === null ? undefined : places[current]
   const position = shown.findIndex((p) => p.group === current)
 
@@ -241,7 +249,7 @@ function DifferenceNav({
       <div className="kt-search" style={{ flexWrap: 'wrap' }}>
         <label className="kt-meta">
           הבדלים של{' '}
-          <select value={minWords} onChange={(event) => setMinWords(Number(event.target.value))}>
+          <select value={minWords} disabled={seriousOnly} onChange={(event) => setMinWords(Number(event.target.value))}>
             {SIZES.map((size) => (
               <option key={size} value={size}>
                 {size === 1 ? 'מילה ומעלה' : `${size} מילים ומעלה`} ({places.filter((p) => p.words >= size).length})
@@ -249,6 +257,12 @@ function DifferenceNav({
             ))}
           </select>
         </label>
+        {isSerious && (
+          <label className="kt-meta">
+            <input type="checkbox" checked={seriousOnly} onChange={(event) => setSeriousOnly(event.target.checked)} />{' '}
+            רק הבדלים שמשנים משמעות ({serious.length})
+          </label>
+        )}
         <span className="kt-meta kt-search-count">
           <span className="kt-time">
             {position + 1 || '–'} / {shown.length}

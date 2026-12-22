@@ -37,13 +37,20 @@ def passage(text: str) -> Passage:
     ],
 )
 def test_errors_inside_the_passage(correct: str, heard: str, score: tuple[int, int]) -> None:
-    assert score_passage(passage(correct), said(heard)) == PassageScore(*score)
+    result = score_passage(passage(correct), said(heard))
+    assert (result.words, result.errors) == score
 
 
 def test_a_passage_split_over_segments_or_a_little_off_in_time() -> None:
     split = [TimedText(63_000, 65_000, "הרב פוסק כאן אסור"), TimedText(65_000, 68_000, "לאכול לפי כל הדעות")]
-    assert score_passage(passage("אסור לאכול"), split) == PassageScore(2, 0)
+    assert score_passage(passage("אסור לאכול"), split) == PassageScore(2, 0, ["אסור", "לאכול"])
 
 
 def test_a_model_that_said_nothing_there_missed_every_word() -> None:
-    assert score_passage(passage("אסור לאכול"), []) == PassageScore(2, 2)
+    assert score_passage(passage("אסור לאכול"), []) == PassageScore(2, 2, [])
+
+
+def test_what_was_heard_in_the_passages_place() -> None:
+    extra = score_passage(passage("אסור לאכול"), said("הרב פוסק כאן לא אסור לאכול לפי כל הדעות"))
+    assert extra.heard == ["לא", "אסור", "לאכול"]
+    assert score_passage(passage("לא אסור"), said("הרב פוסק כאן אסור לפי כל הדעות")).heard == ["אסור"]

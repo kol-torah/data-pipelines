@@ -56,6 +56,7 @@ def test_only_lessons_with_two_configurations_are_listed(db: Session, lesson: Le
         ("turbo", "הרב אמר מותר לאכול"),
     ]
     assert view["runs"][0]["segments"][0]["speaker"] == "A" and view["speakers"] == ["A"]
+    assert view["meaning_words"] == {"אסור": "אסור", "מותר": "מותר"}
 
 
 def test_corrected_passages_score_every_model_even_a_later_one(db: Session, lesson: Lesson, client: TestClient) -> None:
@@ -70,6 +71,8 @@ def test_corrected_passages_score_every_model_even_a_later_one(db: Session, less
     scores = {s["config_name"]: (s["passages"], s["exact"], s["errors"]) for s in client.get(f"{URL}/scores").json()}
     # What couldn't be made out counts for nobody.
     assert scores == {"turbo": (1, 0, 1), "large": (1, 1, 0), "new-model": (1, 1, 0)}
+    changed = {s["config_name"]: s["meaning_changed"] for s in client.get(f"{URL}/scores").json()}
+    assert changed == {"turbo": 1, "large": 0, "new-model": 0}
 
     client.put(f"{URL}/references/{saved['id']}", json=body | {"text": "מותר"})
     scores = {s["config_name"]: s["exact"] for s in client.get(f"{URL}/scores").json()}

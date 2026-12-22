@@ -25,3 +25,9 @@ def words(text: str) -> list[str]:
     text = unicodedata.normalize("NFC", _BIDI_CONTROLS.sub("", text))
     text = _POINTS.sub("", text).translate(_GERESH).lower()
     return [w.strip("'\"") for w in _NOT_WORD.split(text) if w.strip("'\"")]
+
+
+def comparable_words(text: str) -> list[str]:
+    """`words`, for comparing models: without gershayim, which one model writes and
+    another doesn't, and with a maqaf taken as a space."""
+    return [w.replace('"', "").replace("'", "") for w in words(text.replace("\u05be", " "))]

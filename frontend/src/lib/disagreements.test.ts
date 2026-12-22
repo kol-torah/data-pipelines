@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { disagreements, samePassage, versions } from './disagreements'
+import { changesMeaning, disagreements, samePassage, versions } from './disagreements'
 import { diffRunsMulti, tokenizeRun } from './transcriptDiff'
 import type { TimedText } from './transcriptDiff'
 
@@ -37,6 +37,13 @@ describe('disagreements', () => {
     const b = [seg(0, 10_000, 'הרב אמר ככה ואז השואל שאל עוד שאלה אחת ארוכה וכולם שמעו')]
     expect(compare([a, b])[0].words).toBeGreaterThanOrEqual(7)
   })
+})
+
+it('changesMeaning: a different ruling, not different wording around the same one', () => {
+  const ideas = { לא: 'לא', שלא: 'לא', אסור: 'אסור', מותר: 'מותר' }
+  expect(changesMeaning(['הוא יוצא', 'הוא לא יוצא'], ideas)).toBe(true)
+  expect(changesMeaning(['אסור', 'אסור', 'מותר'], ideas)).toBe(true)
+  expect(changesMeaning(['אמר שלא, יוצא', 'לא יצא'], ideas)).toBe(false)
 })
 
 it('versions: identical words are one version, whatever the punctuation', () => {

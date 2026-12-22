@@ -68,6 +68,19 @@ export function disagreements(runs: TimedText[][], pivot: RunTokens, diff: Multi
   })
 }
 
+/** Whether the versions differ in a word that can change the answer, not only in wording.
+ *  `ideas`: normalised word → what it stands for, from the API. */
+export function changesMeaning(texts: string[], ideas: Record<string, string>): boolean {
+  const said = texts.map((text) =>
+    normalize(text)
+      .split(' ')
+      .map((word) => ideas[word])
+      .filter(Boolean)
+      .join(' '),
+  )
+  return new Set(said).size > 1
+}
+
 /** The distinct versions, and which runs gave each. Punctuation doesn't make a version. */
 export function versions(texts: string[]): { text: string; runs: number[] }[] {
   const byWords = new Map<string, { text: string; runs: number[] }>()

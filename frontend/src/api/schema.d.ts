@@ -554,6 +554,8 @@ export interface components {
             passages: number;
             /** Exact */
             exact: number;
+            /** Meaning Changed */
+            meaning_changed: number;
             /** Words */
             words: number;
             /** Errors */
@@ -801,6 +803,10 @@ export interface components {
             runs: components["schemas"]["ComparedRun"][];
             /** References */
             references: components["schemas"]["ReferenceRead"][];
+            /** Meaning Words */
+            meaning_words: {
+                [key: string]: string;
+            };
         };
         /** LessonPipelineView */
         LessonPipelineView: {

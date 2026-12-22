@@ -22,7 +22,9 @@ from data_pipelines.admin_lab_api.schemas.comparison import (
 from data_pipelines.config import get_settings
 from data_pipelines.db.models import AudioFile, Diarization, Lesson, Transcription, TranscriptReference
 from data_pipelines.processing.diarization_result import DiarizationOutput
+from data_pipelines.processing.meaning import MeaningWords
 from data_pipelines.processing.reference_score import Passage, score_passage, whole_segments
+from data_pipelines.processing.text import comparable_words
 from data_pipelines.processing.transcript import RawTranscription
 from data_pipelines.processing.turns import dominant_speaker, running_ends
 
@@ -96,6 +98,7 @@ def list_compared(db: DbSession) -> list[ComparedLesson]:
 @router.get("/scores")
 def get_scores(db: DbSession) -> list[ConfigScore]:
     """Every configuration against every corrected passage it transcribed."""
+    meaning = MeaningWords.load()
     passages: dict[int, list[Passage]] = defaultdict(list)
     for r in _references(db):
         if r.text is not None:
@@ -104,13 +107,14 @@ def get_scores(db: DbSession) -> list[ConfigScore]:
     for lesson_id, configs in _latest_wholes(db, list(passages)).items():
         for config_name, row_id in configs.items():
             total = totals.setdefault(
-                config_name, ConfigScore(config_name=config_name, passages=0, exact=0, words=0, errors=0)
+                config_name, ConfigScore(config_name=config_name, passages=0, exact=0, meaning_changed=0, words=0, errors=0)
             )
             segments = whole_segments(RawTranscription.model_validate(db.get_one(Transcription, row_id).result))
             for passage in passages[lesson_id]:
                 score = score_passage(passage, segments)
                 total.passages += 1
                 total.exact += score.errors == 0
+                total.meaning_changed += meaning.ideas(score.heard) != meaning.ideas(comparable_words(passage.text))
                 total.words += score.words
                 total.errors += score.errors
     return sorted(totals.values(), key=lambda t: t.config_name)
@@ -149,13 +153,17 @@ def get_comparison(lesson_id: int, db: DbSession) -> LessonComparison:
             ],
         )
 
+    runs = [run(row) for row in rows]
+    meaning = MeaningWords.load()
+    spoken = {word for r in runs for s in r.segments for word in comparable_words(s.text)}
     return LessonComparison(
         lesson_id=lesson.id,
         title_he=lesson.title_he,
         series_name_he=lesson.series.name_he,
         audio_cached=(get_settings().local_cache_dir / lesson.audio_file.storage_key).exists(),
         speakers=sorted(speech, key=lambda s: -speech[s]),
-        runs=[run(row) for row in rows],
+        runs=runs,
+        meaning_words={word: idea for word in sorted(spoken) if (idea := meaning.idea(word)) is not None},
         references=[_read(r) for r in _references(db, [lesson_id])],
     )
 
