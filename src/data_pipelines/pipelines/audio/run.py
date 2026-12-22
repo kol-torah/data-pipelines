@@ -7,7 +7,7 @@ turn until nothing needs more effort, over a selection of lessons
     uv run python -m data_pipelines.pipelines.audio.run --series r-eliyaho-q-a --limit 5
     uv run python -m data_pipelines.pipelines.audio.run --lesson 13 --stage diarize
     uv run python -m data_pipelines.pipelines.audio.run --stage postprocess --force   # after a rule changed
-    uv run python -m data_pipelines.pipelines.audio.run --manifest ... --config large_v3_beam5 --no-activate
+    uv run python -m data_pipelines.pipelines.audio.run --manifest ... --config large_v3_greedy --no-activate
 
 Resumable: what is done is what has rows, so rerunning picks up where an interrupted run
 stopped. One run at a time (an advisory lock). Lessons named with --lesson or

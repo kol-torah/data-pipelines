@@ -332,7 +332,7 @@ at a higher effort, for those sections only.
 
 ```toml
 [audio]
-transcription_efforts = ["turbo_greedy", "large_v3_beam5"]   # effort 1, 2, …
+transcription_efforts = ["turbo_greedy", "large_v3_greedy"]   # effort 1, 2, …
 ```
 
 It replaces `transcription_config` and `fallback_config`. A section climbs one level at a
@@ -460,7 +460,7 @@ uv run python -m data_pipelines.pipelines.audio.run                 # everything
 uv run python -m data_pipelines.pipelines.audio.run --manifest evaluation/qa/pilot.toml
 uv run python -m data_pipelines.pipelines.audio.run --series r-eliyaho-q-a --limit 5
 uv run python -m data_pipelines.pipelines.audio.run --lesson 2210 --stage transcribe
-uv run python -m data_pipelines.pipelines.audio.run --manifest ... --config large_v3_beam5 --no-activate
+uv run python -m data_pipelines.pipelines.audio.run --manifest ... --config large_v3_greedy --no-activate
 ```
 
 Options: `--stage diarize|transcribe`, `--retry-failed`, `--force` (new row even if
@@ -482,7 +482,7 @@ Operation, carried over from `audio-pipeline-plan.md` §3–§5:
 series = ["r-butbul-halichot-olam", "r-butbul-sichat-hulin", "r-eliyaho-q-a",
           "r-avraham-yosef-shamor-vezachor", "r-chaim-eideles-derech-chaim"]
 diarization_model = "ivrit-ai/pyannote-speaker-diarization-3.1"
-transcription_efforts = ["turbo_greedy", "large_v3_beam5"]   # §5.6
+transcription_efforts = ["turbo_greedy", "large_v3_greedy"]   # §5.6
 min_duration_s = 600                     # per-series overrides in [audio.series_min_duration_s]
 
 [audio.transcription_configs.turbo_greedy]
@@ -490,13 +490,9 @@ model_id = "ivrit-ai/whisper-large-v3-turbo"
 beam_size = 1
 # windowing parameters (§5.3) default; override in [audio.transcription_configs.<name>.windowing]
 
-[audio.transcription_configs.turbo_beam5]
-model_id = "ivrit-ai/whisper-large-v3-turbo"
-beam_size = 5
-
-[audio.transcription_configs.large_v3_beam5]
+[audio.transcription_configs.large_v3_greedy]
 model_id = "ivrit-ai/whisper-large-v3"
-beam_size = 5
+beam_size = 1
 ```
 
 The values of `transcription_efforts` above are placeholders until the decision in §8. Loaded into typed `AudioSettings` on `Settings`; the names must exist
@@ -628,6 +624,14 @@ series names. It is tested last, and only on the best configuration. A prompt ha
 been seen to coincide with a long-form failure (`transcription-window-loss.md` §5), so
 the integrity checks' results under it count as much as its word error rate.
 
+**Beam search is dropped** (Itay, 2026-12-22, after comparing lessons 13, 2191 and 4795).
+Beam 5 agrees now with one greedy model, now with the other, and sometimes with neither,
+so it can't decide between them, and it takes about 7 times as long as `large_v3_greedy`
+(690 s against 95 s for lesson 13). Neither greedy model is better everywhere: turbo reads
+better in 2191, and skipped 18 s of 4795, a whole question, that `large-v3` has. The
+direction: give the question-and-answer LLM both greedy transcripts, and have it say
+"unclear" where they disagree on the ruling. Next: both over the pilot, and Itay listens.
+
 ### 8.4 The decision
 
 Written as a decision document (`design.md` §8.5), for example
@@ -648,7 +652,7 @@ Scores and spot-check results are exported to JSON beside it. No run ids.
 | 6 | **Manifest confirmed 2026-12-21.** Pilot manifest proposed and confirmed; diarize and transcribe the pilot with `turbo_greedy`; measure speed | 5 | S |
 | 6b | Post-processing step and the effort loop (§5.6); pilot rerun with it | 6 | M |
 | 7 | Old lab removed (§7.1), after its lesson 13 fixture is exported and step 5 has used it; new lab: lesson view, spot-check page, side-by-side (§7.2–§7.4) | 5, 6 | L |
-| 8 | Comparison page and scoring (§8.2); `large_v3_greedy` and `large_v3_beam5` over the pilot; passages corrected (Itay); the model chosen, then the prompt | 6 | M, plus Itay's time |
+| 8 | Comparison page and scoring (§8.2); both greedy models over the pilot; passages corrected (Itay); the model chosen, then the prompt | 6 | M, plus Itay's time |
 | 9 | Chosen configuration over the whole pilot; 300-point ear check (Itay, about 2–3 hours); thresholds set from flags against what was heard; decision document | 7, 8 | M, plus Itay's time |
 | 10 | If the exit criteria hold: both passes over everything eligible, newest first. About 4.5 GPU-days | 9 | runs unattended |
 | 11 | Documentation (§11) | along the way | S |

@@ -24,7 +24,7 @@ diarization_model = "ivrit-ai/pyannote-speaker-diarization-3.1"
 # By effort: the first transcribes whole lessons, each next one only the sections the one
 # before didn't do well enough. Any number of levels. Placeholders until the decision of
 # the plan's §8.
-transcription_efforts = ["turbo_greedy", "large_v3_beam5"]
+transcription_efforts = ["turbo_greedy", "large_v3_greedy"]
 # Shorter lessons are held as `short`. Per-series overrides go in
 # [audio.series_min_duration_s], by slug.
 min_duration_s = 600
@@ -37,14 +37,6 @@ min_duration_s = 600
 [audio.transcription_configs.turbo_greedy]
 model_id = "ivrit-ai/whisper-large-v3-turbo"
 beam_size = 1
-
-[audio.transcription_configs.turbo_beam5]
-model_id = "ivrit-ai/whisper-large-v3-turbo"
-beam_size = 5
-
-[audio.transcription_configs.large_v3_beam5]
-model_id = "ivrit-ai/whisper-large-v3"
-beam_size = 5
 
 [audio.transcription_configs.large_v3_greedy]
 model_id = "ivrit-ai/whisper-large-v3"

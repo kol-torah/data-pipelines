@@ -11,6 +11,7 @@ from test_transcription_state import raw
 
 from data_pipelines.admin_lab_api.db import get_db
 from data_pipelines.admin_lab_api.main import app
+from data_pipelines.admin_lab_api.routers import comparison
 from data_pipelines.db import Lesson
 from data_pipelines.pipelines.audio.state import record_diarization
 from data_pipelines.pipelines.audio.transcription_state import needs_transcription, record_transcription
@@ -20,7 +21,8 @@ URL = "/api/pipeline/comparisons"
 
 
 @pytest.fixture
-def client(db: Session) -> Iterator[TestClient]:
+def client(db: Session, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
+    monkeypatch.setattr(comparison, "_configured", lambda: {"turbo", "large", "new-model"})
     app.dependency_overrides[get_db] = lambda: db
     try:
         yield TestClient(app)
@@ -45,6 +47,8 @@ def test_only_lessons_with_two_configurations_are_listed(db: Session, lesson: Le
     assert client.get(f"{URL}/{lesson.id}").status_code == 404
     transcribe(db, lesson, "turbo", "הרב אמר אסור לאכול")
     transcribe(db, lesson, "turbo", "הרב אמר מותר לאכול")
+    assert client.get(URL).json() == []
+    transcribe(db, lesson, "dropped", "הרב אמר אסור לאכול")  # not in config.toml any more
     assert client.get(URL).json() == []
     transcribe(db, lesson, "large", "הרב אמר אסור לאכול")
     [row] = client.get(URL).json()

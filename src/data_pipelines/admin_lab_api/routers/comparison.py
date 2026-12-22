@@ -33,6 +33,12 @@ router = APIRouter(prefix="/api/pipeline/comparisons", tags=["comparison"])
 DbSession = Annotated[Session, Depends(get_db)]
 
 
+def _configured() -> set[str]:
+    """A configuration taken out of config.toml is no longer compared; what it said stays
+    stored."""
+    return set(get_settings().audio.transcription_configs)
+
+
 def _latest_wholes(db: Session, lesson_ids: list[int] | None = None) -> dict[int, dict[str, int]]:
     """Lesson → configuration → its latest whole transcription, of the current file and
     the active diarization."""
@@ -40,7 +46,11 @@ def _latest_wholes(db: Session, lesson_ids: list[int] | None = None) -> dict[int
         select(Transcription.lesson_id, Transcription.config_name, Transcription.id)
         .join(AudioFile, AudioFile.lesson_id == Transcription.lesson_id)
         .join(Diarization, and_(Diarization.id == Transcription.diarization_id, Diarization.is_active))
-        .where(Transcription.effort == 1, Transcription.audio_hash == AudioFile.content_hash)
+        .where(
+            Transcription.effort == 1,
+            Transcription.audio_hash == AudioFile.content_hash,
+            Transcription.config_name.in_(_configured()),
+        )
         .order_by(Transcription.id)
     )
     if lesson_ids is not None:
