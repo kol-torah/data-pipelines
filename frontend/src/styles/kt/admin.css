@@ -126,6 +126,7 @@
   max-height: 6.5rem; overflow-y: auto; margin-bottom: var(--kt-space-3);
 }
 .kt-places .kt-pill { font-size: var(--kt-size-small); }
+.kt-places .kt-pill.is-serious { border-color: var(--kt-gold-ink); font-weight: 600; }
 .kt-places .kt-pill.is-current { background: var(--kt-gold-avatar); font-weight: 600; }
 
 .kt-judge {

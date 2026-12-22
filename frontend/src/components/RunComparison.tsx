@@ -197,11 +197,11 @@ function DifferenceNav({
   renderPlace?: (place: Disagreement, goOn: () => void) => ReactNode
 }) {
   const { currentMs, isPlaying, play, pause, seek } = usePlayback()
-  // Most differences are one word spelled or heard differently; start from the bigger.
-  const [minWords, setMinWords] = useState(3)
+  // Everything, until asked for less: a difference left out looks like one not found.
+  const [minWords, setMinWords] = useState(1)
   const [autoPlay, setAutoPlay] = useState(true)
   const stopAt = useRef<number | null>(null)
-  const [seriousOnly, setSeriousOnly] = useState(isSerious !== undefined)
+  const [seriousOnly, setSeriousOnly] = useState(false)
   const serious = isSerious ? places.filter(isSerious) : []
   const shown = seriousOnly ? serious : places.filter((place) => place.words >= minWords)
   const place = current === null ? undefined : places[current]
@@ -271,7 +271,7 @@ function DifferenceNav({
         {isSerious && (
           <label className="kt-meta">
             <input type="checkbox" checked={seriousOnly} onChange={(event) => setSeriousOnly(event.target.checked)} />{' '}
-            רק הבדלים שמשנים משמעות ({serious.length})
+            רק הבדלים במילים שמשנות פסק, המודגשים ברשימה ({serious.length})
           </label>
         )}
         <span className="kt-meta kt-search-count">
@@ -321,7 +321,7 @@ function DifferenceNav({
           <button
             key={p.group}
             type="button"
-            className={`kt-pill${p.group === current ? ' is-current' : ''}`}
+            className={`kt-pill${isSerious?.(p) ? ' is-serious' : ''}${p.group === current ? ' is-current' : ''}`}
             onMouseDown={keepFocus}
             onClick={() => goTo(p)}
           >

@@ -584,9 +584,10 @@ writes the right one, or says it can't be made out. That is stored in
 `transcript_references` by time and surrounding words, so a model tried later is scored
 against the same passages (`processing/reference_score.py`).
 
-By default it goes only to places where the versions differ in a word that can change the
-answer (`evaluation/qa/meaning_words.txt`: negations, אסור and מותר, conditions), and the
-scores count those passages separately.
+Places where the versions differ in a word that can change the answer
+(`evaluation/qa/meaning_words.txt`: negations, אסור and מותר, conditions) stand out in the
+list and can be shown alone, and the scores count those passages separately. The list of
+words isn't enough by itself: "לדאוג" for "לדרוך" spoils a question too (2191, 0:09).
 
 What it can't show: mistakes all the compared models make alike, since nobody is sent
 there. The scores rank models; they aren't a lesson's error rate.
