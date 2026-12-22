@@ -41,3 +41,13 @@ beam_size = 1
 [audio.transcription_configs.large_v3_greedy]
 model_id = "ivrit-ai/whisper-large-v3"
 beam_size = 1
+
+# The same two models, trained further on recorded Gemara lessons. For comparison only,
+# not in transcription_efforts. Gated: the terms are accepted per Hugging Face account.
+[audio.transcription_configs.daf_yomi_turbo_greedy]
+model_id = "portal-daf-yomi/whisper-large-v3-turbo"
+beam_size = 1
+
+[audio.transcription_configs.daf_yomi_large_v3_greedy]
+model_id = "portal-daf-yomi/whisper-large-v3"
+beam_size = 1
