@@ -2,6 +2,7 @@
 
 import argparse
 from collections.abc import Callable, Iterator
+from contextlib import nullcontext
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -14,7 +15,7 @@ from sqlalchemy.orm import Session
 from test_audio_state import output
 
 from data_pipelines.config import AudioSettings
-from data_pipelines.db import Diarization, Lesson, StageRun, StageRunStatus, Transcription
+from data_pipelines.db import Diarization, Lesson, LessonHold, StageRun, StageRunStatus, Transcription
 from data_pipelines.pipelines.audio import run, s05_transcribe
 from data_pipelines.pipelines.audio.progress import RunState, RunTracker
 from data_pipelines.processing.audio import SAMPLE_RATE, DecodedAudio
@@ -89,6 +90,22 @@ def go(db: Session, monkeypatch: pytest.MonkeyPatch) -> Callable[..., RunState]:
         return state
 
     return start
+
+
+def test_plan_writes_nothing(db: Session, catalogue: Catalogue, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    short = catalogue.lesson(catalogue.series("s"), duration_s=100)
+    db.commit()
+    audio = AudioSettings(
+        series=["s"], diarization_model="d", transcriptions=["a"], transcription_configs={"a": TranscriptionConfig(model_id="a", beam_size=1)}
+    )
+    monkeypatch.setattr(run, "get_settings", lambda: SimpleNamespace(audio=audio, database_url=lambda: "postgresql://"))
+    monkeypatch.setattr(run, "audio_lock", lambda engine: nullcontext())
+    monkeypatch.setattr(run, "Session", lambda engine, expire_on_commit: nullcontext(db))
+    for argv, holds in ((["run", "--plan"], 0), (["run"], 1)):
+        monkeypatch.setattr("sys.argv", argv)
+        run.main()
+        assert f"{short.id}" in capsys.readouterr().out
+        assert db.scalar(select(func.count()).select_from(LessonHold)) == holds
 
 
 def said(db: Session) -> list[str]:

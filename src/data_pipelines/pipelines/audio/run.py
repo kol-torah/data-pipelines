@@ -123,7 +123,12 @@ def main() -> None:
         with audio_lock(engine), Session(engine, expire_on_commit=False) as session:
             work = select_work(args, settings, session)
             print_plan(work)
-            if args.plan or not work:
+            if args.plan:
+                session.rollback()
+                return
+            # New holds.
+            session.commit()
+            if not work:
                 return
             # Written only once the lock is held: a second run, refused, must not
             # overwrite the first one's state.
@@ -160,7 +165,6 @@ def select_work(args: argparse.Namespace, settings: Settings, session: Session) 
         settings.audio.transcriptions,
         retry_failed=args.retry_failed,
     )
-    session.commit()
     return work[: args.limit] if args.limit else work
 
 

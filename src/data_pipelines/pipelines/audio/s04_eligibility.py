@@ -80,7 +80,8 @@ class _Stored:
 
 
 def run_eligibility(session: Session, audio: AudioSettings, series: Sequence[str] | None = None) -> EligibilityReport:
-    """`series`: slugs; None for `[audio] series`."""
+    """`series`: slugs; None for `[audio] series`. The caller commits the new holds, or
+    rolls them back if it only wanted to know."""
     series = audio.series if series is None else series
     report = EligibilityReport()
     known = set(session.scalars(select(Series.slug).where(Series.slug.in_(series))))
@@ -118,7 +119,7 @@ def run_eligibility(session: Session, audio: AudioSettings, series: Sequence[str
         )
         ever.add((hold.lesson_id, hold.reason))
         report.created.append(hold)
-    session.commit()
+    session.flush()
 
     open_holds = session.scalars(
         select(LessonHold).where(LessonHold.lesson_id.in_(report.selected), LessonHold.resolved_at.is_(None))
@@ -233,6 +234,7 @@ def main() -> None:
     settings = get_settings()
     with Session(create_engine(settings.database_url())) as session:
         print_report(run_eligibility(session, settings.audio))
+        session.commit()
 
 
 if __name__ == "__main__":

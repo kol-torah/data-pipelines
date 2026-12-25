@@ -24,7 +24,7 @@ it gets only the rest. The models are loaded once, before the first lesson.
 | `--limit N` | at most N lessons |
 | `--order newest\|shortest` | newest broadcast first (default), or shortest file first |
 | `--retry-failed` | also what failed the last time it was tried |
-| `--plan` | print what there is to do, and stop |
+| `--plan` | print what there is to do, and stop; writes nothing, not even holds |
 
 **Stopping and resuming.** Stop it with Ctrl-C at any time and run the same command
 again. Every step is stored when it is done, so only the step in progress is lost. What is
