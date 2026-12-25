@@ -42,9 +42,11 @@ class CheckThresholds(BaseModel):
     clip_min_match_share: float = 0.5
     # Fewer words than this and a clip proves nothing either way.
     clip_min_words: int = 5
-    # More than this share of the clips not found is a fault of the transcription; fewer
-    # may be the clips' own (lesson 1852).
-    clip_max_missing_share: float = 0.2
+    # More than this share of the clips not found, or in the wrong place, is a fault of the
+    # transcription. Fewer are the clips' own: cut in mid-sentence, a clip may loop or lose
+    # its first words (12 of 68 transcriptions had one or two in the wrong place, and in
+    # all 12 the transcription was right).
+    clip_max_bad_share: float = 0.2
     # A Q&A lesson has about 100 words per minute of audio (lesson 13: 105); a silent or
     # broken file has none (lesson 1847).
     min_words_per_minute: float = 20.0
@@ -62,9 +64,10 @@ class TranscriptionCheck(BaseModel):
         if self.words_per_minute < thresholds.min_words_per_minute:
             return [f"only {self.words_per_minute:.0f} words a minute"]
         found = []
-        if self.clips_misplaced:
+        tolerated = thresholds.clip_max_bad_share * self.clips
+        if self.clips_misplaced > tolerated:
             found.append(f"times are off at {self.clips_misplaced} of {self.clips} places")
-        if self.clips_not_found > thresholds.clip_max_missing_share * self.clips:
+        if self.clips_not_found > tolerated:
             found.append(f"text not found at {self.clips_not_found} of {self.clips} places")
         return found
 

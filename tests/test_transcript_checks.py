@@ -128,9 +128,9 @@ def test_how_far_a_clip_is_from_where_it_was_taken() -> None:
 
 
 def test_problems() -> None:
-    fine = TranscriptionCheck(words_per_minute=100, clips=10, clips_not_found=2, clips_misplaced=0)
+    fine = TranscriptionCheck(words_per_minute=100, clips=10, clips_not_found=2, clips_misplaced=2)
     assert fine.problems(T) == []
-    assert fine.model_copy(update={"clips_misplaced": 1}).problems(T) == ["times are off at 1 of 10 places"]
+    assert fine.model_copy(update={"clips_misplaced": 3}).problems(T) == ["times are off at 3 of 10 places"]
     assert fine.model_copy(update={"clips_not_found": 3}).problems(T) == ["text not found at 3 of 10 places"]
     # A silent file (lesson 1847): no words, no clips.
     silent = TranscriptionCheck(words_per_minute=0, clips=0, clips_not_found=0, clips_misplaced=0)

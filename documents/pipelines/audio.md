@@ -109,8 +109,9 @@ and only reported:
 - *speech without text*: diarized speech of at least 2.5 s for which neither model has
   anything, or only a loop;
 - *only N words a minute*: a silent or broken file;
-- *times are off*, *text not found*: a clip's words are in the wrong place in the
-  transcription, or more than a fifth of the clips aren't found.
+- *times are off*, *text not found*: the words of more than a fifth of the clips are in the
+  wrong place in the transcription, or aren't there. One or two are usually the clip's own
+  fault.
 
 They are computed when asked for, not stored, so a changed threshold needs no rerun.
 
