@@ -108,6 +108,10 @@ class TitleMatchConfig(RuleConfig):
         return self.topic is None or self.topic in title
 
 
+class SourceBlocked(Exception):
+    """The source is refusing this machine, whatever the lesson, so this one wasn't tried."""
+
+
 class SourceAdapter(ABC):
     """One source: how to list it, and how to fetch a lesson's audio from it."""
 

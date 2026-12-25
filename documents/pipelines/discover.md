@@ -221,6 +221,13 @@ responsible for throttling its own downloads against its own source's limits
 `asyncio.Semaphore(1)`, since YouTube's anti-bot limits are per-IP, not
 per-playlist or per-series — see `adapters/youtube.py`).
 
+YouTube also gets a pause of 5–10 seconds between downloads, as yt-dlp's wiki recommends.
+When it answers "Sign in to confirm you're not a bot", it is refusing our address, not the
+video (2026-12-25: every download failed, with yt-dlp up to date). After three of these in
+a row the run doesn't try the rest of its YouTube lessons and says how many there were
+(`SourceBlocked`); other sources go on. The next run tries them again: wait a day, or run
+from another network. Passing cookies risks a ban of the account they belong to.
+
 A finished download is moved into a **staging** area — deliberately not the same
 directory as the final local cache (§4.3 of `database-schema.md`), since
 `storage_key` (and therefore the final cache path) isn't known until stage 3 probes

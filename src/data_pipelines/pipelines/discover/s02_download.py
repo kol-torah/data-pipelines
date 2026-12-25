@@ -44,7 +44,7 @@ from rich.progress import Progress
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
-from data_pipelines.adapters.base import SourceAdapter
+from data_pipelines.adapters.base import SourceAdapter, SourceBlocked
 from data_pipelines.adapters.registry import get_source_adapter
 from data_pipelines.adapters.yt_dlp_cli import warn_if_outdated
 from data_pipelines.config import get_settings
@@ -253,8 +253,16 @@ async def download_all(
 
     # as_completed (not gather) so each lesson's row lands as soon as its download
     # finishes, rather than only after the entire batch is done.
+    blocked: list[SourceBlocked] = []
     for coro in asyncio.as_completed([run_one(job) for job in jobs]):
-        record_download(session, await coro)
+        outcome = await coro
+        # One line for all of them, at the end.
+        if isinstance(outcome.result, SourceBlocked):
+            blocked.append(outcome.result)
+        else:
+            record_download(session, outcome)
+    if blocked:
+        print(f"{pluralize(len(blocked), 'lesson')} not tried: {blocked[0]}")
 
 
 def run_downloads(engine, jobs: list[DownloadJob], cache_root: Path) -> None:

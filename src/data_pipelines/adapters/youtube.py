@@ -19,10 +19,12 @@ Which videos a series gets comes from its `IngestRule`, not from a class constan
 
 import asyncio
 import json
+import random
 import subprocess
 import tempfile
 from collections.abc import Iterator
 from collections.abc import Set as AbstractSet
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +36,7 @@ from data_pipelines.adapters.base import (
     LessonCandidate,
     RuleConfig,
     SourceAdapter,
+    SourceBlocked,
     TitleMatchConfig,
 )
 from data_pipelines.adapters.yt_dlp_cli import YT_DLP
@@ -44,6 +47,23 @@ from data_pipelines.progress import label
 # enforces is per source IP, not per channel, so downloads for different sources still
 # have to queue behind each other.
 _DOWNLOAD_SEMAPHORE = asyncio.Semaphore(1)
+
+# Seconds between two downloads; yt-dlp's wiki recommends 5-10.
+_PAUSE_S = (5.0, 10.0)
+# After this many bot checks in a row the rest aren't tried: the refusal is of our
+# address, not of the video, and more attempts may prolong it.
+_MAX_BOT_CHECKS = 3
+
+
+@dataclass
+class _Traffic:
+    """What YouTube has seen of this process. Shared, like the semaphore."""
+
+    started: bool = False
+    bot_checks: int = 0
+
+
+_traffic = _Traffic()
 
 KIND_PLAYLIST = "youtube_playlist"
 KIND_PLAYLIST_PREFIX = "youtube_playlist_prefix"
@@ -237,10 +257,20 @@ class YouTubeSourceAdapter(SourceAdapter):
         # Serialized process-wide (see _DOWNLOAD_SEMAPHORE) so this stays under
         # YouTube's rate limits even when the caller runs several series concurrently.
         async with _DOWNLOAD_SEMAPHORE:
+            if _traffic.bot_checks >= _MAX_BOT_CHECKS:
+                out_dir.rmdir()
+                raise SourceBlocked(
+                    f"YouTube asked {_MAX_BOT_CHECKS} times in a row to confirm we're not a bot; "
+                    "it is refusing this network, so try again in a day or from another one"
+                )
+            if _traffic.started:
+                await asyncio.sleep(random.uniform(*_PAUSE_S))
+            _traffic.started = True
             process = await asyncio.create_subprocess_exec(
                 *args, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE
             )
             stdout, stderr = await process.communicate()
+            _traffic.bot_checks = _traffic.bot_checks + 1 if b"not a bot" in stderr and process.returncode else 0
         # communicate() only returns once the process has exited, so returncode is set.
         assert process.returncode is not None
         if process.returncode != 0:
