@@ -1,6 +1,7 @@
 # Plan: lesson groups in the lab — define a set once, run a job across it, read the results together
 
-**Status:** Planned — not yet implemented. **Sequenced after
+**Status:** Dropped. The lab it extends was removed on 2026-12-25; kept for reference.
+Was: planned, not implemented. **Sequenced after
 `documents/plans/implemented/run-comparison-plan.md`**, which builds the side-by-side transcript view
 this plan's group page reuses. Comparison first, on one lesson, then groups.
 **Code to touch:** new `src/data_pipelines/lab/groups.py`, `src/data_pipelines/lab/run_batch.py`,
@@ -22,7 +23,7 @@ losing the set. It is `admin-lab.md` §2's explicitly deferred "batch/sweep runn
 many lessons", and it is the concrete form of `design.md` §8.4's lesson-selection axes —
 a selection, materialised and reusable, rather than re-derived from filters each time.
 
-**It also unblocks the audio pipeline** (`documents/plans/audio-pipeline-plan.md` §9): that
+**It also unblocks the audio pipeline** (`documents/plans/implemented/audio-pipeline-plan.md` §9): that
 plan flags `initial_prompt` as untuned and warns that tuning it after a 45 GPU-hour pass
 means re-transcribing everything. Groups are how it gets tuned first.
 
@@ -292,7 +293,7 @@ it inconvenient.
 
 - `documents/admin-lab.md` — §2 (batch running, deferred until now), §4.1–§4.3 (the job
   framework this extends), §5.1–§5.4 (the `lab` schema these tables join).
-- `documents/plans/audio-pipeline-plan.md` — §1 (the measured throughput used here), §3.2
+- `documents/plans/implemented/audio-pipeline-plan.md` — §1 (the measured throughput used here), §3.2
   (the same load/run split), §9 (the `initial_prompt` question groups exist to answer).
 - `documents/design.md` §8.2 ("which of these configurations is best across these
   lessons" — the question groups make askable), §8.4 (lesson selection axes), §3, §9

@@ -1,6 +1,6 @@
 # Kol Torah — data pipelines
 
-This repo is the data ingestion/processing pipeline and lab described in
+This repo is the data ingestion/processing pipeline and its admin app, described in
 `documents/design.md`. Read that document for architecture, schema, and rationale before
 making non-trivial changes — this file is conventions and navigation, not a substitute.
 
@@ -31,10 +31,8 @@ loaded into one typed `Settings` object — see `src/data_pipelines/config.py`. 
 **Same rule on the frontend** (`frontend/`, see `documents/admin-lab.md`): TypeScript's
 `any` is not a default either. It's allowed only for a specific, documented reason (a
 comment at the point of use), same bar as `dict[str, Any]` above — prefer a real
-interface/type. Where a type mirrors a backend Pydantic model (e.g. `TranscriptionResult`
-in `documents/admin-lab.md` §4.2), generating it from the API's OpenAPI schema rather
-than hand-duplicating it is worth doing once there's a schema to generate from — one
-source of truth for the shape, not two definitions that can drift.
+interface/type. Types that mirror a backend Pydantic model are generated from the API's
+OpenAPI schema (`pnpm gen:api`), never written by hand.
 
 ## LLM calls
 

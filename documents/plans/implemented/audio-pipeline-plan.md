@@ -1,6 +1,6 @@
 # Plan: the `audio` pipeline — transcription and diarization over the whole catalogue
 
-**Status:** Planned — not yet implemented.
+**Status:** Superseded by what was built: `documents/pipelines/audio.md`. Kept for reference.
 **Code to touch:** new `src/data_pipelines/pipelines/audio/`; new tables via one Alembic
 migration; touches `src/data_pipelines/db/models.py`, `src/data_pipelines/config.py`,
 `config.toml`, and `src/data_pipelines/lab/{transcribe,diarize}.py` (a load/run split,

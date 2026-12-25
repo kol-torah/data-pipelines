@@ -266,7 +266,7 @@ worth reading at all" before any reading happens.
   exposes. Note this is *not* the same as leaving diarization out: its output is on screen
   in every column.
 - **Comparison across lessons** — that is the group page's job
-  (`documents/plans/lab-groups-plan.md`), and this view is the piece it will reuse.
+  (`documents/plans/implemented/lab-groups-plan.md`), and this view is the piece it will reuse.
 - **WER / ground truth** — still the only objective answer (`admin-lab.md` §2). This view
   makes the subjective one fast, which is what is available today.
 - **Merging comparison into a "winner"** — nothing here writes a verdict back to the
@@ -320,9 +320,9 @@ but the punctuation clearly changed" is otherwise a bug report waiting to happen
 - `documents/admin-lab.md` §2 (the deferred comparison view and why it matters), §4.8
   (virtual scroll and the shared playback position this builds on), §4.9 (search — whose
   normalization, offset mapping, marking, and prev/next this deliberately mirrors).
-- `documents/plans/lab-groups-plan.md` — the next step; this view is what its group page
+- `documents/plans/implemented/lab-groups-plan.md` — the next step; this view is what its group page
   reuses per lesson.
-- `documents/plans/audio-pipeline-plan.md` §9 — the `initial_prompt` decision this view
+- `documents/plans/implemented/audio-pipeline-plan.md` §9 — the `initial_prompt` decision this view
   exists to inform, before 45 GPU-hours are spent.
 - `documents/design.md` §8.2 (the lab's stated purpose), §3 and §9 (transcription
   configuration, still untuned).

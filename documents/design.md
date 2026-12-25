@@ -1,24 +1,23 @@
 # Kol Torah — Data Pipeline Architecture
 
 **Status:** Draft for review
-**Last updated:** 2026-08-12
+**Last updated:** 2026-12-25
 
 ---
 
 ## 1. Purpose and scope
 
 Kol Torah makes online Torah lessons accessible using AI. This document covers the
-**data ingestion and processing pipeline** and the **lab** used to develop it. It does
-not cover the public website — see `documentation/design/web-architecture.md` for that
-tier.
+**data ingestion and processing pipeline** and the internal app beside it. It does not
+cover the public website — see `documentation/design/web-architecture.md` for that tier.
 
 The pipeline takes lessons published across heterogeneous platforms and turns them into
 structured, searchable, cross-referenced content: transcripts, summaries, topics and
 tags, and canonical references to Tanach and Gemara that support reverse lookup from a
 verse or *daf* back to the moment in the lesson that discusses it.
 
-There is no user-facing UI in scope. The only interface built here is the lab, used by
-the data ingestion team — currently one person.
+There is no user-facing UI in scope. The only interface built here is the admin app
+(`admin-lab.md`), used by the data ingestion team — currently one person.
 
 ### Goals and constraints
 
@@ -28,12 +27,12 @@ These drove the decisions below. If one changes, re-read the sections it touches
 | -- | --------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | G1 | Lessons are almost always Hebrew, with Aramaic when Gemara is quoted        | Hebrew-specific ASR; language pinned, not auto-detected         |
 | G2 | Transcription must be cheap enough to run over a large back-catalogue       | Local GPU inference, not per-minute hosted ASR                  |
-| G3 | Model, prompt, and algorithm choices must be comparable before committing   | A lab environment with recorded runs, timings, and costs        |
+| G3 | Model, prompt, and algorithm choices must be comparable before committing   | Recorded runs, timings and costs; pages to check results by ear (§8) |
 | G4 | No single LLM vendor is assumed                                             | Provider-neutral call layer; usage and cost normalised          |
 | G5 | Processing must be resumable and idempotent per lesson                      | Per-lesson, per-stage state in Postgres                         |
 | G6 | Reverse lookup from a verse/*daf* to a lesson span                          | Canonical references plus timestamped spans, not free text      |
 | G7 | Postgres in Docker, data persisted outside the container                    | Bind-mounted volume; backup scripts operate on the host         |
-| G8 | The lab/admin tool runs locally, single-operator, no hosted deployment yet | No auth built for now; revisit if a hosted deployment happens (`admin-lab.md` §1.3) |
+| G8 | The admin app runs locally, single-operator, no hosted deployment yet | No auth built for now; revisit if a hosted deployment happens |
 | G9 | Audio is durable and re-processable without re-downloading from source      | Object storage bucket as the system of record for audio         |
 
 ---
@@ -46,7 +45,7 @@ split drives almost every other decision in this document.
 ```
    ┌──────────────── deterministic half ─────────────────┐  ┌──── experimental half ────┐
 
-   discover → download → store → transcribe → dedupe  ──►──  summarise
+   discover → download → store → transcribe           ──►──  summarise
                                                              tag
      runs once per lesson                                    extract citations
      expensive to recompute (GPU hours, bandwidth)           embed / index
@@ -60,7 +59,7 @@ split drives almost every other decision in this document.
 lesson. Everything to its right is an *interpretation* of it, and interpretations are
 plural until one is chosen.
 
-This matters practically: a lab run never touches the GPU, the network, or the audio
+This matters practically: an experiment on that half never touches the GPU, the network, or the audio
 bucket. It reads transcripts and makes LLM calls. That makes iteration fast, cheap, and
 — because every run reads byte-identical input — genuinely comparable.
 
@@ -71,8 +70,8 @@ bucket. It reads transcripts and makes LLM calls. That makes iteration fast, che
 | 1 | Discover          | deterministic | Per-source adapters: YouTube playlists, RSS feeds scraped for mp3 links, proprietary APIs (Spreaker). Emits candidate lessons with source metadata. |
 | 2 | Download          | deterministic | Fetch audio. Video is discarded — audio only.                         |
 | 3 | Store             | deterministic | Upload to object storage; record URI and content hash.                |
-| 4 | Transcribe        | deterministic | Local Whisper (see §3). Produces timestamped segments.                |
-| 5 | Deduplicate       | boundary      | See §2.3.                                                             |
+| 4 | Eligibility       | deterministic | Holds back duplicates, very short files and wrong recordings (`pipelines/audio.md`). |
+| 5 | Transcribe        | deterministic | Diarization, then two local Whisper models (see §3). Timestamped segments. |
 | 6 | Summarise         | experimental  | Per content type (see §2.2).                                          |
 | 7 | Topics and tags   | experimental  | LLM topic extraction, then grouping of topics into a tag taxonomy.    |
 | 8 | Citations         | experimental  | See §6.                                                               |
@@ -96,29 +95,28 @@ is an open design question (§9).
 
 ### 2.3 Deduplication
 
-The same lesson frequently appears on more than one platform. Detection runs in two
-passes:
+The same lesson can appear more than once. Two lessons with byte-identical audio, or with
+the same source URL, are held at eligibility until a person decides
+(`pipelines/audio.md`).
 
-1. **Content hash of the audio bytes** — catches byte-identical reposts. Effectively
-   free, computed at download time.
-2. **Transcript similarity** — catches the harder case: the same lesson from a
-   different recording or platform.
-
-The *verdict* ("lesson 8813 duplicates lesson 4471") is a fact and lives with the
-deterministic half, because downstream stages need it. The *method* — similarity
-measure and threshold — is tunable and is developed in the lab. This is the one stage
-that straddles the boundary.
+Not built: finding the same lesson in a different recording, by comparing transcripts.
 
 ---
 
 ## 3. Transcription
 
-**Model:** [ivrit.ai](https://www.ivrit.ai/en/ivrit-ai-2/) Hebrew fine-tunes of Whisper —
-[`ivrit-ai/whisper-large-v3-turbo`](https://huggingface.co/ivrit-ai/whisper-large-v3-turbo)
-or [`ivrit-ai/whisper-large-v3`](https://huggingface.co/ivrit-ai/whisper-large-v3).
-Trained on the largest Hebrew audio corpus available (22,000+ hours as of mid-2025) and
-deliberately licensed for commercial use. Substantially better on Hebrew than stock
-Whisper.
+**Models:** two Hebrew fine-tunes of Whisper, and every lesson is transcribed by both:
+
+- [`ivrit-ai/whisper-large-v3-turbo`](https://huggingface.co/ivrit-ai/whisper-large-v3-turbo),
+  the main one. Trained on the largest Hebrew audio corpus available and licensed for
+  commercial use. Of the models tried it loses the least speech.
+- [`portal-daf-yomi/whisper-large-v3`](https://huggingface.co/portal-daf-yomi/whisper-large-v3),
+  trained further on recorded Gemara lessons. It knows halachic terms better, and has most
+  of what turbo skips. Gated: the terms are accepted per Hugging Face account.
+
+Chosen on 2026-12-24 by listening to lessons beside the transcriptions. All of them make
+mistakes, and not the same ones, which is why two are kept: together they leave less speech
+without text than one model with retries (`pipelines/audio.md`).
 
 **Runs locally** on a Dell Pro Max with an NVIDIA GB10 and 128 GB of unified memory.
 Transcription cost is therefore not a factor in any design decision here (G2).
@@ -130,14 +128,11 @@ Two properties of these models shape the code:
 - **Aramaic is not distinguished.** Gemara quotations come out in Hebrew script,
   unmarked. Identifying them is the citation stage's job (§6), not the ASR stage's.
 
-**There is no model choice, but there is configuration choice.** Beam size, temperature
-fallback, VAD and chunking parameters, whether to add forced alignment or diarisation,
-and especially Whisper's `initial_prompt` — which biases vocabulary and could measurably
-help on rabbinic terminology and names. ivrit.ai also ships new fine-tunes periodically.
+Greedy decoding: a beam of 5 was tried and made no difference worth its time. Untried:
+`initial_prompt`, which biases vocabulary and might help on names.
 
-Consequently, transcripts carry `model_id`, `params`, and `created_at`, and are **not
-destructively overwritten**. A future re-transcription is a comparison, not the loss of
-thousands of GPU-hours of prior work.
+Transcriptions carry their whole configuration and are **not destructively overwritten**. A
+future re-transcription is a comparison, not the loss of weeks of GPU time.
 
 ### Platform note
 
@@ -203,18 +198,13 @@ was identified consistently as a single dominant label throughout, which is the 
 that actually matters. No clustering-parameter tuning is planned unless this assumption
 turns out to be wrong in practice.
 
-**Merging diarization output with the transcript** (assigning a speaker label to each
-transcript segment by timestamp overlap) is implemented in the lab, as a third job type
-(`src/data_pipelines/lab/merge.py`, `admin-lab.md` §5.3): each segment takes the speaker
-whose turn overlaps it most (a `midpoint` rule is available as a params option to compare
-against), and the host is the label with the most total speaking time. `assign_speakers()`
-and `summarize_speakers()` are plain functions over the two result models with no
-framework imports, so the main pipeline stage can import them unchanged once a
-configuration wins (§8.5) rather than reimplementing the rule.
+**Speakers in the text** (`splitting/text.py`): each segment takes the speaker whose turns
+overlap it most, and speakers are named by how much they speak, so "S1" is nearly always
+the rabbi.
 
 Not attempted: **splitting a segment that straddles a speaker change.** Whisper segments
 carry no word-level timings here, so a split would be a guess at where in the string to
-cut; doing it properly means requesting word timestamps in the transcription job first.
+cut; doing it properly means requesting word timestamps from the model first.
 
 **Implementation note (pyannote.audio 4.x): feed it a preloaded waveform, not a file
 path.** The pinned pipeline decodes file paths via `torchcodec`, whose probed container
@@ -224,7 +214,7 @@ one-off. `pyannote.audio`'s own `crop()` then raises on the mismatch, which in p
 meant every real diarization run failed. The library's own documented workaround —
 loading the file once via `soundfile` into an in-memory `{"waveform": tensor,
 "sample_rate": int}` and passing that to the pipeline instead of a path — avoids the
-probe-vs-decode disagreement entirely and is what `lab/diarize.py` does. Also note for
+probe-vs-decode disagreement entirely and is what `processing/diarization.py` does. Also note for
 future readers: the non-legacy `SpeakerDiarization` pipeline (the current default)
 returns a `DiarizeOutput` dataclass (`.speaker_diarization`, `.exclusive_speaker_
 diarization`, `.speaker_embeddings`), not the bare `Annotation` older examples assume —
@@ -252,7 +242,7 @@ managed.
 | Claude *or* Gemini | Second provider, undecided                                       |
 | Gemma 4 / Qwen 3.6 | Local on the GB10; likely sufficient for simpler stages          |
 
-No stage may assume a specific vendor. Choosing between them is what the lab is for.
+No stage may assume a specific vendor.
 
 ### 4.1 Usage accounting
 
@@ -298,14 +288,14 @@ mechanism was used, because it affects comparability.
 
 Prefect was evaluated previously and found underwhelming. Dagster's asset model is
 conceptually a good match for re-processable content, but it is heavy for a single
-operator and its UI substantially overlaps the lab being built here.
+operator.
 
 Each stage is a plain function over one lesson. The runner records, per lesson and
 stage: status, timing, inputs hash, outputs, and errors. Consequences:
 
 - **Resumable** — a crashed run resumes at the first incomplete stage.
 - **Idempotent** — re-running a completed stage is a no-op unless inputs or config changed.
-- **Selectively re-runnable** — the lab can re-run one stage for one lesson without
+- **Selectively re-runnable** — one stage can be run again for one lesson without
   touching anything upstream.
 
 Retry, backoff, and concurrency limits are written by hand. This is the accepted cost of
@@ -374,63 +364,28 @@ Each stored citation carries: canonical reference, raw span text as spoken, time
 range, detection method, and confidence. Reverse lookup filters on confidence, so the bar
 can be raised or lowered later without re-extracting.
 
-**Linker-alone is the lab baseline.** It is free and quick to implement, and it measures
-how much the LLM stage is actually buying. This is the intended first lab experiment.
+**Linker-alone is the baseline.** It is free and quick to implement, and it measures
+how much the LLM stage is actually buying. This is the intended first experiment.
 
 ---
 
 ## 7. Storage
 
-### 7.1 One database, two schemas
+### 7.1 One database
 
-**One Postgres database (`kol_torah`), two schemas** — not two separate databases, a
-decision this document previously made and now reverses. `public` holds production
-pipeline state and output, described throughout this document. `lab` holds
-experimentation tables, starting with `lab_jobs` (`admin-lab.md` §5.1).
+**One Postgres database (`kol_torah`), one schema.** Postgres runs in Docker with its data
+directory bind-mounted to the host (G7). There is no production system yet, so nothing has
+to be isolated from it; revisit when there is one. (An earlier design had a second database
+for experiments, then a `lab` schema, dropped on 2026-12-25.)
 
-| Schema   | Purpose                                                 |
-| -------- | -------------------------------------------------------- |
-| `public` | Production pipeline state and output                     |
-| `lab`    | Experimentation — additive, never promoted (§8.5)         |
-
-Postgres runs in Docker with its data directory bind-mounted to the host (G7).
-
-**Why the reversal:** the original two-database design (`kol_torah`/`kol_torah_lab`,
-identical layout, a seeding script) exists to isolate experimentation from a live
-production system. There is no live production system yet — `kol_torah` is currently
-the only environment there is — so the isolation machinery (seeding, cross-database ID
-handling, a second connection string) was being built against a problem that doesn't
-exist. A `lab` schema gets the same practical separation without that cost:
-`lab.lab_jobs` has a normal foreign key straight to `public.lessons.id`, no seeding, no
-copying. Full reasoning in `admin-lab.md` §1.1. **Revisit once a real production
-environment exists** separate from this dev database — the original isolation
-requirement becomes real again at that point.
-
-Two consequences from the original design still stand, independent of the database
-split:
-
-- **Production run tracking is still worth building** — the `runs`/`stage_runs` sketch
-  in §7.2. Thousands of lessons times several LLM calls each is real money; per-stage
-  timing and cost is the observability needed to manage it. This is a different
-  mechanism from `lab.lab_jobs`, which tracks lab-triggered experiments only, lives in
-  the `lab` schema, and is never promoted into `public` (§8.5, `admin-lab.md` §5.4).
-- **Artifacts should be run-scoped in production**, with an active-run pointer marking
-  the canonical one — a bad batch becomes a pointer change to roll back, not a restore
-  from backup.
+What a model said is stored whole, with its configuration, and a new run adds a row rather
+than replacing one. What can be computed from that isn't stored.
 
 ### 7.2 Schema sketch
 
-Indicative, not final.
+What exists is in `database-schema.md`. For the later stages, indicative and not final:
 
 ```
-sources          (id, name, platform, config, rabbi, program)
-lessons          (id, source_id, external_id, url, title, published_at,
-                  lesson_type, series_id, active_run_id)
-audio_files      (id, lesson_id, bucket_uri, content_hash, duration_s, bytes)
-transcripts      (id, lesson_id, model_id, params, created_at, is_active)
-segments         (id, transcript_id, idx, start_ms, end_ms, text)
-lesson_duplicates(lesson_id, duplicate_of_id, method, score, decided_at)
-
 runs             (id, kind, config, git_sha, git_dirty, started_at, ended_at, notes)
 stage_runs       (id, run_id, lesson_id, stage, status,
                   started_at, ended_at, duration_ms,
@@ -451,15 +406,12 @@ chunks           (id, lesson_id, run_id, start_ms, end_ms, text, embedding)
 Audio lives in an object storage bucket (G9); the database stores the URI and content
 hash, never the bytes.
 
-`lab.lab_jobs` (`admin-lab.md` §5.1) is a separate, simpler mechanism for lab-triggered
-experiments, not an early version of `runs`/`stage_runs` above — see §7.1.
 
 ### 7.3 Backups
 
-`pg_dump` of `kol_torah` on a schedule, run from the host against the bind-mounted
-volume, scoped to the `public` schema (`-n public`) — the `lab` schema (§7.1) is
-disposable experimental content, and backing it up would just grow backup volume for
-data nobody needs recovered. Losing it means re-running the lab, not data loss.
+`scripts/dump-db.sh`, a `pg_dump` run from the host. By hand for now, before anything
+that could lose data. The transcriptions make it worth keeping one elsewhere: they can be
+made again, but it takes weeks of GPU time.
 
 Audio durability is the bucket's responsibility, not the backup script's. The bucket is
 the reason a lost database is recoverable at all: transcripts can be regenerated from
@@ -467,128 +419,27 @@ audio, but audio cannot be regenerated from anything.
 
 ---
 
-## 8. The lab
+## 8. Choosing models and prompts
 
-The first concrete instance of this — job types, data model, module layout — is specced
-in `admin-lab.md`; this section states the principles and constraints, not the
-implementation. `admin-lab.md` also folds in catalogue admin and UI prototyping for the
-main site, both out of scope for this section.
+There is no general experimentation tool. One was built, used to choose the transcription
+models, and removed (2026-12-25). What stays is how a choice is made:
 
-### 8.1 Model
-
-The lab is a **viewer over its own job records**, not the owner of results. This is the
-central constraint and everything else follows from it.
-
-If results lived only in the frontend's own memory, restarting it — during development,
-or just from closing the tab — would destroy the baseline being compared against,
-precisely at the moment it's needed. Because results live in Postgres (`lab.lab_jobs`,
-§7.1), the lab is stateless: edit, restart, reload, and run #3 is still there to compare
-against run #7.
-
-The same constraint means **the lab never executes a pipeline stage in-process.** A run
-can take minutes; running it synchronously would block the tool and let a stray restart
-kill it mid-flight. The lab triggers a run as a tracked subprocess and polls for status.
-Per-job status and results appear as that row updates, which gives live progress for
-free.
-
-**Every run records the code version** — git SHA plus a dirty flag, captured at run start.
-Without it there are two runs that differ with no record of how.
-
-### 8.2 Stack
-
-**React frontend, Python (FastAPI) backend API** — revises an earlier decision. This
-document previously specified Streamlit, with built-in OIDC for Google login (G8),
-picked because the lab's core question — *"which of these configurations is best across
-these lessons?"* — is a table: rows, columns, sorting, filtering, side-by-side
-comparison, which Streamlit does natively. That reasoning still holds for the
-comparison-table parts of the lab. It stops holding for two things the combined
-admin+lab tool (`admin-lab.md` §1) also needs: a continuously-playing audio player that
-seeks instantly on click (Streamlit's rerun-per-interaction model can't do that without
-reloading the player), and a UI-prototyping ground for the main website's components,
-which has no home in Streamlit at all. Full reasoning in `admin-lab.md` §1.2.
-
-No OIDC for now (G8, revised) — this runs locally, for one operator; there's nothing to
-authenticate against yet. Revisit alongside the database question (§7.1) once there's an
-actual shared/hosted deployment.
-
-Accepted trade-off, unchanged from the original decision: this is a different stack from
-the main web application, and it will not scale to many concurrent users. Neither
-matters for an internal tool with one operator.
-
-**Chainlit's role is still undecided.** It was the intended stack for the agentic search
-prototype, for the same reason Streamlit was picked for the lab — the right tool for a
-conversation-with-tool-use interface, not a table. Whether that's still the plan now
-that the lab is React is an open question, to be settled when that prototype work
-actually starts, not before.
-
-### 8.3 Views
-
-1. **Configure** — choose models, prompts, algorithm variants, and the lesson set; launch.
-2. **Watch** — poll job status (`lab_jobs`, §7.1); per-job timing, tokens, and cost as
-   they land.
-3. **Compare** — table across runs, filter, sort by cost or duration, diff outputs side
-   by side. Audio playback synced to transcript timestamps (`admin-lab.md` §2/§4.8).
-
-All three are reads against Postgres. Pipeline/job logic itself (e.g. `admin-lab.md`
-§6's `transcribe.py`/`diarize.py`) never imports the web framework on either side — it's
-plain Python, callable the same way from a script, a test, or the lab.
-
-### 8.4 Lesson selection
-
-**Revises an earlier decision.** This document previously specified a subset-seeding
-script, copying chosen lessons into `kol_torah_lab`. With one database (§7.1), there's
-nothing to seed — the lab queries `public.lessons` directly, live, filtered rather than
-copied.
-
-**Selection is flexible and intentional, never random.** Different questions need
-different lesson sets: one source when debugging a scraper, one content type when tuning
-a summarisation prompt, a deliberately mixed set when checking that a change does not
-regress elsewhere. The filter grows selectors as needs emerge — by source, by content
-type, by rabbi, by explicit id list.
-
-The lab is not expected to run over more than a few dozen lessons, ever. Scale is not a
-consideration in its design.
-
-A standing caution rather than a mechanism: a set drawn from one source or one content
-type will produce prompts tuned to that shape. A prompt developed on forty-minute
-single-topic *shiurim* will do something useless to a two-hour call-in show. When a
-result is meant to generalise, the set has to span the four content types and the known
-hard cases — poor audio, heavy Aramaic quotation, mid-series lessons that need context.
-
-### 8.5 Experiment output
-
-**The deliverable of a lab session is a written decision, not promoted data.** Nothing is
-copied from the lab into production. Once a configuration wins, it is run against
-production from scratch.
-
-Decision documents live in the repository, one numbered entry per decision, recording:
-the question, the configurations compared, which lessons were used and why, summarised
-results and costs, and the decision with its reasoning.
-
-**Decision documents do not reference run ids.** A `lab_jobs` row isn't guaranteed to
-still exist by the time anyone reads the decision later — cleaning out old lab content
-is a manual operator choice, not an automated policy (`admin-lab.md` §5.4), so nothing
-here can rely on a row persisting, but nothing should assume it's been cleaned up either.
-Where exact numbers are worth preserving, the run's results are exported to a JSON file
-committed alongside the document. That keeps the reasoning auditable without requiring a
-live database row.
+- **Results are stored, not shown and lost**, with the configuration and the git SHA they
+  were made with. The admin app (`admin-lab.md`) is a viewer over them and never runs a
+  stage itself.
+- **A person checks against the audio.** For dividing lessons into questions, that is the
+  split page and its marks (`plans/qa-splitting-test-plan.md`).
+- **Lessons are chosen on purpose, never at random**: bad sound, long shows, every
+  program. A prompt tuned on one kind of lesson fails on another.
+- **The outcome is a written decision** in the repository: what was compared, on which
+  lessons, and why one was chosen.
 
 ---
 
 ## 9. Open decisions
 
-- **`ctranslate2` on aarch64.** Determines whether `faster-whisper` is available or
-  backfill runs on plain `transformers`. Affects throughput planning, not feasibility.
-  Test early.
-- **Whisper `initial_prompt` tuning.** Potentially a cheap, large accuracy win on
-  rabbinic terminology and names. Deferred, but the transcript schema already supports
-  comparing it.
-- **Q&A show segmentation.** Long call-in shows must be split into individual questions
-  before summarisation or tagging mean anything. Approach undecided — VAD plus silence
-  heuristics, LLM segmentation over the transcript, or both.
 - **Embedding model for Hebrew.** Not yet evaluated. General-purpose multilingual
   embeddings are uneven on Hebrew, and this choice determines semantic search quality.
-  A good early lab experiment.
 - **Chunking strategy.** Interacts with both the embedding choice and the reverse-lookup
   requirement, since chunks need timestamp boundaries.
 - **Search architecture.** Postgres full-text plus `pgvector` is likely sufficient
@@ -609,14 +460,11 @@ live database row.
 
 Enforce these in code review or CI, not by memory.
 
-1. Pipeline/job code (e.g. `transcribe.py`, `diarize.py`) contains no branch on whether
-   it's being invoked by a lab job or a production pipeline stage — job-tracking and
-   result-persistence live in the calling harness, not the stage code itself.
-2. The lab application never executes a pipeline stage in-process.
+1. Model code (`processing/`) knows nothing of the database or of who calls it.
+2. The admin app never executes a pipeline stage.
 3. Every LLM call records normalised usage, the raw provider payload, and a cost frozen
    at write time.
 4. Every run records a git SHA and dirty flag.
-5. Transcripts are never destructively overwritten; a re-transcription is a new row.
+5. Transcriptions are never destructively overwritten; a re-transcription is a new row.
 6. Citation extraction preserves a character-offset to timestamped-segment mapping.
 7. A citation that does not resolve against Sefaria is flagged, never indexed.
-8. Decision documents contain no run ids.

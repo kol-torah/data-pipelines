@@ -1,7 +1,9 @@
 # Plan: M1, trustworthy transcripts for the Q&A launch series
 
-**Status:** Accepted by Itay on 2026-12-21 as the working plan, expected to change as the
-work goes. Implementation progress is tracked in §9.
+**Status:** Done, and changed since: on 2026-12-25 post-processing and the effort loop
+(§5.6), the pilot pages (§8) and the comparison of models were removed, and every lesson is
+transcribed by two models instead. What runs now: `documents/pipelines/audio.md`. Kept for
+the reasons behind windows, holds and the timing checks.
 **Written:** 2026-11-30. **Updated:** 2026-12-22 (post-processing
 and the effort loop, §5.6); 2026-12-21 (the old lab is removed and replaced by a
 read-only one, §2 and §7).

@@ -1,20 +1,15 @@
-# Kol Torah — Database Schema: Discover / Download / Store
+# Kol Torah — Database Schema
 
-**Status:** Current — reflects the catalogue redesign
-**Last updated:** 2026-11-15
+**Status:** Current
+**Last updated:** 2026-12-25
 
 ---
 
 ## 1. Scope
 
-This document specifies the tables needed for the first slice of the pipeline: turning a
-rabbi's series into a catalogue of discovered lessons with their audio safely stored,
-per `documents/design.md` §2.1, stages 1–3 (Discover, Download, Store).
-
-**Explicitly out of scope here:** transcription and everything after it, and the
-`runs` / `stage_runs` tracking tables from design.md §7.2. Both are deferred to the next
-design pass, once transcription forces the question of what per-stage tracking should
-actually look like. See §5 for what that means for this slice in the meantime.
+The tables of the catalogue and of stages 1–5 (`documents/design.md` §2.1): discovered
+lessons, their stored audio, who speaks when, and what was transcribed. Everything is in
+the `public` schema of one database, `kol_torah`.
 
 ---
 
@@ -33,8 +28,10 @@ erDiagram
     LESSON_TYPES ||--o{ LESSONS : classifies
     LESSONS  ||--o| LESSON_DOWNLOADS : "awaiting store"
     LESSONS  ||--o| AUDIO_FILES : has
-    LESSONS  ||--o{ LESSON_DUPLICATES : "is a duplicate (lesson_id)"
-    LESSONS  ||--o{ LESSON_DUPLICATES : "is canonical for (duplicate_of_id)"
+    LESSONS  ||--o{ LESSON_HOLDS : "held by"
+    LESSONS  ||--o{ STAGE_RUNS : "attempts"
+    LESSONS  ||--o{ DIARIZATIONS : "who speaks when"
+    DIARIZATIONS ||--o{ TRANSCRIPTIONS : "cut by"
 ```
 
 Three things this shape says, each of which the previous one could not:
@@ -281,20 +278,11 @@ nothing — the API call that fetches `published_at` returns it anyway), else no
 
 No `ON DELETE CASCADE`, in keeping with the other child tables — see §3.4a.
 
-### 3.6 `lesson_duplicates`
+### 3.6 Duplicates
 
-| Column            | Type        | Constraints                       | Notes                                        |
-| ----------------- | ----------- | ------------------------------------ | ----------------------------------------------- |
-| `lesson_id`       | bigint      | PK, FK → `lessons.id`                 | the lesson identified as a duplicate            |
-| `duplicate_of_id`  | bigint      | FK → `lessons.id`, not null           | the canonical lesson it duplicates              |
-| `method`          | text        | not null                              | e.g. `content_hash`                             |
-| `score`           | numeric     | nullable                              | null for hash matches (equality, not a score) — used once transcript-similarity dedup exists |
-| `decided_at`      | timestamptz | not null, default now()               |                                                  |
-
-`lesson_id` is the primary key: a lesson can only be a duplicate of one canonical
-lesson. This table only gets pass-1 hash matches for now (design.md §2.3) — pass 2
-(transcript similarity) needs transcripts, so it's out of scope until the transcription
-slice exists, but the table shape already accommodates it via `method` and `score`.
+No table. Two lessons with the same stored file or the same source URL are held
+(`shared_audio`, `shared_url`, §3.8) until a person decides. A `lesson_duplicates` table
+existed until 2026-12-25 and was never used.
 
 ### 3.7 `lesson_unavailability`
 
@@ -325,11 +313,11 @@ source, writing `deleted_at_source`, is a planned follow-up
 (`emess-radio-plan.md` §6.1). The check constraint gains that reason in the same
 migration that introduces it.
 
-### 3.8 Audio stages: `lesson_holds`, `stage_runs`, `diarizations`, `transcriptions`, `effort_requests`, `transcripts`
+### 3.8 Audio stages: `lesson_holds`, `stage_runs`, `diarizations`, `transcriptions`
 
-The tables of stages 4–6 (eligibility, diarize, transcribe), from
-`documents/plans/m1-transcripts-plan.md` §3 and §5.6. Models in `db/models.py`; text columns with
-a fixed vocabulary are kept in step with their `StrEnum` by check constraints.
+The tables of eligibility, diarization and transcription (`documents/pipelines/audio.md`).
+Models in `db/models.py`; text columns with a fixed vocabulary are kept in step with their
+`StrEnum` by check constraints.
 
 **`lesson_holds`.** A lesson a person has to look at before it is processed or shown.
 
@@ -342,7 +330,7 @@ a fixed vocabulary are kept in step with their `StrEnum` by check constraints.
 | `source`        | text        | check: `auto`, `manual`             | |
 | `created_at`    | timestamptz | default now()                       | |
 | `created_by`    | text        |                                     | `eligibility` for automatic holds |
-| `resolved_at`   | timestamptz | nullable                            | null = open; an open hold keeps the lesson out of stages 5–6 |
+| `resolved_at`   | timestamptz | nullable                            | null = open; an open hold keeps the lesson out of diarization and transcription |
 | `resolved_note` | text        | nullable                            | |
 
 At most one open hold per lesson and reason (partial unique index). A hold is resolved,
@@ -354,7 +342,7 @@ never deleted, so eligibility doesn't recreate an automatic hold a person cleare
 | ------------------- | ----------- | ------------------------ | ----- |
 | `id`                | bigint      | PK                       | |
 | `lesson_id`         | bigint      | FK → `lessons.id`        | indexed with `stage` |
-| `stage`             | text        | check: `diarize`, `transcribe`, `postprocess` | M2 adds the LLM stages |
+| `stage`             | text        | check: `diarize`, `transcribe` | |
 | `config_name`       | text        | nullable                 | the named transcription configuration |
 | `status`            | text        | check: `ok`, `failed`    | |
 | `params`            | jsonb       |                          | the stage's typed params, dumped whole |
@@ -363,70 +351,29 @@ never deleted, so eligibility doesn't recreate an automatic hold a person cleare
 | `git_sha`, `git_dirty` | text, bool |                        | |
 | `error`             | text        | nullable                 | |
 
-**`diarizations`** and **`transcripts`.** The artifacts, never updated except to move
-`is_active`; a partial unique index allows one active row per lesson in each. Both carry
-`audio_hash`, the `audio_files.content_hash` they were made from: once it differs, the
-artifact is stale and treated as missing.
+**`diarizations`** and **`transcriptions`.** What the models said, whole and as it came.
+Never updated, except to move a diarization's `is_active`; making one again adds a row.
 
 | Column           | Type   | Notes |
 | ---------------- | ------ | ----- |
 | `id`             | bigint | PK |
 | `lesson_id`      | bigint | FK → `lessons.id` |
 | `stage_run_id`   | bigint | FK → `stage_runs.id`, unique |
-| `diarization_id` | bigint | transcripts only: FK → `diarizations.id`, the turns its windows came from |
-| `transcription_id` | bigint | transcripts only, nullable: FK → `transcriptions.id`, the effort 1 row it was made from; null for transcripts older than post-processing |
-| `audio_hash`     | text   | |
-| `config_name`    | text   | transcripts only: the effort 1 configuration |
-| `model_id`       | text   | |
-| `params`         | jsonb  | `DiarizationParams` / `TranscriptionConfig` |
-| `result`         | jsonb  | `DiarizationOutput` / `WindowedTranscript` |
-| `check_status`   | text   | transcripts only: `passed`, `flagged` (usable, windows marked), `failed` |
-| `is_active`      | bool   | |
+| `audio_hash`     | text   | the `audio_files.content_hash` it was made from; once they differ, the row is stale and treated as missing |
+| `is_active`      | bool   | diarizations only; at most one active per lesson (partial unique index) |
+| `diarization_id` | bigint | transcriptions only: FK → `diarizations.id`, whose turns its windows were cut by |
+| `config_name`    | text   | transcriptions only: a name in `[audio.transcription_configs]` |
+| `result`         | jsonb  | `DiarizationOutput` / `RawTranscription`, with the model and its parameters |
 | `created_at`     | timestamptz | |
 
-**`transcriptions`.** What a model said, as it came; never updated. It has `lesson_id`,
-`stage_run_id`, `diarization_id`, `audio_hash`, `config_name`, `model_id`, `params` and
-`created_at` as above, and no `is_active`: which row is current follows from the hash and
-the active diarization.
-
-| Column     | Type   | Notes |
-| ---------- | ------ | ----- |
-| `effort`   | bigint | 1: a whole lesson. Above it: the sections asked for |
-| `whole_id` | bigint | nullable, FK → `transcriptions.id`: the effort 1 row it adds to; null exactly at effort 1 (check) |
-| `result`   | jsonb  | `RawTranscription` |
-
-**`effort_requests`.** A stretch of a lesson to do again with more effort. For every stage
-that has efforts, so `kind` and `reason` are the stage's own words and unchecked.
-
-| Column        | Type   | Notes |
-| ------------- | ------ | ----- |
-| `id`          | bigint | PK |
-| `lesson_id`   | bigint | FK → `lessons.id` |
-| `stage`       | text   | the stage that is to do it |
-| `base_run_id` | bigint | FK → `stage_runs.id`: the run whose output is to be improved |
-| `effort`      | bigint | above 1 |
-| `kind`, `reason` | text | transcription: `window`, `gap` or `clip`, and the problem |
-| `start_ms`, `end_ms` | bigint | unique with `base_run_id`, `effort` and `kind` |
-| `created_at`  | timestamptz | |
-| `done_run_id` | bigint | nullable, FK → `stage_runs.id`: the run that did it; null = open |
-
-**`transcript_references`.** What was really said in a passage, picked or written by a
-person on the comparison page. Every model is scored against these
-(`processing/reference_score.py`). They refer to the audio, not to a transcription, so
-rerunning or replacing a model leaves them alone.
-
-| Column | Type | Notes |
-| ------ | ---- | ----- |
-| `id` | bigint | PK |
-| `lesson_id` | bigint | FK → `lessons.id` |
-| `audio_hash` | text | the file it was heard in |
-| `start_ms`, `end_ms` | bigint | approximate |
-| `before`, `after` | text | the words beside the passage, to find it by |
-| `text` | text | nullable: empty = nothing was said; null = can't be made out |
-| `created_at`, `updated_at` | timestamptz | |
+A lesson has one current transcription per configuration: the latest one made from the
+active diarization of the current file (`state.current_transcription`). Nothing derived is
+stored: the segments in place, the checks and the text combined from both models are
+computed when needed. Rows of configurations no longer in `config.toml` (`large_v3_greedy`,
+`large_v3_beam5`, `daf_yomi_turbo_greedy`) are from choosing the models, on 31 lessons.
 
 `reset_series` (and the admin reset that calls it) refuses a series any of whose lessons
-has a diarization, a transcription or a transcript, unless forced (`--force`, `?force=true`), which
+has a diarization or a transcription, unless forced (`--force`, `?force=true`), which
 deletes those too. Holds and stage runs are deleted with their lessons.
 
 ---
@@ -606,19 +553,11 @@ Nothing is built now; this records where the pressure valve is.
 
 ## 5. Deliberately deferred
 
-- **Per-stage tracking (`runs` / `stage_runs`).** Design.md §7.2 describes a tracking
-  table shared across the whole pipeline, including columns (`cost_usd`, `provider`,
-  token counts) that only make sense for LLM-calling stages. Building it now would mean
-  a table mostly full of nulls for download/store, for no present benefit — you don't
-  want per-step timing for a fetch/extract/upload sequence, and idempotency for this
-  slice is already covered by "does an `audio_files` row exist for this lesson." Revisit
-  once transcription needs real stage tracking, and fold discover/download/store into
-  whatever that design turns out to be.
-  - **Known gap from deferring this:** no durable record of a *failed* download/store
-    attempt (errors go to application logs, not the database, for now) — `lesson_downloads`
-    (§3.4a) records a download's *success*, not its attempts, so a lesson that failed
-    to download is indistinguishable from one that was never tried. Acceptable while
-    this runs by hand; worth revisiting once it runs as an unattended daily job.
+- **Tracking download and store.** `stage_runs` (§3.8) covers the audio stages only. For
+  stages 1–3 "does an `audio_files` row exist for this lesson" is enough to resume.
+  - **Known gap:** no durable record of a *failed* download or store. `lesson_downloads`
+    (§3.4a) records a download's *success*, so a lesson that failed to download looks like
+    one never tried. Errors are in the run's own output.
 - ~~**`series_sources` table.**~~ **Built** — as `sources` + `ingest_rules` (§3.1c, §3.1d).
   See §4.1 for what moved into data and what stayed code.
 - **Lesson translation.** `lessons.title_en` and `lessons.description_en` exist so those

@@ -154,7 +154,7 @@ hole.
 ## 6. Related
 
 - `documents/design.md` §3 — model choice and measured throughput.
-- `documents/plans/audio-pipeline-plan.md` — the build plan for the catalogue run; §3.1 above
+- `documents/plans/implemented/audio-pipeline-plan.md` — the build plan for the catalogue run; §3.1 above
   reverses its pass order, and §3–§4 are steps it doesn't yet have.
 - `documents/admin-lab.md` §4.10 — the run comparison view, which is how §5's quality
   question gets answered.
