@@ -141,6 +141,12 @@ def list_existing_audio(
     return found
 
 
+def list_bucket_sizes() -> dict[str, int]:
+    """The size of every object in the bucket, by key (clean_cache.py)."""
+    pages = _client().get_paginator("list_objects_v2").paginate(Bucket=get_settings().s3_bucket_name)
+    return {obj["Key"]: obj["Size"] for page in pages for obj in page.get("Contents", [])}
+
+
 def download_from_bucket(storage_key: str, dest_path: Path) -> None:
     """The missing counterpart to upload_to_bucket, for the lab's auto-download of
     stored-but-not-cached lessons (admin-lab.md §4.6)."""
