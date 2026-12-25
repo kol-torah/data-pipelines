@@ -1,14 +1,14 @@
 import { useRef } from 'react'
-import { usePlayback } from '../contexts/PlaybackContext'
+import { SPEEDS, usePlayback } from '../contexts/PlaybackContext'
 import { formatTime } from '../lib/formatTime'
 
 // Built on the vendored .kt-player-row/.kt-track/.kt-progress/.kt-knob/.kt-tick/
 // .kt-times markup (admin-lab-plan.md §5.2, ported from
-// ../documentation/design/ui/example-page.html). Skip-back-15/speed/share pills
+// ../documentation/design/ui/example-page.html). Skip-back-15/share pills
 // are the public site's affordances, not needed here — the ±15-minute jump
 // (JumpControls) covers this app's actual need.
 export function AudioPlayer({ tickPositions }: { tickPositions: number[] }) {
-  const { currentMs, durationMs, isPlaying, play, pause, seekFraction } = usePlayback()
+  const { status, currentMs, durationMs, isPlaying, speed, setSpeed, play, pause, seekFraction } = usePlayback()
   const trackRef = useRef<HTMLDivElement>(null)
 
   const fraction = durationMs > 0 ? Math.min(1, currentMs / durationMs) : 0
@@ -29,6 +29,7 @@ export function AudioPlayer({ tickPositions }: { tickPositions: number[] }) {
       <button
         type="button"
         className="kt-play"
+        disabled={status !== 'ready'}
         aria-label={isPlaying ? 'השהה' : 'נגן'}
         onClick={() => (isPlaying ? pause() : play())}
       >
@@ -59,8 +60,34 @@ export function AudioPlayer({ tickPositions }: { tickPositions: number[] }) {
         </div>
         <div className="kt-times">
           <span className="kt-time">{formatTime(currentMs)}</span>
+          {status === 'preparing' && (
+            <span className="kt-audio-status" role="status">
+              מכין את השמע… בפתיחה הראשונה של שיעור זה לוקח כמה שניות
+            </span>
+          )}
+          {status === 'failed' && (
+            <span className="kt-audio-status is-failed" role="alert">
+              השמע לא נטען. נסו לטעון את הדף מחדש
+            </span>
+          )}
           <span className="kt-time">{formatTime(durationMs)}</span>
         </div>
+      </div>
+      <div className="kt-speeds" role="group" aria-label="מהירות ניגון">
+        {SPEEDS.map((choice) => (
+          <button
+            key={choice}
+            type="button"
+            dir="ltr"
+            className={`kt-pill${choice === speed ? ' is-current' : ''}`}
+            aria-pressed={choice === speed}
+            // The mouse doesn't take the focus, so space still plays and pauses.
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => setSpeed(choice)}
+          >
+            {choice}×
+          </button>
+        ))}
       </div>
     </div>
   )

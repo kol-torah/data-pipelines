@@ -1,0 +1,777 @@
+{
+ "text_id": "4580-91bbb34058",
+ "items": [
+  {
+   "kind": "announcement",
+   "title": "חדשות ומזג אוויר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1,
+     "last": 33
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "פתיח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 34,
+     "last": 36
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "מספרים ליצירת קשר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 37,
+     "last": 39
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "שמירת הלשון, התנצלות בפני השרה ועלייה להר הבית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 41,
+     "last": 98
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "טעות בקריאת התורה שלא תיקנו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 102,
+     "last": 105
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 106,
+     "last": 133
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכה אחרונה כשמחליפים מפה לפני ברכת המזון",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 136,
+     "last": 140
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 171,
+     "last": 171
+    }
+   ],
+   "answer": [
+    {
+     "first": 141,
+     "last": 170
+    },
+    {
+     "first": 172,
+     "last": 179
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "סינון עלי נענע במסננת בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 184,
+     "last": 187
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 202,
+     "last": 203
+    }
+   ],
+   "answer": [
+    {
+     "first": 188,
+     "last": 201
+    },
+    {
+     "first": 204,
+     "last": 205
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הפרשת תרומות ומעשרות בשבת על סמך תנאי",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 210,
+     "last": 213
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 213,
+     "last": 220
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "עמידה במזמור לתודה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 221,
+     "last": 222
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 223,
+     "last": 229
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קפה עם גרגירי קפה טורקי בשבת לאשכנזים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 234,
+     "last": 241
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 242,
+     "last": 269
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "מחאה על פגיעה בכריזת השבת בתל אביב",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 273,
+     "last": 301
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "הפסקת פרסומות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 303,
+     "last": 330
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מעשר מפירות שנשרו מעץ של שכנים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 333,
+     "last": 335
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 336,
+     "last": 354
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "סכינים עם סמל של צלב",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 359,
+     "last": 360
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 361,
+     "last": 370
+    },
+    {
+     "first": 740,
+     "last": 745
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הכנת תה בכלי שלישי בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 376,
+     "last": 380
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 381,
+     "last": 382
+    }
+   ],
+   "answer": [
+    {
+     "first": 383,
+     "last": 443
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "איך שותים דרך מפית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 450,
+     "last": 450
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 463,
+     "last": 463
+    }
+   ],
+   "answer": [
+    {
+     "first": 451,
+     "last": 462
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "נטילת ידיים במטבח אחרי השירותים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 464,
+     "last": 478
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 481,
+     "last": 481
+    }
+   ],
+   "answer": [
+    {
+     "first": 479,
+     "last": 500
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קפה טורקי בכלי שני וחשש קלי הבישול",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 503,
+     "last": 506
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 518,
+     "last": 518
+    }
+   ],
+   "answer": [
+    {
+     "first": 507,
+     "last": 517
+    },
+    {
+     "first": 519,
+     "last": 530
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מדיח כלים לבשרי ולחלבי",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 534,
+     "last": 535
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 536,
+     "last": 549
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הזזת מגש הנרות בשבת להחלפת מפה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 550,
+     "last": 550
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 551,
+     "last": 578
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "האם הלחם שבוצעים עליו צריך להיות על השולחן בקידוש",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 581,
+     "last": 583
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 583,
+     "last": 592
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "announcement",
+   "title": "הפסקת פרסומות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 594,
+     "last": 610
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "פרסום מוצר מזיק",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 612,
+     "last": 612
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 613,
+     "last": 636
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכה על חתיכת לחם קטנה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 637,
+     "last": 637
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 638,
+     "last": 650
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "החזרת כיסוי לסיר שהתבשל כמאכל בן דרוסאי בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 651,
+     "last": 651
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 652,
+     "last": 664
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכה על בורקס בתוך הסעודה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 665,
+     "last": 666
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 667,
+     "last": 704
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "חשבונית על שם אדם אחר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 705,
+     "last": 705
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 706,
+     "last": 719
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ריבוע התפילין",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 720,
+     "last": 721
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 722,
+     "last": 726
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מי שטעה ואכל בעשרה בטבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 727,
+     "last": 729
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 730,
+     "last": 739
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שליח ששותה ויוצא מהרכב, האם חוזר לברך",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 746,
+     "last": 747
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 747,
+     "last": 761
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שאיבת חלב לתינוק בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 762,
+     "last": 763
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 764,
+     "last": 779
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שכרו של מזכה הרבים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 780,
+     "last": 780
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 780,
+     "last": 784
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "דברי סיום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 785,
+     "last": 790
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "פרסומות ותוכניות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 792,
+     "last": 814
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  }
+ ],
+ "doubts": [
+  {
+   "lines": {
+    "first": 273,
+    "last": 301
+   },
+   "why": "מאזין מוחה ושואל \"לאן הגענו\", והרב מגיב באריכות. לא נחשב לשאלה."
+  },
+  {
+   "lines": {
+    "first": 740,
+    "last": 745
+   },
+   "why": "הרב חוזר לשאלת הסכינים ומתקן: אם זה סמל שוויץ, מותר. צורף לשאלה המקורית, כי התשובה משתנה."
+  },
+  {
+   "lines": {
+    "first": 450,
+    "last": 463
+   },
+   "why": "שאלת הבהרה על תשובה שניתנה למאזין אחר. נחשבה לשאלה נפרדת לפי הכלל."
+  }
+ ]
+}

@@ -1,0 +1,714 @@
+{
+ "text_id": "4683-857cc34894",
+ "items": [
+  {
+   "kind": "irrelevant",
+   "title": "פתיח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1,
+     "last": 2
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "מספרים ליצירת קשר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 3,
+     "last": 5
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "חודש אלול: תורה קודמת לתשובה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 6,
+     "last": 67
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "ערבית אחרי פלג המנחה וקריאת שמע בזמנה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 70,
+     "last": 79
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 80,
+     "last": 123
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אמירת חלק מהסליחות לבד, מילה במילה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 124,
+     "last": 138
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 138,
+     "last": 139
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכת הגומל על נסיעה בערב שבת ובמוצאי שבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 144,
+     "last": 148
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 153,
+     "last": 153
+    }
+   ],
+   "answer": [
+    {
+     "first": 149,
+     "last": 152
+    },
+    {
+     "first": 154,
+     "last": 155
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שבע ברכות שלא בבית החתן",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 159,
+     "last": 160
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 161,
+     "last": 162
+    },
+    {
+     "first": 190,
+     "last": 190
+    }
+   ],
+   "answer": [
+    {
+     "first": 161,
+     "last": 189
+    },
+    {
+     "first": 191,
+     "last": 198
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "בשר כשר לא חלק לילד קטן במעון",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 203,
+     "last": 207
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 222,
+     "last": 222
+    }
+   ],
+   "answer": [
+    {
+     "first": 208,
+     "last": 221
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הוספת שמן לאוכל על הפלטה בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 226,
+     "last": 236
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 283,
+     "last": 284
+    },
+    {
+     "first": 290,
+     "last": 290
+    },
+    {
+     "first": 293,
+     "last": 293
+    }
+   ],
+   "answer": [
+    {
+     "first": 237,
+     "last": 282
+    },
+    {
+     "first": 285,
+     "last": 289
+    },
+    {
+     "first": 291,
+     "last": 294
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכת הגומל בשבת כשחוזרים במוצאי שבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 297,
+     "last": 299
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 300,
+     "last": 310
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "יציאה להפסקה וחזרה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 311,
+     "last": 314
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "תפילה בנץ ביחיד או במניין בעשר בחוץ לארץ",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 317,
+     "last": 322
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 324,
+     "last": 330
+    },
+    {
+     "first": 338,
+     "last": 338
+    },
+    {
+     "first": 340,
+     "last": 384
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "נטילת ידיים לסעודה אחרי שהתפנה באמצע",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 323,
+     "last": 323
+    },
+    {
+     "first": 385,
+     "last": 388
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 389,
+     "last": 397
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קריאת שמע על המיטה למי שהולכת לסליחות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 401,
+     "last": 402
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 405,
+     "last": 405
+    }
+   ],
+   "answer": [
+    {
+     "first": 403,
+     "last": 448
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכה על נרות שבת כשמדליקים לפי מספר הילדים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 449,
+     "last": 450
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 461,
+     "last": 462
+    },
+    {
+     "first": 465,
+     "last": 466
+    }
+   ],
+   "answer": [
+    {
+     "first": 451,
+     "last": 460
+    },
+    {
+     "first": 462,
+     "last": 464
+    },
+    {
+     "first": 467,
+     "last": 467
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קומקום חשמלי עם שעון שבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 469,
+     "last": 472
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 478,
+     "last": 478
+    },
+    {
+     "first": 480,
+     "last": 481
+    },
+    {
+     "first": 498,
+     "last": 498
+    },
+    {
+     "first": 500,
+     "last": 501
+    }
+   ],
+   "answer": [
+    {
+     "first": 473,
+     "last": 477
+    },
+    {
+     "first": 479,
+     "last": 479
+    },
+    {
+     "first": 482,
+     "last": 497
+    },
+    {
+     "first": 499,
+     "last": 501
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "יציאה להפסקה וחזרה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 502,
+     "last": 504
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "אמירת שם השם בברכת הבנות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 510,
+     "last": 512
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 512,
+     "last": 535
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "פתיחת חטיפים בשבת כשנקרעות אותיות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 535,
+     "last": 536
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 540,
+     "last": 540
+    }
+   ],
+   "answer": [
+    {
+     "first": 536,
+     "last": 543
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מעשרות מעבודות מזדמנות של בחורת סמינר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 546,
+     "last": 547
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 548,
+     "last": 576
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שמיעת הגייה אשכנזית ברדיו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 580,
+     "last": 584
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 622,
+     "last": 627
+    }
+   ],
+   "answer": [
+    {
+     "first": 585,
+     "last": 621
+    },
+    {
+     "first": 624,
+     "last": 624
+    },
+    {
+     "first": 628,
+     "last": 630
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שואב רובוטי על שעון שבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 635,
+     "last": 635
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 638,
+     "last": 638
+    },
+    {
+     "first": 645,
+     "last": 645
+    },
+    {
+     "first": 655,
+     "last": 656
+    }
+   ],
+   "answer": [
+    {
+     "first": 636,
+     "last": 644
+    },
+    {
+     "first": 646,
+     "last": 654
+    },
+    {
+     "first": 657,
+     "last": 683
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "עניית אמן על ברכות התורה באמצע קריאת שמע",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 687,
+     "last": 688
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 707,
+     "last": 707
+    }
+   ],
+   "answer": [
+    {
+     "first": 688,
+     "last": 706
+    },
+    {
+     "first": 708,
+     "last": 712
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שאלה על אזכרה שנקטעה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 713,
+     "last": 713
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 714,
+     "last": 717
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "unanswered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "דברי סיום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 718,
+     "last": 722
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  }
+ ],
+ "doubts": [
+  {
+   "lines": {
+    "first": 144,
+    "last": 148
+   },
+   "why": "השואל מזכיר גם את תפילת הדרך, והרב עונה רק על הגומל. נרשם כשאלה אחת."
+  },
+  {
+   "lines": {
+    "first": 283,
+    "last": 294
+   },
+   "why": "רסק וקטשופ במקום שמן: נחשב להמשך של אותה שאלה (מה מוסיפים לאוכל על הפלטה). אפשר לראות בזה נושא אחר."
+  },
+  {
+   "lines": {
+    "first": 655,
+    "last": 683
+   },
+   "why": "השואל משווה לקומקום של מאזין קודם. נחשב להמשך השאלה שלו על הרובוט."
+  },
+  {
+   "lines": {
+    "first": 713,
+    "last": 717
+   },
+   "why": "השאלה נקטעה כי נגמר הזמן, ולא נענתה."
+  }
+ ]
+}

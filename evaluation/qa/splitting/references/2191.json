@@ -1,0 +1,1809 @@
+{
+ "text_id": "2191-2d1b7ba95a",
+ "items": [
+  {
+   "kind": "question",
+   "title": "הליכה על שלג בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1,
+     "last": 4
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 5,
+     "last": 12
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "teaching",
+   "title": "מנהג השלג הראשון וכפרת עוונות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 13,
+     "last": 28
+    },
+    {
+     "first": 53,
+     "last": 56
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "בניית בובות שלג בשבת, גם לילדים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 29,
+     "last": 31
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 39,
+     "last": 48
+    }
+   ],
+   "answer": [
+    {
+     "first": 34,
+     "last": 38
+    },
+    {
+     "first": 49,
+     "last": 52
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 57,
+     "last": 65
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "השמות מתניה והדסה לתינוק שטרם נולד",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 66,
+     "last": 79
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 80,
+     "last": 81
+    }
+   ],
+   "answer": [
+    {
+     "first": 82,
+     "last": 87
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 88,
+     "last": 89
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "הקפת התיבה שבע פעמים, תיקון שעושים בבית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 91,
+     "last": 93
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 94,
+     "last": 98
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 99,
+     "last": 101
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "סיר מרק על רדיאטור בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 102,
+     "last": 104
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 105,
+     "last": 108
+    }
+   ],
+   "answer": [
+    {
+     "first": 109,
+     "last": 110
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת ברכה לזיווג",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 111,
+     "last": 112
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 113,
+     "last": 119
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "תפילת גדולי הדור להחשת הגאולה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 120,
+     "last": 124
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 131,
+     "last": 133
+    },
+    {
+     "first": 135,
+     "last": 140
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "השעון שהרב קיבל מהבבא סאלי",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 125,
+     "last": 130
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 134,
+     "last": 135
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 141,
+     "last": 142
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "other",
+   "title": "שיחה בחיוך על ביאת המשיח בשלג",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 143,
+     "last": 146
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "הליכה עם מקל בשלג לבית הכנסת בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 147,
+     "last": 151
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 156,
+     "last": 162
+    }
+   ],
+   "answer": [
+    {
+     "first": 152,
+     "last": 155
+    },
+    {
+     "first": 163,
+     "last": 165
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת ברכה לזרע של קיימא",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 166,
+     "last": 171
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 172,
+     "last": 172
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "עובד ערבי בחנות בשר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 173,
+     "last": 173
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 178,
+     "last": 178
+    }
+   ],
+   "answer": [
+    {
+     "first": 174,
+     "last": 177
+    },
+    {
+     "first": 179,
+     "last": 184
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 185,
+     "last": 189
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "הכנת תה ונס קפה בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 190,
+     "last": 193
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 194,
+     "last": 213
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת תפילה על הבנות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 214,
+     "last": 219
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 220,
+     "last": 226
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "חימום אוכל מבושל מהמקרר על הפלטה בשבת בבוקר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 227,
+     "last": 232
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 233,
+     "last": 240
+    },
+    {
+     "first": 247,
+     "last": 247
+    }
+   ],
+   "answer": [
+    {
+     "first": 241,
+     "last": 246
+    },
+    {
+     "first": 248,
+     "last": 250
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שקית תה בשבת או הכנת תמצית מראש",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 251,
+     "last": 251
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 252,
+     "last": 253
+    }
+   ],
+   "answer": [
+    {
+     "first": 253,
+     "last": 264
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת ברכה לרפואה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 264,
+     "last": 266
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 267,
+     "last": 268
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "הבדיקות הביטחוניות בכניסה לכותל בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 269,
+     "last": 272
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 273,
+     "last": 280
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 281,
+     "last": 284
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "כיבוס החליפה והבגדים לכבוד שבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 285,
+     "last": 292
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 293,
+     "last": 302
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "סחיטת לימון עטוף ברשת על דג בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 303,
+     "last": 312
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 318,
+     "last": 318
+    },
+    {
+     "first": 320,
+     "last": 320
+    }
+   ],
+   "answer": [
+    {
+     "first": 312,
+     "last": 317
+    },
+    {
+     "first": 319,
+     "last": 321
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 322,
+     "last": 327
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מגבונים לחים לתינוק בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 328,
+     "last": 329
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 330,
+     "last": 349
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מריחת משחה לתינוק בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 328,
+     "last": 329
+    },
+    {
+     "first": 350,
+     "last": 352
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 353,
+     "last": 363
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשות ברכה: תינוק בניתוח, פרנסה וזרע של קיימא",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 364,
+     "last": 374
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 375,
+     "last": 375
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "אילו כלים חייבים בטבילה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 376,
+     "last": 377
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 378,
+     "last": 408
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 409,
+     "last": 413
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מריחת שמן או קרם על ידיים יבשות בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 414,
+     "last": 416
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 427,
+     "last": 433
+    }
+   ],
+   "answer": [
+    {
+     "first": 417,
+     "last": 425
+    },
+    {
+     "first": 434,
+     "last": 451
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "נטילת ידיים שנייה אחרי נטילה בפחות מרביעית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 453,
+     "last": 459
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 460,
+     "last": 462
+    }
+   ],
+   "answer": [
+    {
+     "first": 463,
+     "last": 480
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת ברכה לפרנסה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 482,
+     "last": 485
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 486,
+     "last": 486
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "התדיינות עם גוי בחודש אדר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 487,
+     "last": 488
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 489,
+     "last": 496
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 497,
+     "last": 499
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מה נחשב חשוב בבסיס לדבר המותר והאסור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 500,
+     "last": 502
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 503,
+     "last": 517
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "פתיחת מגירה שיש בה טלפון וכיפה בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 518,
+     "last": 520
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 521,
+     "last": 557
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 558,
+     "last": 560
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מקלחת לפני התפילה לטובלים במקווה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 562,
+     "last": 563
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 565,
+     "last": 565
+    },
+    {
+     "first": 572,
+     "last": 572
+    }
+   ],
+   "answer": [
+    {
+     "first": 564,
+     "last": 564
+    },
+    {
+     "first": 566,
+     "last": 571
+    },
+    {
+     "first": 573,
+     "last": 575
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 576,
+     "last": 576
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "טבילה במקווה חם בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 577,
+     "last": 583
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 584,
+     "last": 598
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קריאה לאדם בשם כינוי",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 599,
+     "last": 601
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 612,
+     "last": 614
+    }
+   ],
+   "answer": [
+    {
+     "first": 601,
+     "last": 611
+    },
+    {
+     "first": 614,
+     "last": 617
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת ברכה לאחדות לעובדי בנק ישראל",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 618,
+     "last": 635
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 636,
+     "last": 640
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "קדיש שלפני הודו או תפילה בנץ",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 641,
+     "last": 648
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 653,
+     "last": 666
+    }
+   ],
+   "answer": [
+    {
+     "first": 649,
+     "last": 652
+    },
+    {
+     "first": 667,
+     "last": 668
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 669,
+     "last": 671
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "בחירת שם לבת: מירב, הדס או מיכל",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 672,
+     "last": 675
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 676,
+     "last": 677
+    }
+   ],
+   "answer": [
+    {
+     "first": 678,
+     "last": 679
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 680,
+     "last": 684
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מחבר הספר תורה לשמה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 685,
+     "last": 688
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 689,
+     "last": 695
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "סיפור העלאת עצמות החיד״א",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 696,
+     "last": 698
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 699,
+     "last": 703
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "unanswered"
+  },
+  {
+   "kind": "question",
+   "title": "הילולה ויום פטירה באדר בשנה מעוברת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 704,
+     "last": 705
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 720,
+     "last": 720
+    }
+   ],
+   "answer": [
+    {
+     "first": 705,
+     "last": 719
+    },
+    {
+     "first": 720,
+     "last": 727
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הליכה עם הליכון בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 728,
+     "last": 730
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 731,
+     "last": 734
+    },
+    {
+     "first": 742,
+     "last": 743
+    }
+   ],
+   "answer": [
+    {
+     "first": 735,
+     "last": 741
+    },
+    {
+     "first": 744,
+     "last": 759
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 760,
+     "last": 763
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "הזכרת שם הנפטר בלימוד שלא ביום השנה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 764,
+     "last": 768
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 781,
+     "last": 781
+    }
+   ],
+   "answer": [
+    {
+     "first": 770,
+     "last": 781
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שתי פתילות בשמן כנר הבדלה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 782,
+     "last": 785
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 786,
+     "last": 794
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אוכל כשר במטוס של חברה לא יהודית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 795,
+     "last": 795
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 796,
+     "last": 800
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אמון בגוי בהסכמים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 801,
+     "last": 803
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 804,
+     "last": 821
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 822,
+     "last": 826
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מים חמים על עלי לואיזה בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 827,
+     "last": 830
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 831,
+     "last": 839
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 840,
+     "last": 840
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מרק בן רגע בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 841,
+     "last": 844
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 845,
+     "last": 850
+    }
+   ],
+   "answer": [
+    {
+     "first": 851,
+     "last": 858
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 859,
+     "last": 860
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "ערבוב מרק בקוסקוס ואיסור לש בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 861,
+     "last": 862
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 863,
+     "last": 873
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר בין מאזינים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 874,
+     "last": 875
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "סעודה שלישית לפני מנחה או אחריה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 876,
+     "last": 878
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 878,
+     "last": 886
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "פת לפני מנחה או עוגות אחרי מנחה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 887,
+     "last": 888
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 888,
+     "last": 889
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת ברכה לילד שנעלם ולזיווג ורפואה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 890,
+     "last": 893
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "פרשת תרומה: צדקה וחסד",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 894,
+     "last": 929
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "ברכות סיום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 930,
+     "last": 937
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  }
+ ],
+ "doubts": [
+  {
+   "lines": {
+    "first": 8,
+    "last": 11
+   },
+   "why": "הרב מדבר על כדורים ובובות עוד לפני שנשאל. כאן השורות נכללו בתשובה על ההליכה בשלג, אבל אפשר לצרף אותן גם לשאלת הבובות."
+  },
+  {
+   "lines": {
+    "first": 13,
+    "last": 28
+   },
+   "why": "מנהג השלג הראשון נחשב כאן לימוד. אפשר לראות בו המשך לתשובה על השלג."
+  },
+  {
+   "lines": {
+    "first": 29,
+    "last": 30
+   },
+   "why": "לא ברור אם ״לעשות את זה״ הוא המנהג עם השלג או כבר הבובות."
+  },
+  {
+   "lines": {
+    "first": 82,
+    "last": 85
+   },
+   "why": "הרב לא חיווה דעה על השמות ואמר לשאול אחרי הלידה. אפשר לסמן ״הופנה״ או ״לא נענה״."
+  },
+  {
+   "lines": {
+    "first": 135,
+    "last": 140
+   },
+   "why": "הדברים על האמונה בביאת המשיח שייכים לשאלה הראשונה, אבל נאמרו בהמשך לתשובה על השעון."
+  },
+  {
+   "lines": {
+    "first": 500,
+    "last": 517
+   },
+   "why": "השאלה והתשובה משובשות, ולא ברור מה בדיוק נשאל."
+  },
+  {
+   "lines": {
+    "first": 620,
+    "last": 632
+   },
+   "why": "דברי הרב על המחלוקת נאמרו בתגובה לבקשת ברכה. אפשר לראות בהם לימוד."
+  },
+  {
+   "lines": {
+    "first": 653,
+    "last": 668
+   },
+   "why": "הבירור משובש. לא ברור אם שורה 661 היא פסיקה או חזרה על השאלה."
+  },
+  {
+   "lines": {
+    "first": 699,
+    "last": 703
+   },
+   "why": "הטקסט משובש. נראה שהרב אמר שכבר סיפר את המעשה ולא סיפר אותו שוב."
+  },
+  {
+   "lines": {
+    "first": 720,
+    "last": 720
+   },
+   "why": "יום הולדת באדר נשאל ונענה במילים ספורות. אפשר לראות בו שאלה נפרדת."
+  },
+  {
+   "lines": {
+    "first": 742,
+    "last": 759
+   },
+   "why": "המגיש הזכיר את מכשירי מכון צומת והרב הרחיב. אפשר לראות בזה שאלה נפרדת של המגיש ולסיים את תשובת ההליכון בשורה 741."
+  },
+  {
+   "lines": {
+    "first": 781,
+    "last": 781
+   },
+   "why": "בשורה אחת גם סוף דברי הרב וגם השאלה החוזרת. לא ברור אם הרב ענה ישירות על הצער לנפטר."
+  },
+  {
+   "lines": {
+    "first": 794,
+    "last": 796
+   },
+   "why": "המעבר מנר הבדלה למטוסים פתאומי. כנראה השאלה על האוכל במטוס חסרה, ולא ידוע מי שאל."
+  },
+  {
+   "lines": {
+    "first": 817,
+    "last": 821
+   },
+   "why": "הערות על ימין ושמאל. ייתכן שהתשובה מסתיימת כבר בשורה 816."
+  },
+  {
+   "lines": {
+    "first": 887,
+    "last": 889
+   },
+   "why": "פת או עוגות: כאן שאלה נפרדת. אפשר לראות בה המשך לשאלה על סעודה שלישית."
+  }
+ ]
+}

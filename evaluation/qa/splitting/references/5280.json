@@ -1,0 +1,516 @@
+{
+ "text_id": "5280-c71b904fe5",
+ "items": [
+  {
+   "kind": "irrelevant",
+   "title": "פתיח, תפילה לחולים ולחטופים ושיר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1,
+     "last": 37
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "לעומקם של דברים: מי מצטרף למניין",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 38,
+     "last": 110
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מניין עם חולים במוסד לחולי נפש",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 111,
+     "last": 115
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 116,
+     "last": 134
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "חנוכת בית וקביעת מזוזה לפני שנכנסים לגור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 137,
+     "last": 139
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 140,
+     "last": 149
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "איך קוראים שניים מקרא ואחד תרגום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 155,
+     "last": 157
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 206,
+     "last": 213
+    },
+    {
+     "first": 261,
+     "last": 263
+    }
+   ],
+   "answer": [
+    {
+     "first": 158,
+     "last": 205
+    },
+    {
+     "first": 214,
+     "last": 260
+    },
+    {
+     "first": 264,
+     "last": 268
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "למה מניחים את המזוזה באלכסון",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 269,
+     "last": 270
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 271,
+     "last": 281
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מניין מצומצם כשחלק עוד באמצע תפילת הלחש",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 284,
+     "last": 291
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 336,
+     "last": 336
+    },
+    {
+     "first": 384,
+     "last": 386
+    }
+   ],
+   "answer": [
+    {
+     "first": 292,
+     "last": 335
+    },
+    {
+     "first": 337,
+     "last": 351
+    },
+    {
+     "first": 387,
+     "last": 396
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "יציאת כהן ולוי לנטילת ידיים במניין מצומצם",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 353,
+     "last": 354
+    },
+    {
+     "first": 356,
+     "last": 357
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 362,
+     "last": 362
+    }
+   ],
+   "answer": [
+    {
+     "first": 355,
+     "last": 355
+    },
+    {
+     "first": 358,
+     "last": 365
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "לבישת טלית קטן בלילה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 366,
+     "last": 366
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 367,
+     "last": 382
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "המקור להמתנה לרב בחזרת הש\"ץ",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 397,
+     "last": 398
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 398,
+     "last": 399
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שבירת קיסם שיניים בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 403,
+     "last": 409
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 433,
+     "last": 433
+    }
+   ],
+   "answer": [
+    {
+     "first": 410,
+     "last": 432
+    },
+    {
+     "first": 434,
+     "last": 440
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "בר מצווה למי שנולד באדר א'",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 445,
+     "last": 447
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 448,
+     "last": 460
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "בר מצווה למי שנולד בל' שבט",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 461,
+     "last": 463
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 464,
+     "last": 478
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "צירוף למניין ולזימון בלי בדיקת סימנים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 479,
+     "last": 480
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 482,
+     "last": 487
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "האם גדול רק אחרי י\"ג שנה ויום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 481,
+     "last": 481
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 488,
+     "last": 492
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "האם גר יכול להיות חזן",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 494,
+     "last": 496
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 497,
+     "last": 510
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "חזן שעובר על איסור תחומין בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 511,
+     "last": 515
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 516,
+     "last": 532
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "העלאת מחלל שבת לעמוד מאשרי ובא לציון",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 533,
+     "last": 537
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 538,
+     "last": 540
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "המסת רגל קרושה וציר דגים בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 541,
+     "last": 546
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 547,
+     "last": 611
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "דברי סיום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 612,
+     "last": 615
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  }
+ ],
+ "doubts": [
+  {
+   "lines": {
+    "first": 384,
+    "last": 396
+   },
+   "why": "הרב חוזר לשאלה על המניין המצומצם, כי ביקשו לחדד. צורף לשאלה המקורית; אפשר לראות בזה שאלה נפרדת של מאזין אחר."
+  },
+  {
+   "lines": {
+    "first": 397,
+    "last": 399
+   },
+   "why": "משפט אחד על המקור להמתנה לרב. נחשב לשאלה שהוקראה."
+  },
+  {
+   "lines": {
+    "first": 353,
+    "last": 365
+   },
+   "why": "נטילת ידיים של הכהן והלוי: נחשבה לנושא אחר מהשאלה הקודמת של אותו מאזין."
+  },
+  {
+   "lines": {
+    "first": 479,
+    "last": 492
+   },
+   "why": "שתי הערות של תלמיד חכם על דברי הפתיחה, והרב עונה על כל אחת בנפרד."
+  }
+ ]
+}

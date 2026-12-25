@@ -1,0 +1,1026 @@
+{
+ "text_id": "4441-24589241af",
+ "items": [
+  {
+   "kind": "irrelevant",
+   "title": "פתיח התוכנית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1,
+     "last": 2
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "דרכי פנייה לשידור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 3,
+     "last": 4
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "נטילת ידיים של שחרית לילדים קטנים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 5,
+     "last": 58
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "הסתמכות על תווית הבגד לעניין שעטנז",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 61,
+     "last": 63
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 67,
+     "last": 68
+    }
+   ],
+   "answer": [
+    {
+     "first": 64,
+     "last": 66
+    },
+    {
+     "first": 69,
+     "last": 81
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "פתיחת כיור סתום בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 82,
+     "last": 83
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 92,
+     "last": 92
+    }
+   ],
+   "answer": [
+    {
+     "first": 84,
+     "last": 92
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכה על פירות מרוסקים לנוזל",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 96,
+     "last": 98
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 99,
+     "last": 121
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכה על מוצר ממחית פרי",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 122,
+     "last": 124
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 124,
+     "last": 125
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קדיש \"דעתיד לאתחדתא\" בסיום משניות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 132,
+     "last": 133
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 134,
+     "last": 149
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הכנת טחינה גולמית בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 150,
+     "last": 151
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 152,
+     "last": 166
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "השתתפות בסיום הש\"ס כאילו למד את כולו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 170,
+     "last": 174
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 175,
+     "last": 202
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "השתתפות מורה בישיבה פדגוגית וחשש לשון הרע",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 206,
+     "last": 207
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 208,
+     "last": 209
+    }
+   ],
+   "answer": [
+    {
+     "first": 210,
+     "last": 233
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "כניסה לשירותים עם שרשרת עשרת הדיברות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 234,
+     "last": 236
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 237,
+     "last": 237
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הדלקת אור בשבת בפקודה קולית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 244,
+     "last": 248
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 256,
+     "last": 258
+    }
+   ],
+   "answer": [
+    {
+     "first": 249,
+     "last": 255
+    },
+    {
+     "first": 259,
+     "last": 265
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "בדיקת כרוב שלם מגידול מבוקר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 269,
+     "last": 269
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 270,
+     "last": 271
+    }
+   ],
+   "answer": [
+    {
+     "first": 272,
+     "last": 274
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "השארת לחם על השולחן ובל תשחית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 279,
+     "last": 280
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 282,
+     "last": 282
+    }
+   ],
+   "answer": [
+    {
+     "first": 281,
+     "last": 281
+    },
+    {
+     "first": 283,
+     "last": 327
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "סחיטת לימון דרך רשת בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 334,
+     "last": 334
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 345,
+     "last": 345
+    },
+    {
+     "first": 352,
+     "last": 352
+    }
+   ],
+   "answer": [
+    {
+     "first": 335,
+     "last": 344
+    },
+    {
+     "first": 346,
+     "last": 351
+    },
+    {
+     "first": 353,
+     "last": 354
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "סגירת פקק של בקבוק לפני השלכתו בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 355,
+     "last": 355
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 358,
+     "last": 358
+    }
+   ],
+   "answer": [
+    {
+     "first": 356,
+     "last": 357
+    },
+    {
+     "first": 359,
+     "last": 360
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מריחת וזלין בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 361,
+     "last": 361
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 365,
+     "last": 365
+    }
+   ],
+   "answer": [
+    {
+     "first": 362,
+     "last": 364
+    },
+    {
+     "first": 366,
+     "last": 375
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "לימוד דף יומי לנשים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 379,
+     "last": 381
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 412,
+     "last": 414
+    },
+    {
+     "first": 425,
+     "last": 427
+    }
+   ],
+   "answer": [
+    {
+     "first": 382,
+     "last": 411
+    },
+    {
+     "first": 415,
+     "last": 424
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "נסיעה לבית החולים ללידה בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 433,
+     "last": 436
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 447,
+     "last": 470
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "כניסת כהנים לבית החולים עין כרם",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 437,
+     "last": 438
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 471,
+     "last": 471
+    }
+   ],
+   "answer": [
+    {
+     "first": 439,
+     "last": 446
+    },
+    {
+     "first": 472,
+     "last": 473
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "referred"
+  },
+  {
+   "kind": "question",
+   "title": "נטילת ריטלין בשבת למבוגר ולילד",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 477,
+     "last": 478
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 479,
+     "last": 479
+    }
+   ],
+   "answer": [
+    {
+     "first": 478,
+     "last": 481
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "נסיעה ברכב פרטי במקום אמבולנס בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 482,
+     "last": 485
+    },
+    {
+     "first": 488,
+     "last": 488
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 485,
+     "last": 487
+    },
+    {
+     "first": 489,
+     "last": 492
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ניקוי כרוב שלם שאינו מגידול מבוקר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 497,
+     "last": 498
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 502,
+     "last": 502
+    }
+   ],
+   "answer": [
+    {
+     "first": 499,
+     "last": 501
+    },
+    {
+     "first": 503,
+     "last": 503
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שעון שבת לבוילר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 504,
+     "last": 506
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 508,
+     "last": 508
+    }
+   ],
+   "answer": [
+    {
+     "first": 507,
+     "last": 507
+    },
+    {
+     "first": 509,
+     "last": 511
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אבקת חלב נוכרי",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 514,
+     "last": 515
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 515,
+     "last": 516
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "יציאה להפסקה ומעברון התוכנית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 517,
+     "last": 519
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "פרסומות וחסויות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 520,
+     "last": 552
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעברון חזרה לתוכנית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 553,
+     "last": 553
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "דיווח לעירייה על שכן שמזהם את האוויר בעשן אח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 556,
+     "last": 558
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 561,
+     "last": 561
+    }
+   ],
+   "answer": [
+    {
+     "first": 559,
+     "last": 560
+    },
+    {
+     "first": 562,
+     "last": 565
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אי מענה לשיחת אם באמצע שיעור תורה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 566,
+     "last": 567
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 568,
+     "last": 568
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שאילת מחיר בלי כוונה לקנות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 573,
+     "last": 580
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 581,
+     "last": 581
+    }
+   ],
+   "answer": [
+    {
+     "first": 580,
+     "last": 580
+    },
+    {
+     "first": 582,
+     "last": 589
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "גניזת שקיות בד וניילון של טלית ותפילין",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 592,
+     "last": 592
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 593,
+     "last": 599
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "נער העולה למפטיר וקורא רק חלק מההפטרה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 600,
+     "last": 601
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 602,
+     "last": 609
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הכלאה והרכבה בצמחים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 610,
+     "last": 610
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 611,
+     "last": 620
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "לימוד גמרא מקלטות ודיסקים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 621,
+     "last": 621
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 622,
+     "last": 624
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "חובה לקנות כרוב מגידול מבוקר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 625,
+     "last": 625
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 626,
+     "last": 632
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "יולדת או חולה בבית חולים שכניסת כהנים אליו אסורה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 633,
+     "last": 635
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 636,
+     "last": 660
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "סיום התוכנית ותודות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 661,
+     "last": 665
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "תדרי הקליטה של קול חי",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 666,
+     "last": 666
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "ג'ינגל התחנה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 667,
+     "last": 667
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  }
+ ],
+ "doubts": [
+  {
+   "lines": {
+    "first": 514,
+    "last": 515
+   },
+   "why": "התמלול משובש, ולא ברור איפה נגמרת השאלה ומתחילה התשובה."
+  },
+  {
+   "lines": {
+    "first": 633,
+    "last": 660
+   },
+   "why": "חזרה לשאלת הכהנים בעין כרם בעקבות הערה, כנראה של מאזינה. אפשר לראות בזה פריט נפרד, על כניסת יולדת או חולה כהן לבית החולים. גם הגבול בין ההערה לדברי הרב אינו ברור."
+  }
+ ]
+}

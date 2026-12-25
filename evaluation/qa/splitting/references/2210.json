@@ -1,0 +1,1303 @@
+{
+ "text_id": "2210-2853a1aaa0",
+ "items": [
+  {
+   "kind": "announcement",
+   "title": "פתיחת התוכנית ומספרי הטלפון",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1,
+     "last": 7
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "הקדשה לעילוי נשמת הרב אבי סבג",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 8,
+     "last": 10
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "אכילה אצל מארחים שהכשירו תנור עם דלת זכוכית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 15,
+     "last": 17
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 22,
+     "last": 37
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "לומר למארחים שאוכלים בפסח רק מהדרין",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 19,
+     "last": 21
+    },
+    {
+     "first": 38,
+     "last": 38
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 46,
+     "last": 49
+    }
+   ],
+   "answer": [
+    {
+     "first": 39,
+     "last": 45
+    },
+    {
+     "first": 47,
+     "last": 47
+    },
+    {
+     "first": 49,
+     "last": 50
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "announcement",
+   "title": "מספרי הטלפון וצוות השידור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 50,
+     "last": 53
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "בדיקת חמץ ומכירתו כשהבית סגור כל הפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 57,
+     "last": 62
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 82,
+     "last": 83
+    }
+   ],
+   "answer": [
+    {
+     "first": 63,
+     "last": 83
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "תרופות טבעיות ממי חלב, גם אחרי בשר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 88,
+     "last": 90
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 97,
+     "last": 102
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "תרופות משמרים בפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 91,
+     "last": 91
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 92,
+     "last": 96
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "חזרה הביתה בחול המועד בלי למכור את כל הבית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 106,
+     "last": 107
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 107,
+     "last": 109
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ניקוי וכיסוי שיש במטבח שלא משתמשים בו בפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 110,
+     "last": 110
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 112,
+     "last": 114
+    },
+    {
+     "first": 116,
+     "last": 117
+    }
+   ],
+   "answer": [
+    {
+     "first": 111,
+     "last": 117
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "announcement",
+   "title": "מספרי הטלפון והפקס",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 118,
+     "last": 121
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "שמן ומוצרים מקטניות למי שאינו אוכל קטניות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 126,
+     "last": 128
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 147,
+     "last": 147
+    }
+   ],
+   "answer": [
+    {
+     "first": 132,
+     "last": 137
+    },
+    {
+     "first": 147,
+     "last": 147
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "לתת לילדים במבה וקטניות בפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 129,
+     "last": 131
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 147,
+     "last": 147
+    }
+   ],
+   "answer": [
+    {
+     "first": 132,
+     "last": 132
+    },
+    {
+     "first": 138,
+     "last": 147
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "בדיקת חמץ למי שנוסע לפני ליל הבדיקה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 153,
+     "last": 154
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 159,
+     "last": 161
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אכילת אפיקומן ואמירת הלל אחרי חצות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 155,
+     "last": 157
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 162,
+     "last": 174
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "announcement",
+   "title": "מספר הטלפון באולפן",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 175,
+     "last": 177
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "תבלינים טהורים שאינם כשרים לפסח: לזרוק או לשמור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 181,
+     "last": 183
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 196,
+     "last": 196
+    }
+   ],
+   "answer": [
+    {
+     "first": 184,
+     "last": 196
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מנהג ארץ ישראל בזמן רבנו תם",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 197,
+     "last": 198
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 198,
+     "last": 206
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "התחלת הסדר למי שנוהג כרבנו תם",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 207,
+     "last": 209
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 209,
+     "last": 210
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "announcement",
+   "title": "מספרי הטלפון",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 212,
+     "last": 213
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "אכילת חמץ ומצה כשיתגלה המשיח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 216,
+     "last": 216
+    },
+    {
+     "first": 218,
+     "last": 219
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 220,
+     "last": 230
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "חלוקת בשר כשר לא חלק למשפחות נזקקות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 236,
+     "last": 237
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 303,
+     "last": 304
+    }
+   ],
+   "answer": [
+    {
+     "first": 252,
+     "last": 257
+    },
+    {
+     "first": 305,
+     "last": 310
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "חלוקת ירק שאינו מגוש קטיף לנזקקים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 239,
+     "last": 242
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 303,
+     "last": 304
+    }
+   ],
+   "answer": [
+    {
+     "first": 258,
+     "last": 267
+    },
+    {
+     "first": 305,
+     "last": 310
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "חלוקת עוגיות ושוקולד מחלב עכו\"ם לנזקקים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 243,
+     "last": 246
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 303,
+     "last": 304
+    }
+   ],
+   "answer": [
+    {
+     "first": 268,
+     "last": 271
+    },
+    {
+     "first": 305,
+     "last": 310
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "עוגיות מצה קנויות בפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 247,
+     "last": 248
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 272,
+     "last": 281
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שיעור כזית בגרמים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 249,
+     "last": 250
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 282,
+     "last": 302
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "announcement",
+   "title": "מספרי הטלפון והפקס",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 312,
+     "last": 317
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "התרת נדרים למי שנהג לא לאכול שרויה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 318,
+     "last": 319
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 322,
+     "last": 332
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אי אכילת שרויה כשמתארחים אצל מי שאינו מקפיד",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 320,
+     "last": 321
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 333,
+     "last": 341
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הכשרת שיש גרנית שלשים עליו בצק",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 343,
+     "last": 345
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 349,
+     "last": 354
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הכשרת כיריים מזכוכית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 346,
+     "last": 348
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 355,
+     "last": 362
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הדלקת נרות שבת בפסח בשמן זית בלי הכשר לפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 367,
+     "last": 369
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 372,
+     "last": 380
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "בשר שלא כתוב עליו כשר לפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 370,
+     "last": 370
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 381,
+     "last": 387
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "עלייה לרגל לירושלים בזמן הזה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 371,
+     "last": 371
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 388,
+     "last": 400
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "teaching",
+   "title": "קריעה בביקור בכותל המערבי",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 401,
+     "last": 412
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "הודעה על פרסומות ומספר הטלפון",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 413,
+     "last": 415
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "ליל הסדר אצל הורי הבעל או הורי האישה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 417,
+     "last": 420
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 436,
+     "last": 436
+    }
+   ],
+   "answer": [
+    {
+     "first": 421,
+     "last": 437
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "כמון טחון קנוי או טחון בבית בפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 438,
+     "last": 440
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 441,
+     "last": 446
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הכשרת שיש שלא לשים עליו בצק",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 452,
+     "last": 456
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 457,
+     "last": 462
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שמן פרפין כתרופה בפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 467,
+     "last": 468
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 469,
+     "last": 472
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "עלי סנא בפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 473,
+     "last": 474
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 475,
+     "last": 478
+    },
+    {
+     "first": 480,
+     "last": 481
+    }
+   ],
+   "answer": [
+    {
+     "first": 479,
+     "last": 480
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "referred"
+  },
+  {
+   "kind": "question",
+   "title": "תנור שמכשיר את עצמו: בשר ואחר כך חלב",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 485,
+     "last": 488
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 490,
+     "last": 500
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הכשרת תנור שמכשיר את עצמו לפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 485,
+     "last": 488
+    },
+    {
+     "first": 530,
+     "last": 530
+    },
+    {
+     "first": 532,
+     "last": 532
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 531,
+     "last": 531
+    }
+   ],
+   "answer": [
+    {
+     "first": 490,
+     "last": 496
+    },
+    {
+     "first": 533,
+     "last": 536
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אירוח אצל מי שמשתמש בתנור שמכשיר את עצמו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 489,
+     "last": 489
+    }
+   ],
+   "circumstances": [],
+   "answer": [],
+   "origin": "read_out",
+   "answer_state": "unanswered"
+  },
+  {
+   "kind": "question",
+   "title": "סעודה שלישית לפני תפילת מנחה בשעת הדחק",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 509,
+     "last": 517
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 527,
+     "last": 527
+    }
+   ],
+   "answer": [
+    {
+     "first": 518,
+     "last": 528
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הכשרת מדיח כלים לפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 537,
+     "last": 537
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 538,
+     "last": 543
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "כניסה בפסח למחסן שבו חמץ מכור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 545,
+     "last": 548
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 549,
+     "last": 558
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "המשך חלוקת קמחא דפסחא למי שלא נראה נזקק",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 563,
+     "last": 566
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 575,
+     "last": 578
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "נתינת זכר למחצית השקל לנזקקים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 567,
+     "last": 569
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 579,
+     "last": 580
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "עוגיות לפסח ממאפייה של חמץ",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 571,
+     "last": 573
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 581,
+     "last": 588
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "סיום השעה והקדשה לעילוי נשמת הרב אבי סבג",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 590,
+     "last": 592
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "מספרי הטלפון לשעה הבאה ופרסומות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 593,
+     "last": 594
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  }
+ ],
+ "doubts": [
+  {
+   "lines": {
+    "first": 22,
+    "last": 23
+   },
+   "why": "הקדמה על חומרות בפסח: יכולה להשתייך גם לשאלה השנייה, על מהדרין אצל מארחים"
+  },
+  {
+   "lines": {
+    "first": 88,
+    "last": 91
+   },
+   "why": "לא ברור אם מי חלב אחרי בשר היא שאלה נפרדת. אם כן, הרב לא ענה עליה במפורש"
+  },
+  {
+   "lines": {
+    "first": 110,
+    "last": 117
+   },
+   "why": "אפשר לראות בזה המשך של השאלה על חזרה הביתה בחול המועד"
+  },
+  {
+   "lines": {
+    "first": 126,
+    "last": 147
+   },
+   "why": "שאלת הילדים מוצגת כ\"אותה שאלה\". אפשר לראות בשתיהן שאלה אחת"
+  },
+  {
+   "lines": {
+    "first": 207,
+    "last": 210
+   },
+   "why": "תחילת הסדר לנוהג כרבנו תם: שאלה בפני עצמה או המשך של השאלה הקודמת"
+  },
+  {
+   "lines": {
+    "first": 216,
+    "last": 219
+   },
+   "why": "תחילת השאלה: בהקדמה על ביאת המשיח (216) או רק בשאלה עצמה (219)"
+  },
+  {
+   "lines": {
+    "first": 236,
+    "last": 246
+   },
+   "why": "שלוש שאלות על חלוקת מזון לנזקקים, עם תשובה משותפת בסוף (306-310). אפשר לאחד"
+  },
+  {
+   "lines": {
+    "first": 247,
+    "last": 248
+   },
+   "why": "שם העוגיות משובש, ולא בטוח באיזה מוצר מדובר"
+  },
+  {
+   "lines": {
+    "first": 328,
+    "last": 332
+   },
+   "why": "הרב גם פוסק וגם שולח לרב להתרת נדרים: נענתה או הופנתה"
+  },
+  {
+   "lines": {
+    "first": 436,
+    "last": 441
+   },
+   "why": "דיבור חופף ומשובש. שורה 438 היא אולי סוף התשובה על ליל הסדר, ושורה 441 אולי המשכה"
+  },
+  {
+   "lines": {
+    "first": 485,
+    "last": 500
+   },
+   "why": "בשר וחלב, הכשרה לפסח ואירוח נשאלו יחד. אפשר לראות בהם שאלה אחת"
+  },
+  {
+   "lines": {
+    "first": 489,
+    "last": 489
+   },
+   "why": "לשאלה על אירוח לא נמצאה תשובה מפורשת. אפשר לומר שהיא נענתה מכלל התשובה על התנור"
+  },
+  {
+   "lines": {
+    "first": 530,
+    "last": 536
+   },
+   "why": "חזרה לשאלת התנור לעניין פסח: צורפה לשאלה שכבר נשאלה ב-487. אפשר לראות בה שאלה חדשה"
+  }
+ ]
+}

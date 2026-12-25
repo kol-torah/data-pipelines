@@ -1,11 +1,13 @@
 # Plan: test splitting lessons into questions
 
-**Status:** Read and accepted by Itay on 2026-12-22. **On hold** until the transcription
-model or pair is chosen, which may change §2. No code before then.
+**Status:** Accepted by Itay on 2026-12-22. Completed on 2026-12-24 (programs, cutting at
+callers, the page for checking), and being carried out since, ahead of the code cleanup.
+The transcripts it reads are settled for the test only (§2).
 **Written:** 2026-12-22.
 **Scope:** a test that picks the model and the input for stage 7 (segmentation) of
-`qa-preprocessing-plan.md`. It is not the stage itself. No database tables, no pipeline
-code: the code base is cleaned up first (`m1-transcripts-plan.md` §9, row 12).
+`qa-preprocessing-plan.md`. It is not the stage itself. No database tables and no change to
+the pipeline: results are files, so the cleanup (`m1-transcripts-plan.md` §9, row 12) can
+keep or drop all of it.
 
 ## 1. What the test answers
 
@@ -18,9 +20,13 @@ code: the code base is cleaned up first (`m1-transcripts-plan.md` §9, row 12).
 
 ## 2. What the model reads
 
-Two transcripts of each lesson. Four models are being run on the pilot: ivrit.ai's turbo and
-large-v3, and the Daf Yomi version of each. Itay listens, and we pick two. Below they are
-called the **main** one and the **second** one.
+Two transcripts of each lesson, called the **main** one and the **second** one below. They
+are two names in `config.toml`, so changing them means only building the texts again.
+
+**For this test** (Itay, 2026-12-24, after listening to parts of three lessons; the choice for
+the whole archive is still open): ivrit.ai's turbo as the main one, because it
+loses the least speech of the four, and the Daf Yomi large as the second, because in the
+places looked at so far it knows halachic terms better (סוכה, סילוק שולחן, תוריתא דנהמא).
 
 **If one model wins clearly**, there is only its transcript. Then there is nothing to
 combine and no form A or B to compare: the model reads that transcript's numbered lines, and
@@ -44,19 +50,42 @@ Two forms are compared:
 
 B holds the same information in fewer words. A may be easier for a model to follow.
 
-The model also gets two or three sentences about the program: who speaks and which regular
-corners it has. They are the same for every model.
+The model also gets a short description of the program (§2.1), the same for every model.
+The instructions themselves are shared by all programs: what counts as a question doesn't
+depend on the program.
 
-**Windows:** 15 minutes, each starting 12 minutes after the one before, so neighbours share
-3 minutes. An hour of audio is five windows. In form A a window is roughly 15,000 to 20,000
-tokens (one transcript of 15 minutes measured 3,800 to 4,700), which every model here can
-hold.
+### 2.1 The programs
 
-The model marks an item that seems to begin before the window or go on after it. Merging:
+In `evaluation/qa/programs.toml`: a description for the model, and the phrases that
+announce a new caller, for code. From a search of the 30 pilot lessons:
 
-- an item cut by the edge of a window is taken from the neighbour that has it whole;
-- an item cut in both is joined into one. Questions can take more than the 3 shared minutes;
-- the same item found twice is kept once.
+| Program | What announces a caller | How reliable |
+| --- | --- | --- |
+| הליכות עולם, שיחת חולין | "נעבור לשואל הבא / הראשון" | About 220 places in 12 lessons, the same in all four transcripts but for 2 |
+| שמור וזכור | "כן, לשיחה הבאה, בבקשה" | 73 places in 6 lessons |
+| דרך חיים | "ערב מבורך למאזין, בבקשה" | Partly. Many questions are read out ("שואלים כאן"), and a lesson may have no callers |
+| הרב אליהו | Nothing fixed: "הלו", "בבקשה מאזינה", "עוד שיחה" | Weak |
+
+One call may hold several questions, so the phrases don't split a lesson by themselves.
+They are used for two things:
+
+- **where to cut** the text for the model, below;
+- **a check:** a caller was announced and no question was found before the next one.
+
+### 2.2 Windows
+
+About 15 minutes.
+
+- **Where the phrases are reliable**, a window ends at the last caller announced within 15
+  minutes, or at the next one if there is none (a talk can take 20 minutes). No question is
+  cut, so windows share only the announcement's line.
+- **Elsewhere** each window starts 12 minutes after the one before, so neighbours share
+  3 minutes. The model marks an item that seems to begin before the window or go on after
+  it. An item cut by the edge of a window is taken from the neighbour that has it whole, an
+  item cut in both is joined into one, and the same item found twice is kept once.
+
+In form A a window is roughly 15,000 to 20,000 tokens (one transcript of 15 minutes measured
+3,800 to 4,700), which every model here can hold.
 
 The best model is also run on whole lessons. `qa-preprocessing-plan.md` §6.2 chose whole
 lessons because a rabbi sometimes returns to an earlier caller (2210 at 40:33), which
@@ -112,51 +141,40 @@ where a decision is noted.
 | Case | Result |
 | --- | --- |
 | Several unrelated questions in one call | One item each |
-| A follow-up that only clarifies or adds a condition | Same question |
-| A follow-up that stands on its own | A new question |
+| A follow-up on the same subject | Same question (Itay, 2026-12-24) |
+| A follow-up on another subject, even a close one | A new question. In 4441 at 8:12, fruit purée as an ingredient isn't the same subject as crushed fruit that is eaten (Itay, 2026-12-24) |
 | Questions asked together, answered in turn | One item each. Their line ranges may overlap |
+| Two sides of a question, answered at the same time | One question (Itay, 2026-12-24) |
+| A caller comments on what another caller was told | A new item: two callers are never joined (Itay, 2026-12-24) |
+| The rabbi reads out a listener's comment on an earlier answer, and rules on it | A new item (Itay, 2026-12-24). Whether it is a question is open; `question` for now |
 | The rabbi returns to a question later | Another answer range on the same question |
-| The rabbi raises a question himself and answers it, while answering a caller | Part of the caller's answer, which is never cut there. If it also stands on its own, it is listed **as well**, as a second question whose lines overlap the first (Itay, 2026-12-22) |
-| The rabbi raises a question himself and answers it, inside a talk | `teaching` only (Itay, 2026-12-22) |
+| The rabbi raises a question himself and answers it, while answering a caller | Part of the caller's answer, and not listed as a question (Itay, 2026-12-24, instead of listing it as well) |
+| The rabbi raises a question himself and answers it, inside a talk, or opens the program with "רבים שואלים" | `teaching` only (Itay, 2026-12-22 and 2026-12-24) |
 | The rabbi answers, then goes on to a general lesson | Part of the answer while it bears on the question, then `teaching` |
 | A halachic reminder nobody asked for ("this week, remember to…") | `teaching` |
 | A dedication, a prayer for someone's recovery | `irrelevant` |
-| A caller who only thanks or tells a story | `other` |
+| A caller who only thanks, tells a story or asks for a blessing | `other` |
 | The presenter and the rabbi discuss a halacha | A question if the presenter really asks |
 
-### Draft of the instructions
+### The instructions
 
-In English here for review. Step 4 also tries them in Hebrew.
+In `evaluation/qa/splitting/instructions.md`, in English. Step 4 also tries them in Hebrew.
+Writing the references (2026-12-24) showed where the first draft was unclear, and it now
+says:
 
-> You get part of a transcript of a Hebrew radio program in which a rabbi answers
-> listeners. It was made by speech recognition and has mistakes. Two versions are given.
-> Where they differ, neither is known to be right.
->
-> Divide it into items and list all of them, in order. There are usually several, of
-> different kinds: a few questions, part of a talk, an advert. Give each item its kind and
-> the numbers of its lines. Use only line numbers that appear in the text. Never write a
-> time.
->
-> A question is one matter put to the rabbi, with the circumstances given for it and his
-> answer. Several matters in one call are several questions. A follow-up that only adds a
-> detail belongs to the question before it.
->
-> While answering, the rabbi may raise a further question himself and answer it. That is
-> still part of the answer to the caller: don't end the answer there. If the further
-> question would also make sense to someone who never heard the caller's, list it as well,
-> as a question raised by the rabbi, with its own lines.
->
-> The answer ends where the rabbi stops talking about that matter, including any
-> reservation or exception he adds at the end. If you aren't sure whether a line belongs to
-> the answer, include it.
->
-> A talk the rabbi gives without being asked is teaching, even if he puts questions in it
-> himself. If nothing fits, use "other" and say what it is.
->
-> If an item seems to begin before this text or go on after it, mark that. Don't guess what
-> the missing part says.
+- greetings, thanks and "נעבור לשואל הבא" belong to no item;
+- a follow-up that only clarifies goes in the question's circumstances;
+- the rabbi "raised a question" only if he put it in words. A ruling he adds in passing is
+  part of the answer;
+- a later caller who reopens an earlier caller's question asks a new one;
+- "referred" and "unanswered" are only for when he gives no ruling at all;
+- a caller who only asks for a blessing or makes an appeal is `other`.
 
-The kinds table and the hard cases follow it.
+The references were written before these were settled, so they may differ from them here and
+there.
+
+The runs of 2026-12-24 used the text before Itay's decisions of that day. The decisions are
+in the instructions now, for the runs that follow.
 
 ## 4. Models
 
@@ -173,7 +191,7 @@ else runs.
 | **Qwen3.5-122B-A10B** | 77 GB (4-bit) | 46 / 93 | The largest Qwen with Hebrew scores that fits. Best Winograd of the local ones |
 | **Qwen3.8-Flash-Next** | 89 GB (3-bit) or 94 GB (4-bit, small) | none | The large, newer Qwen. Fits, but only just |
 | **Gemma 4 31B** | 34 GB (8-bit) | 49 / 86 | Best balanced scores at its size. Slow: about 7 tokens/s reported, and 8-bit may be slower |
-| **DictaLM 3.0 24B Thinking** | about 25 GB (8-bit) | 57 / 78 | Trained for Hebrew. Best summary score of the local ones |
+| **DictaLM 3.0 24B Thinking** | about 25 GB (8-bit) | 57 / 78 | Trained for Hebrew. Best summary score of the local ones. **Dropped 2026-12-24:** found 16 of 32 questions in 4441, and did not finish 2102; its results were removed |
 
 - Qwen 4 has no larger open model yet. Flash-Next carries a 3.8 name but has the Qwen 4
   architecture, so it stands in for a large Qwen 4. Qwen3.8-27B is left out.
@@ -184,15 +202,14 @@ else runs.
 - If the best local model is one that ran at 8-bit, it also runs once at 4-bit. If the
   scores are the same, 4-bit is used for the whole archive because it is faster. If not,
   8-bit stays.
-- The 8-bit Qwen4 isn't in Ollama's own library and comes from Hugging Face. If Ollama
-  can't run that file, llama.cpp does.
-- They run in Ollama, one at a time, never during a transcription run. Flash-Next is the
+- They run one at a time, never during a transcription run, in Ollama or in llama.cpp.
+  Qwen4 at 8-bit needs llama.cpp, because Ollama doesn't read files split in two. Flash-Next is the
   doubtful one: Ollama's own 4-bit version is probably too big, so it needs one of the
   smaller files from Hugging Face. It is tried first with a single window, and dropped if it
   doesn't fit.
 - Every model runs with thinking on. The best local one also runs with it low or off, to
   see what that costs in quality.
-- Gemma at 7 tokens/s or less could need many hours for the six lessons, so it runs overnight.
+- Gemma at 7 tokens/s or less could need many hours for the seven lessons, so it runs overnight.
 - Left out: gpt-oss-120b (35 / 72); Hebatron (its authors put it behind Gemma 3 and ahead
   of DictaLM on one test); GLM-5.3-Flash (61 / 94, but the smallest usable version is
   120 GB).
@@ -212,7 +229,7 @@ If Luna at high effort isn't good enough, the next model up is tried then, not n
 
 ## 5. Reference splits
 
-Claude splits six lessons (5.4 hours), reading both transcripts, before any other model has
+Claude splits seven lessons (6 hours), reading both transcripts, before any other model has
 run:
 
 | Lesson | Series | Why | Used for |
@@ -223,6 +240,11 @@ run:
 | 1932 | שיחת חולין | personal advice, long calls | final score |
 | 2210 | הרב אליהו | several questions in one call, a return to an earlier caller | final score |
 | 4795 | דרך חיים | a long talk at the start, the question ivrit.ai's turbo skipped | final score |
+| 2102 | הרב אליהו | poor sound; added 2026-12-24 because Itay wants at least two such lessons | final score |
+
+Of the 31 transcribed lessons in the five programs and lesson 13, the two transcripts differ
+most in 13 (49% of the words, not one of the five programs), 2191 (28%) and 2102 (19%). In
+4441 it is 6%.
 
 For each question the reference also records the ruling (yes, no, depends, unclear) and its
 conditions. This test doesn't use them. The next one does: whether an LLM ever turns a
@@ -238,7 +260,7 @@ The reference is corrected and all models are scored again.
 
 ## 6. Scoring
 
-Measured by code, per model, on the three lessons kept for the final score. The other three
+Measured by code, per model, on the four lessons kept for the final score. The other three
 are shown beside them, marked as the ones the prompt was adjusted on.
 
 | Measure | Why |
@@ -268,30 +290,73 @@ all 30 lessons.
 model that meets the targets is chosen even if Luna does better, because the plan is to
 start local and send only the doubtful parts to a hosted model.
 
-**What Itay sees:** one HTML page per lesson, with the reference and each model side by
-side on a timeline, differences marked, and each item playing the audio from its start.
+**Two local models and a judge** (Itay, 2026-12-24): the hoped-for setup for the archive is
+two local models, each dividing every lesson, and gpt-6 deciding only where they disagree.
+So the test also measures pairs:
+
+- how often the two agree, and how often they agree on something wrong. Nobody would look
+  at those, so this matters more than either model's own score;
+- how much of a lesson is in dispute, which is what gpt-6 would read;
+- the pair's score once gpt-6 has decided, against each model alone and gpt-6 alone.
+
+Models from different families are preferred for the pair, because they are less likely to
+make the same mistake.
+
+**The aim is a measured accuracy, not 100%** (Itay, 2026-12-24). The references Itay has
+confirmed are what it is measured with, so a lesson counts only once he has gone over it.
+
+**A possible second pass** (Itay, 2026-12-24; an option, not a decision): divide first, then
+ask separately, for neighbouring questions of the same caller, whether they are one subject
+or two. To be weighed once the references are confirmed, by how many of the mistakes are
+questions joined or split. Before that, on seven lessons with 248 questions: Qwen 9 joined
+and 10 split against 2 missed and 2 invented, Gemma 18 and 6 against 4 and 0.
+
+### 6.1 The page for checking
+
+"חלוקה לשאלות" in the admin site, one lesson at a time:
+
+- every model's division as a strip along the lesson, one above the other, so differences
+  are seen at once. Claude's reference is one of them;
+- the chosen division as a list. Clicking an item plays it from its start and shows its
+  lines in the transcript, with question, circumstances and answer in different colours;
+- each item is marked right, or wrong and how: not a question, several questions joined,
+  part of another question, wrong start, answer cut short, wrong kind. With a note if
+  wanted;
+- a question nobody found is marked on its line in the transcript;
+- what the code noticed: lines in no item, a caller announced with no question after.
+
+A mark belongs to the item's lines, not to the model. If another model gives the same item,
+it is already marked.
 
 ## 7. Code
 
-In `evaluation/qa/splitting/`, apart from the pipeline, so that cleanup can keep or drop it
-whole. Building the combined text, merging windows and scoring are plain functions with
-tests, because stage 7 will want them. Models are called through LiteLLM, a new dependency.
-Every raw reply is kept as a file with its token counts, cost, time, model and settings, so
-scores can be recomputed without calling a model.
+`src/data_pipelines/splitting/`, apart from the pipeline, plus one API router and one page.
+Building the combined text, cutting, merging and scoring are plain functions with tests,
+because stage 7 will want them. Models are called through LiteLLM, a new dependency.
+
+| What | Where | In git |
+| --- | --- | --- |
+| Combined texts, and each run with its raw replies, token counts, cost, time and settings | `data/splitting/` | No |
+| Instructions, programs, Claude's references, Itay's marks | `evaluation/qa/` | Yes |
+
+Items refer to line numbers, so every run names the exact text it read. Building the texts
+again never changes an old one.
 
 ## 8. Steps
 
 | # | Step | Done when |
 | --- | --- | --- |
-| 1 | Itay picks one transcription model or two, after listening | Decided, and §2 updated |
-| 2 | Combined transcript, windows, merging, scoring | Tests pass, and the combined text of 2210 and 4795 reads well |
+| 1 | Combined transcript, windows, merging, scoring | Tests pass, and the combined text of 2210 and 4795 reads well |
+| 2 | The page for checking (§6.1) | Itay can go over a lesson in it |
 | 3 | Claude's six reference splits. Itay goes over one | The kinds and the hard cases are agreed |
 | 4 | Instructions adjusted on three lessons with Qwen4 and Luna low: form A against B, English against Hebrew | One form and one text, used by every model from here on |
-| 5 | Every model on all six lessons, twice | Each has a score, or a recorded reason why not |
-| 6 | Itay decides the disputes and scores are recomputed. The best model on whole lessons, and the check of question 4 in §1 | A best local and a best hosted setting |
+| 5 | Every model on all seven lessons, twice | Each has a score, or a recorded reason why not |
+| 6 | Itay decides the disputes and scores are recomputed. Pairs of local models, with gpt-6 as the judge (§6). The best model on whole lessons, and the check of question 4 in §1 | A best local and a best hosted setting |
 | 7 | Both on all 30 lessons. Itay checks random questions from every series | Model and input written into `qa-preprocessing-plan.md` |
 
-Nothing starts before step 1 is done.
+If another pair is chosen for the archive (§2), the texts and the runs are made again, and the references are gone over again.
+
+The Luna runs wait for the key (§10).
 
 ## 9. Not in this test
 
@@ -299,9 +364,31 @@ Nothing starts before step 1 is done.
   right after this one and uses the same references.
 - Topics, database tables, screens in the admin app.
 - Giving a model all four transcripts. Two first.
+- **Crossed answers** (Itay, 2026-12-24: note them, don't fix them yet). A caller asks several
+  questions at once and the rabbi answers afterwards, so a question and its answer are apart
+  with another question's lines between them. In Claude's references, not yet confirmed: 13
+  places with 33 of the 248 questions. Ten places and 27 questions are in 2210, two places
+  in 2191, one in 4441 (27:47). In two places the answers come in the reverse order (4441 at
+  27:47, 2210 at 7:49). Playing one such question on the site means skipping the middle.
+- **What to do with the rabbi's own talks** (`teaching`), in all the lessons (Itay,
+  2026-12-24). Some are complete short lessons: the opening of שמור וזכור is close to four
+  minutes on נטילת ידיים, like Rav Butbul's daily halacha or דעת ותורה, and could be
+  published by itself. Others are a closing word of half a minute. The division already
+  marks them, so nothing is lost by deciding later. The daily halacha programs are also a
+  source of questions: one question and one answer a day.
+- **Different prompts for different programs** (Itay, 2026-12-24: to think about once there
+  are enough checked examples). Today the instructions are shared, and only the program's
+  description differs (`programs.toml`). Itay expects Rav Butbul's to be the easiest. 2102
+  (Rav Eliyahu) is probably the hardest: the rabbi doesn't always hear the question, so it is
+  repeated a lot; some answers are only "לא"; there is music now and then, and beeps from a
+  computer.
+- **Questions that aren't halachic**, such as the ceasefire (2102 at 9:37), and questions the
+  transcript leaves unclear (2020). They stay questions in the division; what to do with them
+  belongs to the summary step.
 
 ## 10. Needed from Itay
 
+- Which transcripts to use for the whole archive (§2). Not needed for the test.
 - In §3: are the hard cases decided the way you would?
 - An OpenAI key as `OPENAI_API_KEY` in `.env`, added when the plan is run (Itay,
   2026-12-22). Only the Luna runs need it.

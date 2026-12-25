@@ -1,0 +1,291 @@
+{
+ "items": [
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "announcement",
+   "lines": [
+    {
+     "first": 1,
+     "last": 9
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "announcement",
+   "lines": [
+    {
+     "first": 10,
+     "last": 20
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 25,
+     "last": 26
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 28,
+     "last": 38
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 43,
+     "last": 46
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 47,
+     "last": 164
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 165,
+     "last": 166
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 167,
+     "last": 187
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "teaching",
+   "lines": [
+    {
+     "first": 188,
+     "last": 202
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "irrelevant",
+   "lines": [
+    {
+     "first": 206,
+     "last": 206
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 207,
+     "last": 208
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 211,
+     "last": 236
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 209,
+     "last": 210
+    }
+   ],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": "מהתמלול לא ברור כלל מה השאלה"
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 238,
+     "last": 238
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 256,
+     "last": 256
+    },
+    {
+     "first": 258,
+     "last": 258
+    }
+   ],
+   "answer": [
+    {
+     "first": 239,
+     "last": 255
+    },
+    {
+     "first": 257,
+     "last": 266
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 271,
+     "last": 278
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 291,
+     "last": 291
+    },
+    {
+     "first": 296,
+     "last": 296
+    }
+   ],
+   "answer": [
+    {
+     "first": 279,
+     "last": 289
+    },
+    {
+     "first": 292,
+     "last": 296
+    }
+   ],
+   "verdict": "right",
+   "note": "ב-19:09 יש שאלת המשך ממש באותו נושא"
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 299,
+     "last": 302
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 303,
+     "last": 349
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "announcement",
+   "lines": [
+    {
+     "first": 351,
+     "last": 368
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "teaching",
+   "lines": [
+    {
+     "first": 369,
+     "last": 381
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": "זו הייתה הבחנה יפה מאד, בין הקטע הקודם לבא"
+  },
+  {
+   "text_id": "2020-044cee918a",
+   "kind": "irrelevant",
+   "lines": [
+    {
+     "first": 382,
+     "last": 384
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  }
+ ],
+ "missing": []
+}

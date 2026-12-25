@@ -1,0 +1,904 @@
+{
+ "text_id": "4192-05c873db6e",
+ "items": [
+  {
+   "kind": "irrelevant",
+   "title": "פתיח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1,
+     "last": 5
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "מספרי טלפון ופקס",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 6,
+     "last": 7
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "השם אלוהיכם אמת אחרי קריאת שמע",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 8,
+     "last": 54
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "ירקות בתנור אחרי בשר, האם הם בחזקת בשרי",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 57,
+     "last": 62
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 119,
+     "last": 120
+    }
+   ],
+   "answer": [
+    {
+     "first": 63,
+     "last": 118
+    },
+    {
+     "first": 121,
+     "last": 122
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "כבד שהוקפא לפני שעברו 72 שעות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 126,
+     "last": 128
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 129,
+     "last": 129
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "השתתפות אבלים בסיום הש\"ס עם זבד הבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 131,
+     "last": 135
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 137,
+     "last": 137
+    }
+   ],
+   "answer": [
+    {
+     "first": 136,
+     "last": 136
+    },
+    {
+     "first": 138,
+     "last": 146
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "עלייה לציון של צדיק בשנה הראשונה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 150,
+     "last": 151
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 183,
+     "last": 183
+    },
+    {
+     "first": 189,
+     "last": 189
+    },
+    {
+     "first": 191,
+     "last": 191
+    }
+   ],
+   "answer": [
+    {
+     "first": 152,
+     "last": 182
+    },
+    {
+     "first": 184,
+     "last": 191
+    },
+    {
+     "first": 193,
+     "last": 194
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "היכן מוסיפים בקשות אישיות בתפילת שמונה עשרה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 200,
+     "last": 204
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 206,
+     "last": 206
+    },
+    {
+     "first": 208,
+     "last": 208
+    },
+    {
+     "first": 245,
+     "last": 247
+    },
+    {
+     "first": 264,
+     "last": 267
+    }
+   ],
+   "answer": [
+    {
+     "first": 205,
+     "last": 205
+    },
+    {
+     "first": 207,
+     "last": 207
+    },
+    {
+     "first": 209,
+     "last": 244
+    },
+    {
+     "first": 266,
+     "last": 267
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מתי מברכים ברכה אחרונה כששותים לאורך זמן",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 250,
+     "last": 254
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 255,
+     "last": 262
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מגבונים לתינוק בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 270,
+     "last": 270
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 271,
+     "last": 278
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "מעבר ופתיח לאחר הפסקה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 280,
+     "last": 281
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "האם מותר לקנות לוטו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 284,
+     "last": 287
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 288,
+     "last": 331
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "תבניות בשריות וחלביות שהתערבבו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 335,
+     "last": 336
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 338,
+     "last": 338
+    },
+    {
+     "first": 343,
+     "last": 346
+    },
+    {
+     "first": 349,
+     "last": 349
+    }
+   ],
+   "answer": [
+    {
+     "first": 337,
+     "last": 337
+    },
+    {
+     "first": 339,
+     "last": 342
+    },
+    {
+     "first": 347,
+     "last": 348
+    },
+    {
+     "first": 350,
+     "last": 358
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "רחיצת תינוק בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 362,
+     "last": 362
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 366,
+     "last": 366
+    },
+    {
+     "first": 373,
+     "last": 374
+    },
+    {
+     "first": 377,
+     "last": 377
+    }
+   ],
+   "answer": [
+    {
+     "first": 363,
+     "last": 377
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "בצל שטוגן בסיר בשרי עם שמנת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 381,
+     "last": 384
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 388,
+     "last": 388
+    },
+    {
+     "first": 391,
+     "last": 391
+    },
+    {
+     "first": 405,
+     "last": 409
+    },
+    {
+     "first": 415,
+     "last": 415
+    },
+    {
+     "first": 423,
+     "last": 423
+    }
+   ],
+   "answer": [
+    {
+     "first": 385,
+     "last": 387
+    },
+    {
+     "first": 389,
+     "last": 390
+    },
+    {
+     "first": 392,
+     "last": 404
+    },
+    {
+     "first": 406,
+     "last": 407
+    },
+    {
+     "first": 409,
+     "last": 422
+    },
+    {
+     "first": 424,
+     "last": 424
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "האם בני הבית צריכים כוונה לצאת ידי חובה בקידוש",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 428,
+     "last": 429
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 434,
+     "last": 434
+    }
+   ],
+   "answer": [
+    {
+     "first": 430,
+     "last": 433
+    },
+    {
+     "first": 435,
+     "last": 435
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "תפילה בדרך כשיש צואת בעלי חיים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 436,
+     "last": 440
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 441,
+     "last": 442
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "סחיטה בדבר לח שלא יוצאים ממנו מים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 443,
+     "last": 444
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 445,
+     "last": 450
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שלום זכר כשהתינוק בבית החולים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 453,
+     "last": 456
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 483,
+     "last": 483
+    },
+    {
+     "first": 489,
+     "last": 490
+    }
+   ],
+   "answer": [
+    {
+     "first": 459,
+     "last": 467
+    },
+    {
+     "first": 484,
+     "last": 488
+    },
+    {
+     "first": 491,
+     "last": 492
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "האם מזמינים לברית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 457,
+     "last": 458
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 480,
+     "last": 480
+    }
+   ],
+   "answer": [
+    {
+     "first": 468,
+     "last": 482
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "תפילת הדרך כשנוסעים ואחר כך טסים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 496,
+     "last": 501
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 502,
+     "last": 524
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכת הדלקת נרות בפאה נוכרית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 526,
+     "last": 528
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 532,
+     "last": 532
+    }
+   ],
+   "answer": [
+    {
+     "first": 529,
+     "last": 531
+    },
+    {
+     "first": 533,
+     "last": 546
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "פתיח לאחר הפסקה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 548,
+     "last": 548
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מה אומרים לפני ברכו בעלייה לתורה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 551,
+     "last": 553
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 554,
+     "last": 569
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קמיעות לשמירה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 570,
+     "last": 576
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 577,
+     "last": 596
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "עבודה ביום שישי אחרי חצות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 600,
+     "last": 600
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 601,
+     "last": 615
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הוצאת חמוצים מכלי עם רשת בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 616,
+     "last": 616
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 617,
+     "last": 641
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכה על דייסת קוואקר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 642,
+     "last": 642
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 643,
+     "last": 669
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "חזרה על שם השם בסוף \"וזאת התורה\"",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 670,
+     "last": 671
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 672,
+     "last": 675
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "גריפת מים בחצר מרוצפת בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 676,
+     "last": 677
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 678,
+     "last": 679
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שהחיינו אחת על כמה בגדים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 680,
+     "last": 680
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 680,
+     "last": 680
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מעשר שני או עני בדלעת ובפרי הדר אחרי ט\"ו בשבט",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 681,
+     "last": 681
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 682,
+     "last": 682
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "דברי סיום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 683,
+     "last": 689
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  }
+ ],
+ "doubts": [
+  {
+   "lines": {
+    "first": 184,
+    "last": 194
+   },
+   "why": "הרב מוסיף שלא הולכים לבתי עלמין בלילה. נחשב לחלק מהתשובה."
+  },
+  {
+   "lines": {
+    "first": 453,
+    "last": 482
+   },
+   "why": "שלום זכר והזמנה לברית נשאלו יחד, ונענו בנפרד."
+  }
+ ]
+}

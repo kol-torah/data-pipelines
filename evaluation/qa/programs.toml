@@ -1,0 +1,75 @@
+# The Q&A programs, by series slug (documents/plans/qa-splitting-test-plan.md §2.1).
+#   description  given to the model that divides a lesson
+#   caller       a line that announces a new caller, for code: where to cut the text, and
+#                to notice a caller with no question
+#   reliable     nearly every caller is announced this way
+# Written from the 30 pilot lessons.
+
+[r-butbul-halichot-olam]
+description = """
+הליכות עולם, a weekly radio program with Rabbi Aharon Butbul, up to two hours. He runs it
+himself: there is no presenter. He opens with a few remarks (the date, announcements,
+sometimes a halachic reminder). Then callers ask and he answers. He almost always moves to
+the next caller with "נעבור לשואל הבא", and to the first with "נעבור לשואל הראשון".
+Callers often have two or three unrelated questions, and he asks "מה השאלה השנייה?".
+In the middle there is a break with adverts. The second hour opens with announcements and
+often a halacha he adds or a correction to an earlier answer, and then "נעבור למדור דעת
+ותורה": a prepared talk of 10 to 20 minutes with a jingle ("דעת ותורה, שאלות התמודדויות
+ולבטים") before and after it. The talk is teaching, whatever he asks in it. Then callers
+again, until the blessings at the end. News or adverts may follow the end.
+"""
+caller = 'נעבור (מיד )?(ל|אל )?(ה)?(עוד )?(שואל|מאזין|שיחה)|לשואל (הבא|הראשון|נוסף)'
+reliable = true
+
+[r-butbul-sichat-hulin]
+description = """
+שיחת חולין של תלמידי חכמים, a weekly radio program with Rabbi Aharon Butbul, up to an hour
+and a half. He runs it himself: there is no presenter. The questions are about life more
+than halacha: marriage, raising children, hardship, faith. Halachic ones come too. He opens
+with remarks, sometimes a long one that returns to last week's question. He almost always
+moves to the next caller with "נעבור לשואל הבא". Calls can be long conversations, in which
+the rabbi asks as much as the caller; that is one question unless the subject changes.
+Some callers only tell a story or thank him.
+"""
+caller = 'נעבור (מיד )?(ל|אל )?(ה)?(עוד )?(שואל|מאזין|שיחה)|לשואל (הבא|הראשון|נוסף)'
+reliable = true
+
+[r-avraham-yosef-shamor-vezachor]
+description = """
+שמור וזכור, a weekly radio program with Rabbi Avraham Yosef, about 45 to 60 minutes. After
+a jingle and phone numbers he gives a prepared halachic talk of three to eight minutes.
+Then callers ask and he answers, usually briefly and to the point. He almost always moves on
+with "כן, לשיחה הבאה, בבקשה" or "כן, בבקשה לשיחה". He often asks the caller to repeat or
+corrects the question before answering. "נצא להפסקה" begins a break with adverts. Some
+recordings begin or end with a news bulletin.
+"""
+caller = 'לשיחה( הבאה)?'
+reliable = true
+
+[r-chaim-eideles-derech-chaim]
+description = """
+דרך חיים, a weekly radio program with Rabbi Chaim Eideles, about 40 to 60 minutes. It opens
+with "לעומקם של דברים", a prepared talk on one halachic subject, often 10 to 20 minutes long.
+After a break come questions of two kinds. Callers are greeted with "ערב מבורך למאזין,
+בבקשה". Questions that listeners sent (fax, website, application) he reads out himself:
+"שואלים כאן", "שאלה שנשלחה", "שאלה נוספת". Each of these is a question with origin
+read_out, although only the rabbi is heard. Some programs have no callers at all. Between
+breaks there are long blocks of adverts by other voices.
+"""
+caller = '(ל|ל?עוד )מאזין( נוסף)?,? ?בבקשה|מבורכ?ת? למאזין'
+reliable = false
+
+[r-eliyaho-q-a]
+description = """
+A question and answer program with Rabbi Mordechai Eliyahu, recorded from an old radio
+broadcast. The telephone sound is poor and the transcript has many mistakes. A presenter
+runs it: he greets, puts callers through ("הלו", "בבקשה מאזין", "עוד שיחה", "נעבור לעוד
+מאזין"), says goodbye to them, and reads out questions that were sent in. He also asks
+the rabbi questions himself. Questions are short and quick, often several in a call, and the
+rabbi often answers in a sentence. Many callers ask only for a blessing, for advice about a
+name, or for a sick person: a request for a blessing alone is "other", but a question whether
+a name is suitable is a question. At the end the presenter may ask the rabbi to sum up the
+halachot of the coming Shabbat or festival, which is teaching.
+"""
+caller = 'עוד שיחה|(עוד|ל)מאזין|מאזין (נוסף|הבא|הראשון)|בבקשה,? ה?מאזינ?ה?|מאזינה?,? בבקשה|שואל הבא|^הלו'
+reliable = false

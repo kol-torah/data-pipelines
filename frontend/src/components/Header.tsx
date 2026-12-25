@@ -28,6 +28,9 @@ export function Header() {
         <NavLink to="/pipeline/compare" className={({ isActive }) => (isActive ? 'is-active' : undefined)}>
           השוואת מודלים
         </NavLink>
+        <NavLink to="/pipeline/split" className={({ isActive }) => (isActive ? 'is-active' : undefined)}>
+          חלוקה לשאלות
+        </NavLink>
         <NavLink to="/lab" className={({ isActive }) => (isActive ? 'is-active' : undefined)}>
           מעבדה
         </NavLink>

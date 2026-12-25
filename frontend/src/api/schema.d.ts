@@ -449,6 +449,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/splitting": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Divided */
+        get: operations["list_divided_api_splitting_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/splitting/{lesson_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Divisions */
+        get: operations["get_divisions_api_splitting__lesson_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/splitting/{lesson_id}/marks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save Marks
+         * @description All of the lesson's marks at once: one person uses the page.
+         */
+        put: operations["save_marks_api_splitting__lesson_id__marks_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -471,6 +525,11 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /**
+         * AnswerState
+         * @enum {string}
+         */
+        AnswerState: "answered" | "unanswered" | "referred";
+        /**
          * AssignmentRule
          * @description How a transcript segment picks its speaker among the turns it touches.
          * @enum {string}
@@ -489,6 +548,13 @@ export interface components {
          * @enum {string}
          */
         CheckStatus: "passed" | "flagged" | "failed";
+        /** Checks */
+        Checks: {
+            /** Uncovered */
+            uncovered: components["schemas"]["LineRange"][];
+            /** Callers Without Question */
+            callers_without_question: number[];
+        };
         /**
          * ClipCheck
          * @description A 12 s clip from the middle of a window, transcribed alone and found in the
@@ -606,6 +672,53 @@ export interface components {
             /** Speaker */
             speaker: string;
         };
+        /** DividedLesson */
+        DividedLesson: {
+            /** Lesson Id */
+            lesson_id: number;
+            /** Title He */
+            title_he: string | null;
+            /** Series Name He */
+            series_name_he: string;
+            /** Runs */
+            runs: number;
+            /** Has Reference */
+            has_reference: boolean;
+            /** Marked */
+            marked: number;
+        };
+        /**
+         * Division
+         * @description What one run made of the lesson, or Claude's reference.
+         */
+        Division: {
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Model */
+            model: string | null;
+            /** Created At */
+            created_at: string | null;
+            /** Elapsed S */
+            elapsed_s: number | null;
+            /** Cost Usd */
+            cost_usd: number | null;
+            /** Items */
+            items: components["schemas"]["Item"][];
+            checks: components["schemas"]["Checks"];
+            /** Failed */
+            failed: components["schemas"]["LineRange"][];
+            score: components["schemas"]["Score"] | null;
+            /** Doubts */
+            doubts: components["schemas"]["Doubt"][];
+        };
+        /** Doubt */
+        Doubt: {
+            lines: components["schemas"]["LineRange"];
+            /** Why */
+            why: string;
+        };
         /** FinishedLesson */
         FinishedLesson: {
             /** Lesson Id */
@@ -651,6 +764,69 @@ export interface components {
          * @enum {string}
          */
         HoldReason: "shared_audio" | "shared_url" | "short" | "wrong_recording" | "substitute_rabbi" | "not_qa" | "other";
+        /** Item */
+        Item: {
+            kind: components["schemas"]["Kind"];
+            /**
+             * Title
+             * @description A few words in Hebrew
+             */
+            title: string;
+            /**
+             * Began Before
+             * @description The item seems to begin before this text
+             */
+            began_before: boolean;
+            /**
+             * Goes On After
+             * @description The item seems to go on after this text
+             */
+            goes_on_after: boolean;
+            /**
+             * Lines
+             * @description All its lines. Empty for a question
+             */
+            lines: components["schemas"]["LineRange"][];
+            /**
+             * Question
+             * @description Lines where the question is asked. Empty for other kinds
+             */
+            question: components["schemas"]["LineRange"][];
+            /**
+             * Circumstances
+             * @description Circumstances given later than the question itself
+             */
+            circumstances: components["schemas"]["LineRange"][];
+            /**
+             * Answer
+             * @description Lines of the rabbi's answer
+             */
+            answer: components["schemas"]["LineRange"][];
+            /** @description Null for other kinds */
+            origin: components["schemas"]["Origin"] | null;
+            /** @description Null for other kinds */
+            answer_state: components["schemas"]["AnswerState"] | null;
+        };
+        /** ItemMark */
+        ItemMark: {
+            /** Text Id */
+            text_id: string;
+            kind: components["schemas"]["Kind"];
+            /** Lines */
+            lines: components["schemas"]["LineRange"][];
+            /** Question */
+            question: components["schemas"]["LineRange"][];
+            /** Circumstances */
+            circumstances: components["schemas"]["LineRange"][];
+            /** Answer */
+            answer: components["schemas"]["LineRange"][];
+            verdict: components["schemas"]["Verdict"];
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
         /** JobCreate */
         JobCreate: {
             /** Lesson Id */
@@ -662,6 +838,11 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /**
+         * Kind
+         * @enum {string}
+         */
+        Kind: "question" | "teaching" | "announcement" | "irrelevant" | "other";
         /**
          * LabJobRead
          * @description Maps 1:1 onto LabJobRow's columns, so from_attributes is enough here
@@ -808,6 +989,39 @@ export interface components {
                 [key: string]: string;
             };
         };
+        /** LessonDivisions */
+        LessonDivisions: {
+            /** Lesson Id */
+            lesson_id: number;
+            /** Title He */
+            title_he: string | null;
+            /** Series Name He */
+            series_name_he: string;
+            /** Audio Cached */
+            audio_cached: boolean;
+            /** Text Id */
+            text_id: string;
+            /** Lines */
+            lines: components["schemas"]["Line"][];
+            /** Divisions */
+            divisions: components["schemas"]["Division"][];
+            /** Outdated Runs */
+            outdated_runs: number;
+            marks: components["schemas"]["LessonMarks"];
+        };
+        /** LessonMarks */
+        LessonMarks: {
+            /**
+             * Items
+             * @default []
+             */
+            items: components["schemas"]["ItemMark"][];
+            /**
+             * Missing
+             * @default []
+             */
+            missing: components["schemas"]["MissingQuestion"][];
+        };
         /** LessonPipelineView */
         LessonPipelineView: {
             /** Lesson Id */
@@ -877,6 +1091,33 @@ export interface components {
             name_he: string;
             /** Name En */
             name_en: string;
+        };
+        /** Line */
+        Line: {
+            /** Number */
+            number: number;
+            /** Start Ms */
+            start_ms: number;
+            /** End Ms */
+            end_ms: number;
+            /** Speaker */
+            speaker: string | null;
+            /** Text */
+            text: string;
+            /** Other */
+            other?: string | null;
+            /**
+             * From Second
+             * @default false
+             */
+            from_second: boolean;
+        };
+        /** LineRange */
+        LineRange: {
+            /** First */
+            first: number;
+            /** Last */
+            last: number;
         };
         /** ManifestRow */
         ManifestRow: {
@@ -955,6 +1196,26 @@ export interface components {
             /** Speaker */
             speaker: string | null;
         };
+        /**
+         * MissingQuestion
+         * @description A question asked at this line that no model found.
+         */
+        MissingQuestion: {
+            /** Text Id */
+            text_id: string;
+            /** Line */
+            line: number;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
+        /**
+         * Origin
+         * @enum {string}
+         */
+        Origin: "caller" | "read_out" | "rabbi";
         /** PassProgress */
         PassProgress: {
             /** Label */
@@ -1089,6 +1350,25 @@ export interface components {
             lock_held: boolean;
             /** Status */
             status: ("running" | "done" | "aborted" | "stopped" | "interrupted") | null;
+        };
+        /** Score */
+        Score: {
+            /** Questions */
+            questions: number;
+            /** Found */
+            found: number;
+            /** Missed */
+            missed: number;
+            /** Invented */
+            invented: number;
+            /** Joined */
+            joined: number;
+            /** Split */
+            split: number;
+            /** Start Off */
+            start_off: number;
+            /** Answer Cut */
+            answer_cut: number;
         };
         /** SegmentRead */
         SegmentRead: {
@@ -1298,6 +1578,11 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
+        /**
+         * Verdict
+         * @enum {string}
+         */
+        Verdict: "right" | "not_a_question" | "joined" | "part" | "wrong_start" | "answer_cut" | "wrong_kind";
         /** Window */
         Window: {
             /** Index */
@@ -2225,6 +2510,92 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_divided_api_splitting_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DividedLesson"][];
+                };
+            };
+        };
+    };
+    get_divisions_api_splitting__lesson_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lesson_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonDivisions"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_marks_api_splitting__lesson_id__marks_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lesson_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonMarks"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonMarks"];
+                };
             };
             /** @description Validation Error */
             422: {

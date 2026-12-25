@@ -12,6 +12,7 @@ from pydantic_settings import (
 
 from data_pipelines.processing.transcript_checks import CheckThresholds
 from data_pipelines.processing.transcription_config import TranscriptionConfig
+from data_pipelines.splitting.settings import SplittingSettings
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -87,7 +88,18 @@ class Settings(BaseSettings):
     # component at pipeline init regardless of clustering method (design.md §3).
     hf_token: SecretStr
 
+    # Only for hosted models (splitting).
+    openai_api_key: SecretStr | None = None
+
     audio: AudioSettings
+    splitting: SplittingSettings
+
+    @model_validator(mode="after")
+    def _splitting_reads_known_transcriptions(self) -> Self:
+        for name in (self.splitting.main, self.splitting.second):
+            if name is not None and name not in self.audio.transcription_configs:
+                raise ValueError(f"[splitting] reads {name!r}, which isn't in [audio.transcription_configs]")
+        return self
 
     @field_validator("local_cache_dir")
     @classmethod

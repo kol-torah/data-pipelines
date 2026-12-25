@@ -1,0 +1,1784 @@
+{
+ "text_id": "2102-e7b5288d9d",
+ "items": [
+  {
+   "kind": "question",
+   "title": "הסכמה לניתוח לאם מורדמת ומונשמת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 9,
+     "last": 12
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 13,
+     "last": 14
+    }
+   ],
+   "answer": [
+    {
+     "first": 14,
+     "last": 17
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "האם עליה הוא שם טוב",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 17,
+     "last": 17
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 18,
+     "last": 18
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "השתתפות בחתונת אח בתוך שנת האבל על האב",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 23,
+     "last": 24
+    },
+    {
+     "first": 27,
+     "last": 30
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 31,
+     "last": 31
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת ברכה לרפואת הבן ולזיווג",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 33,
+     "last": 36
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "ירידה למקלט בשבת עם מחללי שבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 37,
+     "last": 43
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 44,
+     "last": 48
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "נטילת ידיים בלילה לפני הנקה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 50,
+     "last": 52
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 52,
+     "last": 55
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "השם צופיה לבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 56,
+     "last": 57
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 58,
+     "last": 60
+    }
+   ],
+   "answer": [
+    {
+     "first": 60,
+     "last": 61
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת ברכה ליולדת ולילדה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 61,
+     "last": 62
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "קבלת שבת מוקדמת של הבעל, האם מחייבת את בני הבית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 70,
+     "last": 73
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 74,
+     "last": 79
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מנחה למי שנכנס כשהציבור כבר קיבל שבת, ועניית ברכו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 81,
+     "last": 83
+    },
+    {
+     "first": 85,
+     "last": 87
+    },
+    {
+     "first": 96,
+     "last": 96
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 84,
+     "last": 84
+    },
+    {
+     "first": 88,
+     "last": 89
+    }
+   ],
+   "answer": [
+    {
+     "first": 89,
+     "last": 90
+    },
+    {
+     "first": 96,
+     "last": 98
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת ברכה לזיווג",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 92,
+     "last": 92
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "קריאה למבקשי ברכה לתרום לקול האמת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 94,
+     "last": 95
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "שכח לחזור על קריאת שמע אחרי ערבית מוקדמת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 103,
+     "last": 108
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 108,
+     "last": 110
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הפסקת חשמל בליל שבת והאוכל שעל הפלטה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 112,
+     "last": 117
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 117,
+     "last": 129
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת ברכה לבן מגמגם ולחיילים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 135,
+     "last": 144
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "other",
+   "title": "דברי חיזוק על הרוגי ט\"ו באב",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 145,
+     "last": 157
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "הסכם הפסקת אש והמשך המלחמה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 159,
+     "last": 159
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 167,
+     "last": 167
+    },
+    {
+     "first": 169,
+     "last": 169
+    }
+   ],
+   "answer": [
+    {
+     "first": 159,
+     "last": 166
+    },
+    {
+     "first": 168,
+     "last": 170
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מנהג שיולדת וכלה חדשה לא יגורו יחד ארבעים יום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 175,
+     "last": 176
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 178,
+     "last": 178
+    },
+    {
+     "first": 182,
+     "last": 182
+    },
+    {
+     "first": 185,
+     "last": 188
+    }
+   ],
+   "answer": [
+    {
+     "first": 177,
+     "last": 189
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת ברכה ליראת שמים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 190,
+     "last": 191
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "תמונות צדיקים בחדר השינה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 194,
+     "last": 195
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 197,
+     "last": 199
+    }
+   ],
+   "answer": [
+    {
+     "first": 196,
+     "last": 199
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "סברת בית דוד והרש\"ש בעניין חצות והנץ",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 202,
+     "last": 204
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 205,
+     "last": 216
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הנחת תפילין בשניים מקרא ואחד תרגום של קריאת שמע",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 220,
+     "last": 224
+    },
+    {
+     "first": 226,
+     "last": 228
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 229,
+     "last": 230
+    }
+   ],
+   "answer": [
+    {
+     "first": 230,
+     "last": 231
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שאלת שאלות דרך אוטיסטים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 234,
+     "last": 234
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 235,
+     "last": 235
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "האם תפילה במניין היא חובה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 239,
+     "last": 240
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 241,
+     "last": 242
+    },
+    {
+     "first": 246,
+     "last": 246
+    }
+   ],
+   "answer": [
+    {
+     "first": 243,
+     "last": 248
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שכירת מקום רחצה שמחלל שבת בימות החול",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 252,
+     "last": 257
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 259,
+     "last": 259
+    }
+   ],
+   "answer": [
+    {
+     "first": 257,
+     "last": 260
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קריעת מודעות ברחוב על מקום שמחלל שבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 261,
+     "last": 263
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 265,
+     "last": 265
+    },
+    {
+     "first": 268,
+     "last": 269
+    },
+    {
+     "first": 273,
+     "last": 273
+    }
+   ],
+   "answer": [
+    {
+     "first": 263,
+     "last": 274
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "חתן וכלה בשנה הראשונה: הלוויות וניחום אבלים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 277,
+     "last": 280
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 281,
+     "last": 283
+    }
+   ],
+   "answer": [
+    {
+     "first": 280,
+     "last": 286
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קבלת הוראות הרש\"ש על ידי הבעל שם טוב ורבי יעקב אבוחצירא",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 287,
+     "last": 288
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 289,
+     "last": 294
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "רב מושב בגבול הצפון, האם לעזוב את המקום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 304,
+     "last": 310
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 301,
+     "last": 301
+    },
+    {
+     "first": 313,
+     "last": 318
+    },
+    {
+     "first": 330,
+     "last": 331
+    }
+   ],
+   "answer": [
+    {
+     "first": 311,
+     "last": 312
+    },
+    {
+     "first": 319,
+     "last": 322
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מנחה ביחידות לפני סעודת מצווה או במניין אחריה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 334,
+     "last": 344
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 344,
+     "last": 345
+    },
+    {
+     "first": 348,
+     "last": 349
+    }
+   ],
+   "answer": [
+    {
+     "first": 345,
+     "last": 350
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "תפילה אחרי שתיית משקה חריף",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 354,
+     "last": 355
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 356,
+     "last": 361
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "סעודת ברית בתוך שנת האבל",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 366,
+     "last": 366
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 367,
+     "last": 368
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מעבר בשבת מול גלאי אזעקה מהבהב",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 369,
+     "last": 371
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 372,
+     "last": 377
+    }
+   ],
+   "answer": [
+    {
+     "first": 377,
+     "last": 378
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכה על קפה בתוך סעודת הבוקר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 380,
+     "last": 381
+    },
+    {
+     "first": 384,
+     "last": 384
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 382,
+     "last": 383
+    },
+    {
+     "first": 385,
+     "last": 385
+    },
+    {
+     "first": 387,
+     "last": 388
+    }
+   ],
+   "answer": [
+    {
+     "first": 384,
+     "last": 388
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "כשרות מיץ ענבים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 389,
+     "last": 389
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 394,
+     "last": 394
+    }
+   ],
+   "answer": [
+    {
+     "first": 390,
+     "last": 399
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מזיגת שלוש טיפות מים במיץ ענבים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 400,
+     "last": 401
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 402,
+     "last": 403
+    }
+   ],
+   "answer": [
+    {
+     "first": 401,
+     "last": 405
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "סדר התפילה למי שמגיע כשהציבור בקריאת שמע",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 409,
+     "last": 410
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 410,
+     "last": 410
+    }
+   ],
+   "answer": [
+    {
+     "first": 411,
+     "last": 420
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת ברכה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 421,
+     "last": 422
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "השמות תהילה ותפארת לבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 424,
+     "last": 424
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 425,
+     "last": 426
+    }
+   ],
+   "answer": [
+    {
+     "first": 427,
+     "last": 427
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קריאת שם לבת כשהאב חייל בצבא",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 432,
+     "last": 433
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 434,
+     "last": 434
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "השם תהל או נועם לבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 435,
+     "last": 437
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 437,
+     "last": 438
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קריאת ילד על שם קרוב שנפטר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 440,
+     "last": 441
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 443,
+     "last": 443
+    },
+    {
+     "first": 445,
+     "last": 448
+    }
+   ],
+   "answer": [
+    {
+     "first": 442,
+     "last": 448
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "החזקת טלפון בשבת בכוננות צו 8",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 453,
+     "last": 455
+    },
+    {
+     "first": 457,
+     "last": 458
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 459,
+     "last": 459
+    }
+   ],
+   "answer": [
+    {
+     "first": 460,
+     "last": 460
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "נסיעה ברכב בשבת לגיוס בצו 8",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 453,
+     "last": 455
+    },
+    {
+     "first": 461,
+     "last": 461
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 464,
+     "last": 464
+    },
+    {
+     "first": 476,
+     "last": 476
+    }
+   ],
+   "answer": [
+    {
+     "first": 462,
+     "last": 471
+    },
+    {
+     "first": 477,
+     "last": 477
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "המתנה בשבת לשיחה בטלפון נייד או בטלפון קווי",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 480,
+     "last": 482
+    },
+    {
+     "first": 484,
+     "last": 487
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 489,
+     "last": 489
+    }
+   ],
+   "answer": [
+    {
+     "first": 483,
+     "last": 484
+    },
+    {
+     "first": 488,
+     "last": 489
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שם לבת: מוריה בתיה או הדס בתיה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 494,
+     "last": 495
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 496,
+     "last": 497
+    }
+   ],
+   "answer": [
+    {
+     "first": 498,
+     "last": 500
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הגשת עזרה לפצועי קטיושה תוך סיכון",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 501,
+     "last": 504
+    },
+    {
+     "first": 506,
+     "last": 509
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 509,
+     "last": 510
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אירוח חילונים בשבת בזמן המלחמה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 511,
+     "last": 513
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 513,
+     "last": 519
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "teaching",
+   "title": "שבח הכנסת האורחים לתושבי הצפון",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 519,
+     "last": 524
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "עד היכן המאחר מצטרף לברכות חזרת הש\"ץ",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 527,
+     "last": 530
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 532,
+     "last": 532
+    }
+   ],
+   "answer": [
+    {
+     "first": 531,
+     "last": 533
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת ברכה לבדיקות של האחות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 534,
+     "last": 535
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "התחלת עמידה באיחור במניין שמאריך",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 537,
+     "last": 542
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 544,
+     "last": 544
+    },
+    {
+     "first": 546,
+     "last": 546
+    }
+   ],
+   "answer": [
+    {
+     "first": 543,
+     "last": 547
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "עניית אמן בחזרה למי שלא שמע או לא התכוון",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 550,
+     "last": 553
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 554,
+     "last": 554
+    }
+   ],
+   "answer": [
+    {
+     "first": 553,
+     "last": 555
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "השם עינב (עיניו) לבת והחלפתו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 560,
+     "last": 561
+    },
+    {
+     "first": 566,
+     "last": 566
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 562,
+     "last": 564
+    },
+    {
+     "first": 568,
+     "last": 568
+    },
+    {
+     "first": 570,
+     "last": 570
+    },
+    {
+     "first": 572,
+     "last": 572
+    },
+    {
+     "first": 578,
+     "last": 581
+    },
+    {
+     "first": 583,
+     "last": 583
+    },
+    {
+     "first": 585,
+     "last": 585
+    },
+    {
+     "first": 587,
+     "last": 587
+    }
+   ],
+   "answer": [
+    {
+     "first": 567,
+     "last": 567
+    },
+    {
+     "first": 569,
+     "last": 569
+    },
+    {
+     "first": 571,
+     "last": 571
+    },
+    {
+     "first": 573,
+     "last": 573
+    },
+    {
+     "first": 576,
+     "last": 577
+    },
+    {
+     "first": 582,
+     "last": 584
+    },
+    {
+     "first": 586,
+     "last": 586
+    },
+    {
+     "first": 588,
+     "last": 590
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "השם מור לבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 574,
+     "last": 574
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 575,
+     "last": 575
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "השם אורפז לבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 591,
+     "last": 593
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 594,
+     "last": 594
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הזכרת שם הארגון חיזבאללה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 596,
+     "last": 598
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 599,
+     "last": 604
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "עצה לשלושה ילדים מבוגרים שאינם נשואים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 607,
+     "last": 613
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 614,
+     "last": 615
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "תשלום שכירות כשהשוכר עזב בגלל המלחמה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 621,
+     "last": 628
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 622,
+     "last": 623
+    }
+   ],
+   "answer": [
+    {
+     "first": 629,
+     "last": 630
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "סגולה למציאת דירה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 631,
+     "last": 633
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 634,
+     "last": 635
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "החזר מקדמה על צימרים בצפון",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 637,
+     "last": 638
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 639,
+     "last": 639
+    }
+   ],
+   "answer": [
+    {
+     "first": 638,
+     "last": 640
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "בירור טכני על המשך השידור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 641,
+     "last": 653
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "דברי סיכום: פרשת השבוע והצרעה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 654,
+     "last": 669
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "other",
+   "title": "בקשת הרב מהציבור לקרוא פרקי תהילים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 670,
+     "last": 675
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "ברכות סיום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 676,
+     "last": 679
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  }
+ ],
+ "doubts": [
+  {
+   "lines": {
+    "first": 17,
+    "last": 18
+   },
+   "why": "\"עליה זה שם טוב?\": שאלה שנייה של המאזין (הוא הודיע על שתיים) על שם האם, או רק הערה של הרב על השם בתוך התשובה על הניתוח."
+  },
+  {
+   "lines": {
+    "first": 22,
+    "last": 26
+   },
+   "why": "השאלה נשאלה תחילה בתוך מוזיקה והתמלול משובש. שתי הפעמים נרשמו באותה שאלה."
+  },
+  {
+   "lines": {
+    "first": 135,
+    "last": 144
+   },
+   "why": "ברכה לבן וברכה לחיילים: פריט אחד או שניים. לא ברור מי אומר את שורות 142-144."
+  },
+  {
+   "lines": {
+    "first": 145,
+    "last": 157
+   },
+   "why": "סיפור, בקשה לדברי חיזוק או שאלה. הרב משיב כנראה רק באיחול, ולכן סומן ללא מענה. שורות 154-155 הן כנראה דברי המאזין ולא דברי הרב."
+  },
+  {
+   "lines": {
+    "first": 159,
+    "last": 170
+   },
+   "why": "המשך המלחמה (167-170): המשך של שאלת הפסקת האש או שאלה בפני עצמה."
+  },
+  {
+   "lines": {
+    "first": 252,
+    "last": 260
+   },
+   "why": "התמלול משובש, וכנראה מדובר בשכירת מקום רחצה (\"לסקור\"/\"לזכור\"). המגיש חוזר על השאלה בשורות 256-257."
+  },
+  {
+   "lines": {
+    "first": 281,
+    "last": 286
+   },
+   "why": "חילופי דברים בחיוך על \"שולחן ערוך של נשים\": נרשמו עם השאלה הקודמת, ואפשר לראות בהם שאלה של המגיש או פריט אחר."
+  },
+  {
+   "lines": {
+    "first": 446,
+    "last": 448
+   },
+   "why": "סיפור המגיש על חייל שנקרא על שם דודו: נרשם עם השאלה הקודמת."
+  },
+  {
+   "lines": {
+    "first": 453,
+    "last": 477
+   },
+   "why": "טלפון ונסיעה בכוננות: שתי שאלות שנשאלו יחד או שאלה אחת. שלט \"שבת קודש\" נרשם בתשובה על הנסיעה."
+  },
+  {
+   "lines": {
+    "first": 519,
+    "last": 524
+   },
+   "why": "דברי שבח לעם ישראל על הכנסת אורחים: לימוד, ברכה או סיום התשובה הקודמת."
+  },
+  {
+   "lines": {
+    "first": 560,
+    "last": 590
+   },
+   "why": "התמלול משובש, והשם אינו ודאי. \"יעל\" הובן כהצעת הרב לשם חלופי, ולכן בקשת השם החלופי נרשמה בשאלה הראשונה. שורות 576-590 נוגעות אולי גם לשם מור."
+  },
+  {
+   "lines": {
+    "first": 607,
+    "last": 615
+   },
+   "why": "השאלה אינה מנוסחת במפורש, אבל הרב נותן עצה (בדיקת מזוזות) ולכן נרשמה כשאלה."
+  },
+  {
+   "lines": {
+    "first": 670,
+    "last": 675
+   },
+   "why": "בקשה מהציבור לומר תהילים: פריט נפרד מסוג אחר, או חלק מדברי הסיכום."
+  }
+ ]
+}

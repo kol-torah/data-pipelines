@@ -117,7 +117,11 @@
   display: flex; gap: var(--kt-space-4); align-items: flex-start;
   overflow-x: auto; padding-bottom: var(--kt-space-2);
 }
-.kt-column { flex: 1 0 22rem; min-width: 22rem; }
+/* Narrow enough for four side by side on a laptop. Fewer columns share the whole width. */
+.kt-column { flex: 1 0 16rem; min-width: 16rem; }
+/* A page with columns takes the whole window, margins included. */
+.kt-page:has(.kt-columns) { max-width: none; }
+.kt-page:has(.kt-columns) .kt-main { padding-inline: var(--kt-space-4); }
 .kt-column h3 { display: flex; align-items: center; gap: var(--kt-space-2); }
 
 /* The places to jump to: a few rows, then it scrolls. */
@@ -178,3 +182,72 @@ dialog.kt-dialog .kt-card { border-radius: var(--kt-radius-lg); display: flex; f
 .kt-checks button { font-size: var(--kt-size-small); }
 .kt-tcell--narrow { flex: 0 0 6rem; }
 .kt-tcell--wide { flex: 3; }
+
+/* ============ Dividing a lesson into questions (SplitPage) ============ */
+.kt-strips { display: flex; flex-direction: column; gap: var(--kt-space-1); margin-top: var(--kt-space-4); }
+.kt-strip-row { display: flex; align-items: center; gap: var(--kt-space-3); }
+.kt-strip-name {
+  flex: 0 0 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  text-align: start; font-size: var(--kt-size-small); color: var(--kt-text-subtle); cursor: pointer;
+}
+.is-chosen > .kt-strip-name { color: var(--kt-green); font-weight: 700; }
+.kt-strip { position: relative; flex: 1; height: 20px; background: var(--kt-track); }
+.is-chosen > .kt-strip { height: 28px; }
+.kt-strip-now { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--kt-rubric); pointer-events: none; }
+/* The edge at each block's start keeps neighbours of one kind apart. */
+.kt-block { position: absolute; top: 0; bottom: 0; min-width: 2px; border-inline-start: 1px solid var(--kt-surface); cursor: pointer; }
+.kt-block.is-raised { top: 50%; background: var(--kt-green-deeper); }
+.kt-block.is-selected { outline: 2px solid var(--kt-rubric); z-index: 1; }
+.kt-block--question { background: oklch(0.55 0.09 148); }
+.kt-block--teaching { background: var(--kt-gold); }
+.kt-block--announcement { background: oklch(0.68 0.05 250); }
+.kt-block--irrelevant { background: oklch(0.80 0.010 100); }
+.kt-block--other { background: oklch(0.62 0.09 330); }
+.kt-legend span { display: inline-block; width: 12px; height: 12px; margin-inline-start: var(--kt-space-2); vertical-align: middle; }
+.kt-legend { margin-top: var(--kt-space-3); }
+
+.kt-notices { margin-top: var(--kt-space-2); font-size: var(--kt-size-small); }
+.kt-notices summary { cursor: pointer; margin-bottom: var(--kt-space-1); }
+.kt-notices p { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kt-space-1); margin-bottom: var(--kt-space-1); }
+
+.kt-column:has(.kt-items) { flex: 1 1 24rem; }
+.kt-split-text { flex: 2 1 30rem; }
+.kt-split-text .kt-list { height: 640px !important; }
+.kt-items { list-style: none; margin: var(--kt-space-2) 0 0; padding: 0; max-height: 660px; overflow-y: auto; }
+.kt-item { padding: var(--kt-space-2) var(--kt-space-3); border-bottom: 1px solid var(--kt-rule); border-inline-start: 4px solid transparent; }
+.kt-item--question { border-inline-start-color: oklch(0.55 0.09 148); }
+.kt-item--teaching { border-inline-start-color: var(--kt-gold); }
+.kt-item--announcement { border-inline-start-color: oklch(0.68 0.05 250); }
+.kt-item--irrelevant { border-inline-start-color: oklch(0.80 0.010 100); }
+.kt-item--other { border-inline-start-color: oklch(0.62 0.09 330); }
+.kt-item.is-selected { background: var(--kt-gold-wash); }
+.kt-item-open { display: flex; gap: var(--kt-space-3); width: 100%; text-align: start; cursor: pointer; }
+.kt-speeds { display: flex; gap: var(--kt-space-1); }
+.kt-speeds .is-current, .kt-follow > .is-current { background: var(--kt-gold-avatar); font-weight: 600; }
+/* Over the bottom of the list, so nothing moves when it appears. */
+.kt-follow { position: relative; }
+.kt-follow > button { position: absolute; bottom: var(--kt-space-3); inset-inline-start: 50%; transform: translateX(50%); box-shadow: 0 1px 6px rgb(0 0 0 / 25%); }
+.kt-item-times { display: flex; flex-direction: column; flex-shrink: 0; white-space: nowrap; }
+.kt-item-note { margin-inline-start: var(--kt-space-2); font-size: var(--kt-size-small); }
+.kt-item-mark { display: flex; flex-wrap: wrap; gap: var(--kt-space-2); margin-top: var(--kt-space-1); font-size: var(--kt-size-small); }
+.kt-item-mark .is-current, .kt-missing.is-current { background: var(--kt-gold-avatar); font-weight: 600; }
+.kt-item-mark select, .kt-item-mark input {
+  border: 1px solid var(--kt-border); border-radius: var(--kt-radius-md); padding: 0 var(--kt-space-2); background: var(--kt-surface);
+}
+.kt-item-mark .is-wrong { border-color: var(--kt-rubric); color: var(--kt-rubric); }
+
+.kt-line--question { background: oklch(0.93 0.045 148); }
+.kt-line--circumstances { background: oklch(0.93 0.045 230); }
+.kt-line--answer { background: oklch(0.95 0.045 80); }
+.kt-line--lines { background: var(--kt-surface-sunken); }
+.kt-item-start { border-inline-start-width: 4px; border-inline-start-style: solid; padding-inline-start: var(--kt-space-2); font-weight: 700; color: var(--kt-green-deep); }
+.kt-other-wording { color: var(--kt-text-faint); font-size: var(--kt-size-small); }
+.kt-missing { visibility: hidden; align-self: flex-start; font-size: var(--kt-size-small); }
+.kt-row:hover .kt-missing, .kt-missing.is-current, .kt-missing:focus { visibility: visible; }
+
+/* ============ Audio that isn't ready yet (AudioPlayer) ============ */
+.kt-play:disabled { opacity: 0.4; cursor: wait; }
+.kt-audio-status { color: var(--kt-green); font-weight: 600; animation: kt-waiting 1.4s ease-in-out infinite alternate; }
+.kt-audio-status.is-failed { color: var(--kt-text); animation: none; }
+@keyframes kt-waiting { from { opacity: 0.45; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .kt-audio-status { animation: none; } }

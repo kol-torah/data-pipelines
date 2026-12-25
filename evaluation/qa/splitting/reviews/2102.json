@@ -1,0 +1,1549 @@
+{
+ "items": [
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 9,
+     "last": 12
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 13,
+     "last": 14
+    }
+   ],
+   "answer": [
+    {
+     "first": 14,
+     "last": 17
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 17,
+     "last": 17
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 18,
+     "last": 18
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 23,
+     "last": 24
+    },
+    {
+     "first": 27,
+     "last": 30
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 31,
+     "last": 31
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 33,
+     "last": 36
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 37,
+     "last": 43
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 44,
+     "last": 48
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 50,
+     "last": 52
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 52,
+     "last": 55
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 56,
+     "last": 57
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 58,
+     "last": 60
+    }
+   ],
+   "answer": [
+    {
+     "first": 60,
+     "last": 61
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 61,
+     "last": 62
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 70,
+     "last": 73
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 74,
+     "last": 79
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 81,
+     "last": 83
+    },
+    {
+     "first": 85,
+     "last": 87
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 84,
+     "last": 84
+    },
+    {
+     "first": 88,
+     "last": 89
+    }
+   ],
+   "answer": [
+    {
+     "first": 89,
+     "last": 90
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 92,
+     "last": 92
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "announcement",
+   "lines": [
+    {
+     "first": 94,
+     "last": 95
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 96,
+     "last": 96
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 96,
+     "last": 98
+    }
+   ],
+   "verdict": "part",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 103,
+     "last": 108
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 108,
+     "last": 110
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 112,
+     "last": 117
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 117,
+     "last": 129
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 135,
+     "last": 144
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 145,
+     "last": 155
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 156,
+     "last": 157
+    }
+   ],
+   "verdict": "not_a_question",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 159,
+     "last": 159
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 167,
+     "last": 167
+    },
+    {
+     "first": 169,
+     "last": 169
+    }
+   ],
+   "answer": [
+    {
+     "first": 159,
+     "last": 166
+    },
+    {
+     "first": 168,
+     "last": 170
+    }
+   ],
+   "verdict": "right",
+   "note": "זה נושא לא הלכתי כלל, לא יודע מה לעשות עם כאלה"
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 175,
+     "last": 176
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 178,
+     "last": 178
+    },
+    {
+     "first": 182,
+     "last": 182
+    },
+    {
+     "first": 185,
+     "last": 188
+    }
+   ],
+   "answer": [
+    {
+     "first": 177,
+     "last": 189
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 190,
+     "last": 191
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 194,
+     "last": 195
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 197,
+     "last": 199
+    }
+   ],
+   "answer": [
+    {
+     "first": 196,
+     "last": 199
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 202,
+     "last": 204
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 205,
+     "last": 216
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 220,
+     "last": 224
+    },
+    {
+     "first": 226,
+     "last": 228
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 229,
+     "last": 230
+    }
+   ],
+   "answer": [
+    {
+     "first": 230,
+     "last": 231
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 234,
+     "last": 234
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 235,
+     "last": 235
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 239,
+     "last": 240
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 241,
+     "last": 242
+    },
+    {
+     "first": 246,
+     "last": 246
+    }
+   ],
+   "answer": [
+    {
+     "first": 243,
+     "last": 248
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 252,
+     "last": 257
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 259,
+     "last": 259
+    }
+   ],
+   "answer": [
+    {
+     "first": 257,
+     "last": 260
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 261,
+     "last": 263
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 265,
+     "last": 265
+    },
+    {
+     "first": 268,
+     "last": 269
+    },
+    {
+     "first": 273,
+     "last": 273
+    }
+   ],
+   "answer": [
+    {
+     "first": 263,
+     "last": 274
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 277,
+     "last": 280
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 281,
+     "last": 283
+    }
+   ],
+   "answer": [
+    {
+     "first": 280,
+     "last": 286
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 287,
+     "last": 288
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 289,
+     "last": 294
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 304,
+     "last": 310
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 301,
+     "last": 301
+    },
+    {
+     "first": 313,
+     "last": 318
+    },
+    {
+     "first": 330,
+     "last": 331
+    }
+   ],
+   "answer": [
+    {
+     "first": 311,
+     "last": 312
+    },
+    {
+     "first": 319,
+     "last": 322
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 334,
+     "last": 344
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 344,
+     "last": 345
+    },
+    {
+     "first": 348,
+     "last": 349
+    }
+   ],
+   "answer": [
+    {
+     "first": 345,
+     "last": 350
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 354,
+     "last": 355
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 356,
+     "last": 361
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 366,
+     "last": 366
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 367,
+     "last": 368
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 369,
+     "last": 371
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 372,
+     "last": 377
+    }
+   ],
+   "answer": [
+    {
+     "first": 377,
+     "last": 378
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 380,
+     "last": 381
+    },
+    {
+     "first": 384,
+     "last": 384
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 382,
+     "last": 383
+    },
+    {
+     "first": 385,
+     "last": 385
+    },
+    {
+     "first": 387,
+     "last": 388
+    }
+   ],
+   "answer": [
+    {
+     "first": 384,
+     "last": 388
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 389,
+     "last": 389
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 394,
+     "last": 394
+    }
+   ],
+   "answer": [
+    {
+     "first": 390,
+     "last": 399
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 400,
+     "last": 401
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 402,
+     "last": 403
+    }
+   ],
+   "answer": [
+    {
+     "first": 401,
+     "last": 405
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 409,
+     "last": 410
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 410,
+     "last": 410
+    }
+   ],
+   "answer": [
+    {
+     "first": 411,
+     "last": 420
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 421,
+     "last": 422
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 424,
+     "last": 424
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 425,
+     "last": 426
+    }
+   ],
+   "answer": [
+    {
+     "first": 427,
+     "last": 427
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 432,
+     "last": 433
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 434,
+     "last": 434
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 435,
+     "last": 437
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 437,
+     "last": 438
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 440,
+     "last": 441
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 443,
+     "last": 443
+    },
+    {
+     "first": 445,
+     "last": 448
+    }
+   ],
+   "answer": [
+    {
+     "first": 442,
+     "last": 448
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 453,
+     "last": 455
+    },
+    {
+     "first": 461,
+     "last": 461
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 464,
+     "last": 464
+    },
+    {
+     "first": 476,
+     "last": 476
+    }
+   ],
+   "answer": [
+    {
+     "first": 462,
+     "last": 471
+    },
+    {
+     "first": 477,
+     "last": 477
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 480,
+     "last": 482
+    },
+    {
+     "first": 484,
+     "last": 487
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 489,
+     "last": 489
+    }
+   ],
+   "answer": [
+    {
+     "first": 483,
+     "last": 484
+    },
+    {
+     "first": 488,
+     "last": 489
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 494,
+     "last": 495
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 496,
+     "last": 497
+    }
+   ],
+   "answer": [
+    {
+     "first": 498,
+     "last": 500
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 501,
+     "last": 504
+    },
+    {
+     "first": 506,
+     "last": 509
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 509,
+     "last": 510
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 511,
+     "last": 513
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 513,
+     "last": 519
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "teaching",
+   "lines": [
+    {
+     "first": 519,
+     "last": 524
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 527,
+     "last": 530
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 532,
+     "last": 532
+    }
+   ],
+   "answer": [
+    {
+     "first": 531,
+     "last": 533
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 534,
+     "last": 535
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 537,
+     "last": 542
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 544,
+     "last": 544
+    },
+    {
+     "first": 546,
+     "last": 546
+    }
+   ],
+   "answer": [
+    {
+     "first": 543,
+     "last": 547
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 550,
+     "last": 553
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 554,
+     "last": 554
+    }
+   ],
+   "answer": [
+    {
+     "first": 553,
+     "last": 555
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 574,
+     "last": 574
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 575,
+     "last": 575
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 560,
+     "last": 561
+    },
+    {
+     "first": 566,
+     "last": 566
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 562,
+     "last": 564
+    },
+    {
+     "first": 568,
+     "last": 568
+    },
+    {
+     "first": 570,
+     "last": 570
+    },
+    {
+     "first": 572,
+     "last": 572
+    },
+    {
+     "first": 578,
+     "last": 581
+    },
+    {
+     "first": 583,
+     "last": 583
+    },
+    {
+     "first": 585,
+     "last": 585
+    },
+    {
+     "first": 587,
+     "last": 587
+    }
+   ],
+   "answer": [
+    {
+     "first": 567,
+     "last": 567
+    },
+    {
+     "first": 569,
+     "last": 569
+    },
+    {
+     "first": 571,
+     "last": 571
+    },
+    {
+     "first": 573,
+     "last": 573
+    },
+    {
+     "first": 576,
+     "last": 577
+    },
+    {
+     "first": 582,
+     "last": 584
+    },
+    {
+     "first": 586,
+     "last": 586
+    },
+    {
+     "first": 588,
+     "last": 590
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 591,
+     "last": 593
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 594,
+     "last": 594
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 596,
+     "last": 598
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 599,
+     "last": 604
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 607,
+     "last": 613
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 614,
+     "last": 615
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 621,
+     "last": 628
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 622,
+     "last": 623
+    }
+   ],
+   "answer": [
+    {
+     "first": 629,
+     "last": 630
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 631,
+     "last": 633
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 634,
+     "last": 635
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 637,
+     "last": 638
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 639,
+     "last": 639
+    }
+   ],
+   "answer": [
+    {
+     "first": 638,
+     "last": 640
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "irrelevant",
+   "lines": [
+    {
+     "first": 641,
+     "last": 653
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "teaching",
+   "lines": [
+    {
+     "first": 654,
+     "last": 669
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 670,
+     "last": 675
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": "אולי זה גם דברי הרב? לא יודע"
+  },
+  {
+   "text_id": "2102-e7b5288d9d",
+   "kind": "irrelevant",
+   "lines": [
+    {
+     "first": 676,
+     "last": 679
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  }
+ ],
+ "missing": []
+}

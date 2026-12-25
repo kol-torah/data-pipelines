@@ -1,0 +1,739 @@
+{
+ "text_id": "4795-1ec7b83fbb",
+ "items": [
+  {
+   "kind": "irrelevant",
+   "title": "אות פתיחה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1,
+     "last": 4
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "טלפון, פקס ואתר לפניות לשידור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 5,
+     "last": 7
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "ברכות פתיחה, בקשת שמות לרפואה ותודות לצוות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 8,
+     "last": 18
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "דרכי הפנייה לתוכנית ונושא הפינה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 19,
+     "last": 24
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "אות הפינה לעומקם של דברים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 25,
+     "last": 26
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "לעומקם של דברים: אמירה לגוי בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 27,
+     "last": 127
+    },
+    {
+     "first": 200,
+     "last": 202
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מלאכות של עובדת זרה קבועה בבית בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 128,
+     "last": 129
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 130,
+     "last": 199
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "יציאה להפסקה, הקדשות לרפואה ולהצלחה ואות התוכנית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 203,
+     "last": 212
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מקור לקידוש בשבת להולדת בת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 213,
+     "last": 213
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 214,
+     "last": 223
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "הקדשה לרפואה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 224,
+     "last": 224
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "הליכה בשבת עם גרב ספוגה משלג וחשש סחיטה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 227,
+     "last": 229
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 230,
+     "last": 252
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "נטילת ידיים לאחר נגיעה במקום מכוסה או ניקוי ילד באמצע סעודה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 254,
+     "last": 258
+    },
+    {
+     "first": 267,
+     "last": 267
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 259,
+     "last": 266
+    },
+    {
+     "first": 268,
+     "last": 268
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "מאזינה מספרת על היכרות עם סבו של הרב",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 274,
+     "last": 277
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "הנאה ממלאכות שעשתה עובדת פיליפינית בחג אחרי שהראו לה מראש מה לעשות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 278,
+     "last": 282
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 283,
+     "last": 300
+    },
+    {
+     "first": 303,
+     "last": 314
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "בקשה לסגור את הרדיו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 301,
+     "last": 302
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "המקורות לנטילת ידיים לאחר נגיעה במקום מכוסה באמצע סעודה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 316,
+     "last": 319
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 320,
+     "last": 332
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "הקדשה לרפואה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 333,
+     "last": 333
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "הנהגות לנשים בימי השובבים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 335,
+     "last": 335
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 336,
+     "last": 339
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "דמי תיווך ממוכר דירה שלא חתם למתווך ולא דיבר איתו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 341,
+     "last": 343
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 348,
+     "last": 349
+    }
+   ],
+   "answer": [
+    {
+     "first": 344,
+     "last": 347
+    },
+    {
+     "first": 350,
+     "last": 388
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "תביעת המתווך בבית משפט חילוני והדין האזרחי",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 389,
+     "last": 389
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 391,
+     "last": 391
+    }
+   ],
+   "answer": [
+    {
+     "first": 390,
+     "last": 390
+    },
+    {
+     "first": 392,
+     "last": 410
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "announcement",
+   "title": "מה יבוא אחרי הפרסומות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 413,
+     "last": 415
+    },
+    {
+     "first": 417,
+     "last": 417
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "טעם עריכת שלום זכר בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 416,
+     "last": 416
+    },
+    {
+     "first": 494,
+     "last": 495
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 496,
+     "last": 506
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "אות התוכנית, חזרה מההפסקה והקדשות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 418,
+     "last": 420
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "דחיית השאלות הכתובות לסוף התוכנית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 421,
+     "last": 422
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "הוצאת שבת לפני זמן רבנו תם למי שנהגה להחמיר בו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 427,
+     "last": 434
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 454,
+     "last": 454
+    },
+    {
+     "first": 465,
+     "last": 465
+    }
+   ],
+   "answer": [
+    {
+     "first": 435,
+     "last": 453
+    },
+    {
+     "first": 455,
+     "last": 466
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "זמן רבנו תם במוצאי צומות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 467,
+     "last": 468
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 468,
+     "last": 473
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "תפילת ערבית לפני זמן רבנו תם במוצאי שבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 474,
+     "last": 474
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 474,
+     "last": 478
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הכנת גלידה בכדור בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 480,
+     "last": 480
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 481,
+     "last": 484
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "חלה שהונחה על דוד מים ליד סירים בשריים על הפלטה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 486,
+     "last": 491
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 491,
+     "last": 492
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "נטילת ידיים והמוציא בטעות על לחמניית מזונות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 510,
+     "last": 515
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 516,
+     "last": 522
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "סיום, תודות ומנגינת סיום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 523,
+     "last": 526
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  }
+ ],
+ "doubts": [
+  {
+   "lines": {
+    "first": 125,
+    "last": 200
+   },
+   "why": "שאלה שנשלחה בפקס, אבל הרב עונה עליה בתוך הפינה לעומקם של דברים. אפשר לראות בה המשך של הפינה. סומנה כשאלה כי הרב קורא את נוסחה."
+  },
+  {
+   "lines": {
+    "first": 213,
+    "last": 213
+   },
+   "why": "לא נאמר שהשאלה נשלחה. הרב פותח בה מיד אחרי ההפסקה, ונראה שהוא קורא אותה."
+  },
+  {
+   "lines": {
+    "first": 248,
+    "last": 252
+   },
+   "why": "סיפור על דודו של הרב. נכלל בתשובה כי הוא נוגע לסחיטת הגרב."
+  },
+  {
+   "lines": {
+    "first": 273,
+    "last": 277
+   },
+   "why": "המאזינה שואלת את הרב על קרבתו לרבי אריה לוין ומספרת זיכרון. אין כאן עניין הלכתי, ולכן אחר ולא שאלה."
+  },
+  {
+   "lines": {
+    "first": 389,
+    "last": 410
+   },
+   "why": "שאלת המשך על הדין האזרחי. אפשר לראות בה חלק משאלת התיווך. הרב גם אומר שאינו בקי בדין האזרחי, כך שאפשר לומר שלא נענתה במלואה."
+  },
+  {
+   "lines": {
+    "first": 412,
+    "last": 412
+   },
+   "why": "הערת סיכום של הרב על השאלה, או מעבר לשאלה הבאה. לא נכללה בשום פריט."
+  },
+  {
+   "lines": {
+    "first": 416,
+    "last": 416
+   },
+   "why": "השאלה על שלום זכר מוצגת לפני ההפסקה ונענית רק בשורות 494–506. אפשר לקבוע את תחילתה ב-494. לא נאמר מי שאל."
+  },
+  {
+   "lines": {
+    "first": 427,
+    "last": 466
+   },
+   "why": "הטקסט משובש, והרב הבין תחילה שהשאלה היא על הבכי בשבת. לפי 454 השאלה היא על הוצאת השבת מוקדם. נחשב לשאלה אחת."
+  },
+  {
+   "lines": {
+    "first": 467,
+    "last": 478
+   },
+   "why": "שתי שאלות המשך על מנהג רבנו תם, בצומות ובערבית. אפשר לצרף אותן לשאלה הקודמת. בשורות 468 ו-474 מעורבים דברי המאזינה והרב."
+  },
+  {
+   "lines": {
+    "first": 480,
+    "last": 484
+   },
+   "why": "הטקסט משובש, והרב עצמו אומר שאינו מבין את השאלה: הכנת גלידה או הוצאת כדור גלידה. התווית היא של הרב, ולכן סומנה כשאלה שנקראה."
+  }
+ ]
+}

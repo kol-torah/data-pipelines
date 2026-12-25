@@ -8,6 +8,7 @@ dependencies = [
     "boto3>=1.43.67",
     "fastapi>=0.141.1",
     "httpx>=0.28.1",
+    "litellm>=1.115.0",
     "pandas>=3.0.5",
     "psycopg[binary]>=3.3.4",
     "pyannote-audio>=4.0.7",

@@ -640,6 +640,26 @@ and why, word error rate and meaning-changing errors per configuration, timing r
 check flags and failures, speed, the choice and the fallback, and the check thresholds.
 Scores and spot-check results are exported to JSON beside it. No run ids.
 
+**Listening by Itay, 2026-12-24** (ivrit.ai turbo = T, ivrit.ai large-v3 = L, Daf Yomi
+large = DL, Daf Yomi turbo = DT):
+
+| Lesson, time | Right | Wrong |
+| --- | --- | --- |
+| 4271, first 15 min | | The Daf Yomi models add nothing significant |
+| 4271, 5:23 (חזון עובדיה) | L, DL, DT | T |
+| 4271, 22:46 (what the doctor forbade) | L | DT says the opposite; T and DL are confused, not opposite |
+| 3945, 3:05 (סילוק שולחן בסוכה) | DL | T, L, DT are very confused |
+| 3945, 26:32 (a broom for מוקצה) | T, L, DL | DT says the opposite; the rest of the answer probably makes it clear |
+| 3945, 60:20 ("לעולם יתפלל", a quote of חז"ל) | T, L, DT | DL, but clear a few seconds later; a search for the quote would settle it |
+| 2102, 1:06 (music over the first asking) | | All four are garbled, and T loses the line at 1:08; the caller asks again at 1:24, clearly in all four |
+| 2102, 5:26 (מנחה after hearing ברכו) | T, L, DL: they differ, but not confusingly | DT, all wrong |
+| 2102, 13:26 (the rabbi asked for the question again) | All four, the second time it is asked | |
+| 2102, 29:24 (helping the wounded) | L, DL, DT | T adds a "לא" that wasn't said |
+
+DT is the worst: the opposite twice, and once all wrong. But T, the main one, also added a
+"לא", which the second transcript corrects. To be heard: 2102 at 1:40, where L writes
+"והסעודה תהיה" and the others "היא לא תהיה".
+
 ## 9. Order of work
 
 | # | Work | Depends on | Size |

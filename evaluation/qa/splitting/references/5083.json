@@ -1,0 +1,481 @@
+{
+ "text_id": "5083-be42d87ee5",
+ "items": [
+  {
+   "kind": "announcement",
+   "title": "חדשות ותחזית מזג האוויר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1,
+     "last": 74
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "ג'ינגלים ופתיח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 75,
+     "last": 82
+    },
+    {
+     "first": 84,
+     "last": 99
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "מספר הטלפון לעלייה לשידור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 83,
+     "last": 83
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "לעומקם של דברים: ערב פסח שחל בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 100,
+     "last": 283
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מה יעשה מי שאסור לו לאכול מרור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 284,
+     "last": 286
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 287,
+     "last": 298
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "announcement",
+   "title": "פרסומות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 299,
+     "last": 359
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "האם נשים מברכות ברכת האילנות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 361,
+     "last": 361
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 362,
+     "last": 366
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שתיית ארבע כוסות בקש",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 367,
+     "last": 367
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 368,
+     "last": 375
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הכשרת כיריים אינדוקציה לפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 379,
+     "last": 381
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 458,
+     "last": 458
+    }
+   ],
+   "answer": [
+    {
+     "first": 383,
+     "last": 448
+    },
+    {
+     "first": 456,
+     "last": 457
+    },
+    {
+     "first": 459,
+     "last": 459
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "בשר וחלב על כיריים אינדוקציה בשאר השנה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 382,
+     "last": 382
+    },
+    {
+     "first": 459,
+     "last": 465
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 487,
+     "last": 487
+    }
+   ],
+   "answer": [
+    {
+     "first": 449,
+     "last": 456
+    },
+    {
+     "first": 466,
+     "last": 486
+    },
+    {
+     "first": 488,
+     "last": 499
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קינואה בפסח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 501,
+     "last": 502
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 502,
+     "last": 522
+    }
+   ],
+   "origin": "read_out",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מאיזה גיל חייבים לספר לבנים ביציאת מצרים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 526,
+     "last": 528
+    },
+    {
+     "first": 533,
+     "last": 533
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 535,
+     "last": 557
+    },
+    {
+     "first": 565,
+     "last": 571
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "האם אפשר להתחיל לספר ביציאת מצרים לפני ליל הסדר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 529,
+     "last": 532
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 535,
+     "last": 542
+    },
+    {
+     "first": 558,
+     "last": 567
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "האם יוצאים ידי חובת הסיפור בקריאת חוברות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 574,
+     "last": 577
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 578,
+     "last": 584
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "announcement",
+   "title": "פרסומות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 586,
+     "last": 628
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "other",
+   "title": "הודעת מאזינים על משטח סיליקון כשר לאינדוקציה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 629,
+     "last": 632
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "השמעת שירים בזמן הארוחה בישיבה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 637,
+     "last": 639
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 641,
+     "last": 641
+    },
+    {
+     "first": 654,
+     "last": 654
+    }
+   ],
+   "answer": [
+    {
+     "first": 640,
+     "last": 640
+    },
+    {
+     "first": 642,
+     "last": 653
+    },
+    {
+     "first": 655,
+     "last": 658
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "דברי סיום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 660,
+     "last": 664
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "פרסומות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 665,
+     "last": 745
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "חדשות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 747,
+     "last": 749
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  }
+ ],
+ "doubts": [
+  {
+   "lines": {
+    "first": 379,
+    "last": 382
+   },
+   "why": "שתי שאלות על כיריים אינדוקציה: הכשרה לפסח, ובשר וחלב בשאר השנה. נחשבו לשני נושאים, אבל התשובות מעורבות."
+  },
+  {
+   "lines": {
+    "first": 526,
+    "last": 533
+   },
+   "why": "מאיזה גיל מספרים, ומתי אפשר להתחיל: שתי שאלות יחד שהרב עונה עליהן לסירוגין."
+  },
+  {
+   "lines": {
+    "first": 629,
+    "last": 632
+   },
+   "why": "הרב מוסר מידע שמאזינים שלחו על השאלה הקודמת, בלי לפסוק. לא נחשב לשאלה."
+  }
+ ]
+}

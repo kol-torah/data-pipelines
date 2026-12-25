@@ -14,6 +14,7 @@ from data_pipelines.admin_lab_api.routers.comparison import router as comparison
 from data_pipelines.admin_lab_api.routers.jobs import router as jobs_router
 from data_pipelines.admin_lab_api.routers.lessons import router as lessons_router
 from data_pipelines.admin_lab_api.routers.pipeline import router as pipeline_router
+from data_pipelines.admin_lab_api.routers.splitting import router as splitting_router
 
 app = FastAPI(title="Kol Torah — admin/lab API")
 app.include_router(catalogue_router)
@@ -22,6 +23,7 @@ app.include_router(jobs_router)
 app.include_router(audio_router)
 app.include_router(pipeline_router)
 app.include_router(comparison_router)
+app.include_router(splitting_router)
 
 
 class HealthResponse(BaseModel):

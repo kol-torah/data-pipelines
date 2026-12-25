@@ -1,0 +1,2195 @@
+{
+ "items": [
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 4,
+     "last": 7
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 8,
+     "last": 73
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 78,
+     "last": 81
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 82,
+     "last": 91
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 92,
+     "last": 93
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 94,
+     "last": 94
+    },
+    {
+     "first": 96,
+     "last": 96
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 95,
+     "last": 95
+    },
+    {
+     "first": 97,
+     "last": 98
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 103,
+     "last": 106
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 108,
+     "last": 108
+    },
+    {
+     "first": 110,
+     "last": 110
+    }
+   ],
+   "answer": [
+    {
+     "first": 107,
+     "last": 107
+    },
+    {
+     "first": 109,
+     "last": 109
+    },
+    {
+     "first": 111,
+     "last": 111
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 116,
+     "last": 117
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 118,
+     "last": 129
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 130,
+     "last": 130
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 131,
+     "last": 141
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 149,
+     "last": 150
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 151,
+     "last": 155
+    }
+   ],
+   "verdict": "right",
+   "note": "הרב גם ענה במידה ויש שעון שבת"
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 156,
+     "last": 156
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 157,
+     "last": 161
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 163,
+     "last": 163
+    },
+    {
+     "first": 165,
+     "last": 165
+    },
+    {
+     "first": 170,
+     "last": 172
+    }
+   ],
+   "answer": [
+    {
+     "first": 162,
+     "last": 162
+    },
+    {
+     "first": 164,
+     "last": 164
+    },
+    {
+     "first": 166,
+     "last": 169
+    },
+    {
+     "first": 173,
+     "last": 188
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 194,
+     "last": 197
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 198,
+     "last": 201
+    }
+   ],
+   "answer": [
+    {
+     "first": 202,
+     "last": 203
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 204,
+     "last": 204
+    },
+    {
+     "first": 206,
+     "last": 207
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 205,
+     "last": 205
+    },
+    {
+     "first": 208,
+     "last": 209
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 212,
+     "last": 212
+    }
+   ],
+   "verdict": "not_a_question",
+   "note": "לא ברור לי מה זה"
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 213,
+     "last": 220
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 223,
+     "last": 223
+    }
+   ],
+   "answer": [
+    {
+     "first": 221,
+     "last": 222
+    },
+    {
+     "first": 224,
+     "last": 225
+    }
+   ],
+   "verdict": "not_a_question",
+   "note": "זה והקטע הקודם הם דברי הרב לדעתי"
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 223,
+     "last": 224
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 224,
+     "last": 225
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 228,
+     "last": 228
+    },
+    {
+     "first": 231,
+     "last": 231
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 232,
+     "last": 236
+    },
+    {
+     "first": 243,
+     "last": 244
+    },
+    {
+     "first": 256,
+     "last": 257
+    }
+   ],
+   "answer": [
+    {
+     "first": 229,
+     "last": 230
+    },
+    {
+     "first": 233,
+     "last": 233
+    },
+    {
+     "first": 237,
+     "last": 242
+    },
+    {
+     "first": 245,
+     "last": 255
+    },
+    {
+     "first": 261,
+     "last": 262
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 264,
+     "last": 264
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 265,
+     "last": 272
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 274,
+     "last": 280
+    },
+    {
+     "first": 289,
+     "last": 290
+    },
+    {
+     "first": 293,
+     "last": 293
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 281,
+     "last": 288
+    },
+    {
+     "first": 292,
+     "last": 292
+    },
+    {
+     "first": 294,
+     "last": 294
+    }
+   ],
+   "answer": [
+    {
+     "first": 295,
+     "last": 296
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 301,
+     "last": 301
+    },
+    {
+     "first": 303,
+     "last": 303
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 308,
+     "last": 308
+    }
+   ],
+   "answer": [
+    {
+     "first": 302,
+     "last": 302
+    },
+    {
+     "first": 304,
+     "last": 307
+    },
+    {
+     "first": 309,
+     "last": 309
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 311,
+     "last": 313
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 318,
+     "last": 318
+    },
+    {
+     "first": 320,
+     "last": 320
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 327,
+     "last": 327
+    },
+    {
+     "first": 329,
+     "last": 330
+    }
+   ],
+   "answer": [
+    {
+     "first": 319,
+     "last": 319
+    },
+    {
+     "first": 321,
+     "last": 326
+    },
+    {
+     "first": 328,
+     "last": 328
+    },
+    {
+     "first": 331,
+     "last": 331
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 333,
+     "last": 335
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 340,
+     "last": 341
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 342,
+     "last": 344
+    }
+   ],
+   "answer": [
+    {
+     "first": 345,
+     "last": 347
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 348,
+     "last": 349
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 350,
+     "last": 351
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 352,
+     "last": 352
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 354,
+     "last": 354
+    }
+   ],
+   "answer": [
+    {
+     "first": 353,
+     "last": 353
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 354,
+     "last": 354
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 355,
+     "last": 357
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 358,
+     "last": 358
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 359,
+     "last": 360
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 363,
+     "last": 367
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 368,
+     "last": 368
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 369,
+     "last": 372
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 373,
+     "last": 374
+    }
+   ],
+   "verdict": "part",
+   "note": "זה המשך השאלה הקודמת"
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 375,
+     "last": 384
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 386,
+     "last": 387
+    }
+   ],
+   "answer": [
+    {
+     "first": 385,
+     "last": 385
+    },
+    {
+     "first": 388,
+     "last": 389
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 390,
+     "last": 394
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 397,
+     "last": 398
+    },
+    {
+     "first": 400,
+     "last": 400
+    }
+   ],
+   "answer": [
+    {
+     "first": 395,
+     "last": 396
+    },
+    {
+     "first": 399,
+     "last": 399
+    },
+    {
+     "first": 401,
+     "last": 401
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 406,
+     "last": 413
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 414,
+     "last": 416
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 417,
+     "last": 418
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "announcement",
+   "lines": [
+    {
+     "first": 420,
+     "last": 422
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 427,
+     "last": 430
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 431,
+     "last": 433
+    }
+   ],
+   "answer": [
+    {
+     "first": 434,
+     "last": 434
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 435,
+     "last": 439
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 440,
+     "last": 441
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "teaching",
+   "lines": [
+    {
+     "first": 442,
+     "last": 449
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 453,
+     "last": 455
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 456,
+     "last": 458
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 459,
+     "last": 459
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 460,
+     "last": 460
+    }
+   ],
+   "verdict": "right",
+   "note": "התמלול טעה, אבל אפשר היה להבין מהמשך התמלול שהשם הוא איריס"
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 461,
+     "last": 462
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 466,
+     "last": 469
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 470,
+     "last": 471
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 476,
+     "last": 477
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 478,
+     "last": 478
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 479,
+     "last": 480
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 484,
+     "last": 486
+    }
+   ],
+   "answer": [
+    {
+     "first": 481,
+     "last": 483
+    },
+    {
+     "first": 487,
+     "last": 488
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 495,
+     "last": 497
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 502,
+     "last": 502
+    }
+   ],
+   "answer": [
+    {
+     "first": 498,
+     "last": 501
+    },
+    {
+     "first": 503,
+     "last": 503
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 511,
+     "last": 515
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 516,
+     "last": 516
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 517,
+     "last": 521
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 523,
+     "last": 523
+    },
+    {
+     "first": 525,
+     "last": 525
+    },
+    {
+     "first": 528,
+     "last": 528
+    }
+   ],
+   "answer": [
+    {
+     "first": 522,
+     "last": 522
+    },
+    {
+     "first": 524,
+     "last": 524
+    },
+    {
+     "first": 526,
+     "last": 527
+    },
+    {
+     "first": 529,
+     "last": 530
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 531,
+     "last": 533
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 540,
+     "last": 542
+    },
+    {
+     "first": 545,
+     "last": 552
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 543,
+     "last": 544
+    },
+    {
+     "first": 555,
+     "last": 559
+    },
+    {
+     "first": 562,
+     "last": 562
+    }
+   ],
+   "answer": [
+    {
+     "first": 553,
+     "last": 554
+    },
+    {
+     "first": 558,
+     "last": 558
+    },
+    {
+     "first": 560,
+     "last": 561
+    },
+    {
+     "first": 563,
+     "last": 563
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 564,
+     "last": 571
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 578,
+     "last": 583
+    }
+   ],
+   "answer": [
+    {
+     "first": 572,
+     "last": 577
+    },
+    {
+     "first": 582,
+     "last": 582
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 584,
+     "last": 586
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 587,
+     "last": 587
+    }
+   ],
+   "verdict": "right",
+   "note": "תענית או התענות, לא תענות"
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 591,
+     "last": 593
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 598,
+     "last": 598
+    }
+   ],
+   "answer": [
+    {
+     "first": 594,
+     "last": 597
+    },
+    {
+     "first": 599,
+     "last": 599
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 604,
+     "last": 607
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 606,
+     "last": 606
+    }
+   ],
+   "answer": [
+    {
+     "first": 608,
+     "last": 610
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 611,
+     "last": 611
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 615,
+     "last": 616
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 617,
+     "last": 630
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 631,
+     "last": 631
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 641,
+     "last": 646
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 651,
+     "last": 651
+    }
+   ],
+   "answer": [
+    {
+     "first": 647,
+     "last": 650
+    },
+    {
+     "first": 652,
+     "last": 655
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 657,
+     "last": 658
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 662,
+     "last": 668
+    },
+    {
+     "first": 673,
+     "last": 674
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 669,
+     "last": 669
+    },
+    {
+     "first": 675,
+     "last": 676
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 680,
+     "last": 684
+    },
+    {
+     "first": 686,
+     "last": 687
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 685,
+     "last": 685
+    },
+    {
+     "first": 688,
+     "last": 690
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 691,
+     "last": 692
+    },
+    {
+     "first": 694,
+     "last": 694
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 693,
+     "last": 693
+    }
+   ],
+   "answer": [],
+   "verdict": "right",
+   "note": "כן נענתה"
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 694,
+     "last": 696
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 698,
+     "last": 698
+    }
+   ],
+   "answer": [
+    {
+     "first": 697,
+     "last": 697
+    },
+    {
+     "first": 699,
+     "last": 699
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 710,
+     "last": 710
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 714,
+     "last": 714
+    }
+   ],
+   "answer": [
+    {
+     "first": 710,
+     "last": 713
+    },
+    {
+     "first": 715,
+     "last": 715
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 700,
+     "last": 700
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 710,
+     "last": 710
+    }
+   ],
+   "answer": [
+    {
+     "first": 700,
+     "last": 715
+    }
+   ],
+   "verdict": "right",
+   "note": "יש חפיפה עם השאלה הבאה"
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 716,
+     "last": 719
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 720,
+     "last": 721
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 727,
+     "last": 728
+    },
+    {
+     "first": 734,
+     "last": 742
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 729,
+     "last": 733
+    }
+   ],
+   "answer": [
+    {
+     "first": 743,
+     "last": 745
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 750,
+     "last": 752
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 754,
+     "last": 754
+    },
+    {
+     "first": 756,
+     "last": 756
+    }
+   ],
+   "answer": [
+    {
+     "first": 753,
+     "last": 753
+    },
+    {
+     "first": 755,
+     "last": 756
+    }
+   ],
+   "verdict": "right",
+   "note": "ישא ברכה, לא עיסא ברכה אני חושב"
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 757,
+     "last": 762
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 764,
+     "last": 770
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 776,
+     "last": 779
+    }
+   ],
+   "answer": [
+    {
+     "first": 771,
+     "last": 775
+    },
+    {
+     "first": 777,
+     "last": 777
+    },
+    {
+     "first": 779,
+     "last": 780
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 784,
+     "last": 785
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 786,
+     "last": 788
+    },
+    {
+     "first": 796,
+     "last": 796
+    },
+    {
+     "first": 798,
+     "last": 799
+    },
+    {
+     "first": 802,
+     "last": 802
+    }
+   ],
+   "answer": [
+    {
+     "first": 789,
+     "last": 795
+    },
+    {
+     "first": 797,
+     "last": 797
+    },
+    {
+     "first": 800,
+     "last": 801
+    },
+    {
+     "first": 803,
+     "last": 803
+    }
+   ],
+   "verdict": "right",
+   "note": "בריתה, לא ברית"
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 805,
+     "last": 809
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 810,
+     "last": 811
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 812,
+     "last": 813
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 816,
+     "last": 816
+    }
+   ],
+   "answer": [
+    {
+     "first": 814,
+     "last": 815
+    },
+    {
+     "first": 817,
+     "last": 818
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 821,
+     "last": 822
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 823,
+     "last": 823
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 826,
+     "last": 828
+    },
+    {
+     "first": 829,
+     "last": 829
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 828,
+     "last": 828
+    },
+    {
+     "first": 830,
+     "last": 830
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 835,
+     "last": 839
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 840,
+     "last": 841
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 843,
+     "last": 849
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 850,
+     "last": 852
+    }
+   ],
+   "verdict": "right",
+   "note": "הכותרת של השאלה לא טובה, זה לא עמריו אבל לא ברור מה זה כן"
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 854,
+     "last": 855
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 856,
+     "last": 857
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 858,
+     "last": 861
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 863,
+     "last": 863
+    },
+    {
+     "first": 866,
+     "last": 866
+    },
+    {
+     "first": 869,
+     "last": 869
+    }
+   ],
+   "answer": [
+    {
+     "first": 862,
+     "last": 865
+    },
+    {
+     "first": 867,
+     "last": 868
+    },
+    {
+     "first": 870,
+     "last": 870
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 873,
+     "last": 874
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 875,
+     "last": 876
+    }
+   ],
+   "answer": [
+    {
+     "first": 877,
+     "last": 878
+    }
+   ],
+   "verdict": "right",
+   "note": "התשובה היא כמה שניות אחרי 47:20"
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 879,
+     "last": 884
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 885,
+     "last": 885
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 894,
+     "last": 899
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 899,
+     "last": 900
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 908,
+     "last": 910
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 911,
+     "last": 912
+    },
+    {
+     "first": 914,
+     "last": 914
+    }
+   ],
+   "answer": [
+    {
+     "first": 913,
+     "last": 913
+    },
+    {
+     "first": 915,
+     "last": 915
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 923,
+     "last": 924
+    },
+    {
+     "first": 926,
+     "last": 927
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 925,
+     "last": 925
+    },
+    {
+     "first": 928,
+     "last": 929
+    },
+    {
+     "first": 935,
+     "last": 935
+    }
+   ],
+   "answer": [
+    {
+     "first": 930,
+     "last": 934
+    },
+    {
+     "first": 936,
+     "last": 939
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 940,
+     "last": 940
+    },
+    {
+     "first": 946,
+     "last": 946
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 941,
+     "last": 944
+    }
+   ],
+   "answer": [
+    {
+     "first": 945,
+     "last": 945
+    },
+    {
+     "first": 947,
+     "last": 947
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 953,
+     "last": 953
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 959,
+     "last": 961
+    }
+   ],
+   "answer": [
+    {
+     "first": 962,
+     "last": 969
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 956,
+     "last": 958
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": "השם כמובן תקווה ללא האותיות בערבית"
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "question",
+   "lines": [],
+   "question": [
+    {
+     "first": 970,
+     "last": 970
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 973,
+     "last": 974
+    }
+   ],
+   "answer": [
+    {
+     "first": 971,
+     "last": 972
+    },
+    {
+     "first": 975,
+     "last": 984
+    }
+   ],
+   "verdict": "right",
+   "note": ""
+  },
+  {
+   "text_id": "2122-994aa20e03",
+   "kind": "other",
+   "lines": [
+    {
+     "first": 985,
+     "last": 990
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "verdict": "right",
+   "note": ""
+  }
+ ],
+ "missing": [
+  {
+   "text_id": "2122-994aa20e03",
+   "line": 959,
+   "note": ""
+  }
+ ]
+}

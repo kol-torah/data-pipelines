@@ -9,6 +9,7 @@ import { JobRunPage } from './pages/JobRunPage'
 import { ManifestPage } from './pages/ManifestPage'
 import { PipelineLessonPage } from './pages/PipelineLessonPage'
 import { ComparePage } from './pages/ComparePage'
+import { SplitPage } from './pages/SplitPage'
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           <Route path="/pipeline/manifests/:name" element={<ManifestPage />} />
           <Route path="/pipeline/lessons/:lessonId" element={<PipelineLessonPage />} />
           <Route path="/pipeline/compare/:lessonId?" element={<ComparePage />} />
+          <Route path="/pipeline/split/:lessonId?" element={<SplitPage />} />
         </Routes>
       </main>
     </div>

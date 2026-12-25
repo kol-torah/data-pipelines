@@ -1,0 +1,1544 @@
+{
+ "text_id": "1886-575df573a5",
+ "items": [
+  {
+   "kind": "irrelevant",
+   "title": "אות פתיחה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1,
+     "last": 3
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "פתיחה, טלפון לשאלות וקבלת השיעור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 4,
+     "last": 22
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "התרת נדרים וקללות בעשרה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 23,
+     "last": 58
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "התרת נדרים וקללות בשידור ישיר בערב ראש השנה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 59,
+     "last": 92
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "מעלת תיקון כרת לחיים ולנפטרים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 93,
+     "last": 118
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "ליל תיקון כרת של בית ההוראה והרשמה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 119,
+     "last": 159
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "לימוד תורה במקום ייסורים לכפרה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 160,
+     "last": 216
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "מאזין מוסר מספר של קו שיעורי תורה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 220,
+     "last": 227
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "לימוד בזמן הפיוטים בחזרת הש\"ץ בראש השנה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 228,
+     "last": 233
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 234,
+     "last": 248
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ללמוד בזמן הלחש ולהתפלל עם החזן בחזרה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 250,
+     "last": 256
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 257,
+     "last": 272
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "טעות בפסוקי דזמרה והזכרת שם שמיים בחצי פסוק",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 275,
+     "last": 280
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 281,
+     "last": 304
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "כשרות ויסקי מהדיוטי פרי",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 309,
+     "last": 309
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 310,
+     "last": 344
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אמר ישמור במקום ישמורך בפסוק",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 352,
+     "last": 354
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 355,
+     "last": 369
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "המתנה בברכת כהנים למתפלל מילה במילה עם החזן",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 372,
+     "last": 374
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 374,
+     "last": 376
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אמר שלא ישתה יין ורוצה להבדיל על יין",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 379,
+     "last": 382
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 382,
+     "last": 395
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הפרשת מעשרות בנוסח החזון איש",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 398,
+     "last": 401
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 401,
+     "last": 422
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "החלפת ביצים שבורות באריזה בסופר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 429,
+     "last": 435
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 434,
+     "last": 437
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "זריקת אנציקלופדיה שיש בה דברי תורה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 438,
+     "last": 446
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 447,
+     "last": 449
+    }
+   ],
+   "answer": [
+    {
+     "first": 447,
+     "last": 460
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "סימון טעות בספר תורני בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 461,
+     "last": 463
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 465,
+     "last": 467
+    }
+   ],
+   "answer": [
+    {
+     "first": 464,
+     "last": 486
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "בירור על ניתוק מאזינים באמצע השידור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 492,
+     "last": 502
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "כפית לכדורי אבטיח בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 505,
+     "last": 510
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 510,
+     "last": 510
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "עיצוב אורז בכוס בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 511,
+     "last": 513
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 513,
+     "last": 517
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מקצף אחד לביצים ולקצפת חלבית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 519,
+     "last": 522
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 523,
+     "last": 526
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "פחיות קולה מאוקראינה וחשש זיוף כשרות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 532,
+     "last": 539
+    },
+    {
+     "first": 553,
+     "last": 553
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 540,
+     "last": 546
+    }
+   ],
+   "answer": [
+    {
+     "first": 547,
+     "last": 555
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "תקלה בקו ורדיו דלוק",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 561,
+     "last": 566
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "אכילה לפני קידוש לאישה שהתפללה שחרית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 567,
+     "last": 572
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 573,
+     "last": 573
+    }
+   ],
+   "answer": [
+    {
+     "first": 573,
+     "last": 597
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "כהן בתוך בית הכנסת והמניין בחוץ",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 599,
+     "last": 606
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 607,
+     "last": 626
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אכילת הסימנים לפני הנטילה או אחריה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 633,
+     "last": 634
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 635,
+     "last": 645
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אמירת קדיש כשהעשירי הגיע אחרי ברוך שאמר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 649,
+     "last": 650
+    },
+    {
+     "first": 666,
+     "last": 667
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 651,
+     "last": 665
+    },
+    {
+     "first": 668,
+     "last": 671
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכה אחרונה על תמרים ותפוח",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 672,
+     "last": 673
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 673,
+     "last": 679
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "בקשת תרומה של מכונת כביסה למשפחה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 681,
+     "last": 687
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "דג ללא תעודת כשרות אצל האם",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 690,
+     "last": 692
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 693,
+     "last": 708
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קיפול טלית בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 713,
+     "last": 713
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 714,
+     "last": 721
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכת שהחיינו על ספרים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 723,
+     "last": 725
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 726,
+     "last": 741
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שהחיינו אחת על כמה בגדים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 744,
+     "last": 744
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 745,
+     "last": 760
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אכילה ושתיית יין בחול המועד",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 767,
+     "last": 775
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 776,
+     "last": 778
+    }
+   ],
+   "answer": [
+    {
+     "first": 779,
+     "last": 793
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "announcement",
+   "title": "סיום השעה הראשונה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 796,
+     "last": 799
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "אות סיום ומעבר לשעה השנייה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 800,
+     "last": 801
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "פתיחת השעה השנייה וקבלת השיעור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 802,
+     "last": 810
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "תגבור בית ההוראה לשאלות יום הכיפורים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 811,
+     "last": 824
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "ליל תיקון כרת של בית ההוראה והרשמה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 825,
+     "last": 853
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "אות המדור דעת ותורה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 854,
+     "last": 856
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "דעת ותורה: לעולם ה' דברך ניצב בשמיים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 857,
+     "last": 1092
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "אות המדור ומוזיקה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1093,
+     "last": 1104
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "התרת נדרים בשידור דרך האינטרנט",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1110,
+     "last": 1111
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1112,
+     "last": 1118
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מעלית במוצאי שבת לפני זמן רבנו תם",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1120,
+     "last": 1125
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1125,
+     "last": 1136
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שהחיינו בהדלקת נרות או בקידוש בראש השנה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1139,
+     "last": 1141
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1142,
+     "last": 1167
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שם החמות בתפילה, אורה או אוריה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1173,
+     "last": 1177
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1178,
+     "last": 1187
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הפרשת חלה לפי משקל הקמח או העיסה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1191,
+     "last": 1193
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1194,
+     "last": 1203
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "תקלה בקו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1207,
+     "last": 1211
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "other",
+   "title": "מספרי טלפון לתרומת מכונת הכביסה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1212,
+     "last": 1219
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "שהחיינו על פרי שלא בעונתו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1221,
+     "last": 1221
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 1222,
+     "last": 1225
+    }
+   ],
+   "answer": [
+    {
+     "first": 1226,
+     "last": 1255
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "כינוי לחבר כשהוא מסכים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1256,
+     "last": 1256
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1257,
+     "last": 1258
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שהחיינו על רימונים חדשים כשנשארו ישנים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1265,
+     "last": 1268
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 1271,
+     "last": 1272
+    }
+   ],
+   "answer": [
+    {
+     "first": 1269,
+     "last": 1293
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "יציאה לשירותים כהפסק בברכה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1296,
+     "last": 1301
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1302,
+     "last": 1325
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "טיפות אוזניים בשבת ובחג",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1330,
+     "last": 1330
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1331,
+     "last": 1350
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "הערת מאזינה על שאיבת חלב לפני שבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1357,
+     "last": 1367
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "הפעלת מדיח כלים בשעון שבת בחג",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1368,
+     "last": 1371
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1372,
+     "last": 1389
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "חנוכת בית לפני שישנים בבית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1395,
+     "last": 1396
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1397,
+     "last": 1412
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "ברכה אחת על שתייה לכל היום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1415,
+     "last": 1416
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1417,
+     "last": 1438
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "הקדשת השיעור לרפואה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1442,
+     "last": 1443
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "לגרום לעצמו צמא כדי לברך על מים",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1448,
+     "last": 1458
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1459,
+     "last": 1481
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קביעת חתונה בחודש חשוון",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1486,
+     "last": 1488
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1489,
+     "last": 1503
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מי נחשבת רגילה להתפלל לעניין אכילה לפני קידוש",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1512,
+     "last": 1517
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1518,
+     "last": 1523
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מכשיר טנס להקלת צירי לידה בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1530,
+     "last": 1532
+    },
+    {
+     "first": 1556,
+     "last": 1556
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 1535,
+     "last": 1538
+    }
+   ],
+   "answer": [
+    {
+     "first": 1539,
+     "last": 1554
+    },
+    {
+     "first": 1557,
+     "last": 1558
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שטיפת פטמת בקבוק של תינוק בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1562,
+     "last": 1563
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1564,
+     "last": 1586
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "סגירת בקבוק ריק בשבת לפני זריקתו",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 1593,
+     "last": 1594
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 1595,
+     "last": 1635
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "announcement",
+   "title": "סיום ותזכורות לשבוע הבא",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1636,
+     "last": 1640
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "irrelevant",
+   "title": "אות סיום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1641,
+     "last": 1641
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  }
+ ],
+ "doubts": [
+  {
+   "lines": {
+    "first": 23,
+    "last": 92
+   },
+   "why": "הודעה על התרת נדרים וקללות בשידור מעורבת בהסבר הלכתי; אפשר לראות בכול הודעה אחת או לחתוך במקום אחר."
+  },
+  {
+   "lines": {
+    "first": 93,
+    "last": 216
+   },
+   "why": "הסבר על תיקון כרת, הרשמה ודברי חיזוק על לימוד במקום ייסורים מעורבים זה בזה; אפשר גם הודעה אחת או לימוד אחד."
+  },
+  {
+   "lines": {
+    "first": 220,
+    "last": 227
+   },
+   "why": "מאזין מוסר מספר של קו שיעורים: הודעה או אחר."
+  },
+  {
+   "lines": {
+    "first": 429,
+    "last": 437
+   },
+   "why": "סיפור מקוטע והתשובה מעורבת בשאלה; לא ברור היכן מתחילה התשובה."
+  },
+  {
+   "lines": {
+    "first": 492,
+    "last": 502
+   },
+   "why": "תלונה על ניתוק מהקו והסבר הרב: לא רלוונטי או אחר."
+  },
+  {
+   "lines": {
+    "first": 505,
+    "last": 517
+   },
+   "why": "שתי שאלות על צורות באוכל בשבת, המשך לשאלה ישנה; אפשר לאחד לשאלה אחת."
+  },
+  {
+   "lines": {
+    "first": 532,
+    "last": 546
+   },
+   "why": "השאלה על הפחיות אינה נשאלת במפורש; הגבול בין השאלה לנסיבות אינו ברור."
+  },
+  {
+   "lines": {
+    "first": 681,
+    "last": 687
+   },
+   "why": "בקשת עזרה למשפחה: אחר או הודעה. חוזרת בשיחה נוספת בשורות 1212-1219."
+  },
+  {
+   "lines": {
+    "first": 1212,
+    "last": 1219
+   },
+   "why": "המשך הבקשה משורות 681-687 בשיחה חדשה; אפשר לאחד לפריט אחד, ואפשר לסווג כהודעה."
+  },
+  {
+   "lines": {
+    "first": 1357,
+    "last": 1367
+   },
+   "why": "הערה של מאזינה על שאלה משבוע שעבר, והרב מסכים; אין שאלה, אבל יש תוכן הלכתי."
+  },
+  {
+   "lines": {
+    "first": 1448,
+    "last": 1481
+   },
+   "why": "השאלה מבולבלת: מתי לברך כשיש ספק צמא, וגם האם מותר לגרום לעצמו צמא. נחשבה עניין אחד."
+  },
+  {
+   "lines": {
+    "first": 1509,
+    "last": 1512
+   },
+   "why": "השאלה התחילה בשורה 1509, נותקה ונשאלה מחדש בשורה 1512; אפשר להתחיל בכל אחת מהן."
+  }
+ ]
+}

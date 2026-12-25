@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { usePlayback } from '../contexts/PlaybackContext'
@@ -22,6 +22,8 @@ function fractionThrough(item: TimedItem, ms: number): number {
   return Math.min(1, Math.max(0, (ms - item.start_ms) / span))
 }
 
+const SCROLL_KEYS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End']
+
 // Shared by SegmentList and TurnList (admin-lab-plan.md §5.2) — both are
 // "virtualized list of [start_ms, end_ms) rows synced to one playback
 // position," differing only in what a row renders. A two-hour Q&A lesson
@@ -35,6 +37,7 @@ export function TimedList<T extends TimedItem>({
   focusIndex,
   jump,
   syncId,
+  canLetGo = false,
   onHoverItem,
 }: {
   items: T[]
@@ -50,6 +53,9 @@ export function TimedList<T extends TimedItem>({
   // Identity for timestamp scroll sync across comparison columns. Omit for a
   // standalone list (run-comparison-plan.md §4.2).
   syncId?: string
+  // Scrolling by hand stops the list from following playback, until the operator presses
+  // the button that appears or `jump` changes.
+  canLetGo?: boolean
   // Row under the pointer, so sibling columns can mark the same moment. null on
   // leave.
   onHoverItem?: (item: T | null) => void
@@ -60,6 +66,7 @@ export function TimedList<T extends TimedItem>({
   // scrolling, or two synced columns publish anchors at each other forever.
   const programmaticUntil = useRef(0)
   const scrollFrame = useRef(0)
+  const [isFollowing, setIsFollowing] = useState(true)
 
   const activeIndex = items.findIndex((item) => currentMs >= item.start_ms && currentMs < item.end_ms)
 
@@ -89,7 +96,7 @@ export function TimedList<T extends TimedItem>({
   // time a manual scroll re-measures — which also silently undid search jumps
   // (merge-and-search-plan.md §4.3).
   useEffect(() => {
-    if (isPlaying && activeIndex >= 0) {
+    if (isPlaying && isFollowing && activeIndex >= 0) {
       scrollToIndex(activeIndex, 'auto')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -105,7 +112,10 @@ export function TimedList<T extends TimedItem>({
   // After the effect that follows the playhead: a jump usually moves the playhead too,
   // and this is the scroll that should win.
   useEffect(() => {
-    if (jump !== undefined && jump.index >= 0) scrollToIndex(jump.index, 'center')
+    if (jump !== undefined && jump.index >= 0) {
+      setIsFollowing(true)
+      scrollToIndex(jump.index, 'center')
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [jump])
 
@@ -128,6 +138,13 @@ export function TimedList<T extends TimedItem>({
     virtualizer.scrollToOffset(rowOffset + fractionThrough(item, anchorMs) * size)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [anchorMs, anchorSource])
+
+  // The gestures, not the scroll event: that one also fires for our own scrolling.
+  const letGo = canLetGo ? () => setIsFollowing(false) : undefined
+  const followAgain = () => {
+    setIsFollowing(true)
+    scrollToIndex(indexAtTime(items, currentMs), 'center')
+  }
 
   const handleScroll = () => {
     if (syncId === undefined || isPlaying) return
@@ -154,7 +171,7 @@ export function TimedList<T extends TimedItem>({
     return <p className="kt-meta">{emptyLabel}</p>
   }
 
-  return (
+  const list = (
     // marginInline/paddingInline cancel out visually (content lands back at its
     // original position) but open up --kt-space-4 of padding on each side —
     // overflow-y:auto here also forces overflow-x to clip (a CSS overflow-spec
@@ -166,6 +183,11 @@ export function TimedList<T extends TimedItem>({
     <div
       ref={parentRef}
       onScroll={handleScroll}
+      onWheel={letGo}
+      onTouchMove={letGo}
+      // On the list itself and not on a row: the scrollbar.
+      onPointerDown={letGo && ((event) => event.target === event.currentTarget && letGo())}
+      onKeyDown={letGo && ((event) => SCROLL_KEYS.includes(event.key) && letGo())}
       className="kt-list"
       style={{
         height: 480,
@@ -216,6 +238,22 @@ export function TimedList<T extends TimedItem>({
           )
         })}
       </div>
+    </div>
+  )
+  if (!canLetGo) return list
+  return (
+    <div className="kt-follow">
+      {list}
+      {!isFollowing && (
+        <button
+          type="button"
+          className="kt-pill is-current"
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={followAgain}
+        >
+          חזרה למעקב אחרי הניגון
+        </button>
+      )}
     </div>
   )
 }

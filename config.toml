@@ -51,3 +51,39 @@ beam_size = 1
 [audio.transcription_configs.daf_yomi_large_v3_greedy]
 model_id = "portal-daf-yomi/whisper-large-v3"
 beam_size = 1
+
+# The test of splitting lessons into questions
+# (documents/plans/qa-splitting-test-plan.md). Which transcriptions the models read:
+# settled for the test, not for the archive.
+[splitting]
+main = "turbo_greedy"
+second = "daf_yomi_large_v3_greedy"
+
+# Served by llama.cpp, four windows at a time:
+#   data/tools/llama.cpp/build/bin/llama-server --port 8090 --jinja -ngl 99 -c 196608 -np 4 --spec-type draft-mtp \
+#     -m data/models/qwen4-35b-a3b-q8/UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf
+[splitting.settings.qwen4_q8]
+model = "openai/qwen4-35b-a3b-q8"
+api_base = "http://localhost:8090/v1"
+reasoning_effort = "high"
+temperature = 1.0
+parallel = 4
+
+#   llama-server --port 8090 --jinja -ngl 99 -c 196608 -np 4 --top-p 0.95 --top-k 64 --min-p 0 \
+#     --chat-template-kwargs '{"enable_thinking": true}' --spec-type draft-mtp \
+#     -m data/models/gemma-4-31b-it-q8/gemma-4-31B-it-Q8_0.gguf -md data/models/gemma-4-31b-it-q8/mtp-gemma-4-31B-it-Q8_0.gguf
+[splitting.settings.gemma4_31b_q8]
+model = "openai/gemma-4-31b-it-q8"
+api_base = "http://localhost:8090/v1"
+temperature = 1.0
+parallel = 4
+
+[splitting.settings.luna_low]
+model = "openai/gpt-6-luna"
+reasoning_effort = "low"
+parallel = 4
+
+[splitting.settings.luna_high]
+model = "openai/gpt-6-luna"
+reasoning_effort = "high"
+parallel = 4

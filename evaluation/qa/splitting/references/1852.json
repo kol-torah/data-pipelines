@@ -1,0 +1,920 @@
+{
+ "text_id": "1852-f4b11883de",
+ "items": [
+  {
+   "kind": "irrelevant",
+   "title": "פתיח, תודות והקדשה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 1,
+     "last": 8
+    },
+    {
+     "first": 10,
+     "last": 21
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "מספר הטלפון לעלייה לשידור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 9,
+     "last": 9
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "שבת כלה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 22,
+     "last": 33
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "announcement",
+   "title": "הסמכת רבנים וגמ\"ח החברותות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 34,
+     "last": 88
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "נסיעה בשבת לבית חולים מחוץ לעיר ללידה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 92,
+     "last": 95
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 119,
+     "last": 119
+    },
+    {
+     "first": 139,
+     "last": 139
+    },
+    {
+     "first": 150,
+     "last": 150
+    }
+   ],
+   "answer": [
+    {
+     "first": 97,
+     "last": 118
+    },
+    {
+     "first": 120,
+     "last": 138
+    },
+    {
+     "first": 140,
+     "last": 149
+    },
+    {
+     "first": 151,
+     "last": 170
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "השארת טלפון ורדיו דלוקים בשבת להתראות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 178,
+     "last": 179
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 184,
+     "last": 184
+    },
+    {
+     "first": 189,
+     "last": 191
+    }
+   ],
+   "answer": [
+    {
+     "first": 180,
+     "last": 183
+    },
+    {
+     "first": 185,
+     "last": 188
+    },
+    {
+     "first": 191,
+     "last": 196
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "העלאת כהן שעלה ראשון גם למפטיר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 198,
+     "last": 199
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 201,
+     "last": 218
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הדלקת נרות כשסועדים מחוץ לבית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 225,
+     "last": 227
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 228,
+     "last": 248
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אישה שהפסידה תפילת מנחה או ערבית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 257,
+     "last": 260
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 264,
+     "last": 270
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אכילה לפני קידוש ותפילה לאישה בשבת בבוקר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 261,
+     "last": 262
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 271,
+     "last": 301
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "other",
+   "title": "קבלת בני העדה האתיופית לישיבות",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 303,
+     "last": 322
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "other",
+   "title": "שיחה על המצב ביישוב בן זכאי",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 326,
+     "last": 336
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "ברכת מעין שבע בכולל",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 339,
+     "last": 340
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 352,
+     "last": 364
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "חיתוך ניילון נצמד בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 341,
+     "last": 342
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 345,
+     "last": 351
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "עמידה ברגליים צמודות בברכת הלבנה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 365,
+     "last": 367
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 367,
+     "last": 378
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "עלייה לקבר באיסרו חג",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 384,
+     "last": 385
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 387,
+     "last": 389
+    }
+   ],
+   "answer": [
+    {
+     "first": 386,
+     "last": 420
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "הקדשת השיעור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 421,
+     "last": 426
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "השארת גל שקט בבית בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 427,
+     "last": 427
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 428,
+     "last": 448
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "הדלקת נרות על ידי בנים שמתפללים בפלג המנחה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 453,
+     "last": 463
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 465,
+     "last": 465
+    },
+    {
+     "first": 474,
+     "last": 475
+    },
+    {
+     "first": 477,
+     "last": 478
+    },
+    {
+     "first": 482,
+     "last": 483
+    }
+   ],
+   "answer": [
+    {
+     "first": 464,
+     "last": 464
+    },
+    {
+     "first": 466,
+     "last": 473
+    },
+    {
+     "first": 476,
+     "last": 476
+    },
+    {
+     "first": 479,
+     "last": 481
+    },
+    {
+     "first": 484,
+     "last": 484
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "שבע ברכות במקום ששכרו לשבת חתן",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 485,
+     "last": 488
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 497,
+     "last": 497
+    },
+    {
+     "first": 499,
+     "last": 500
+    }
+   ],
+   "answer": [
+    {
+     "first": 489,
+     "last": 496
+    },
+    {
+     "first": 498,
+     "last": 498
+    },
+    {
+     "first": 500,
+     "last": 503
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "למה צריך גל שקט אם יש אזעקה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 509,
+     "last": 518
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 522,
+     "last": 522
+    }
+   ],
+   "answer": [
+    {
+     "first": 519,
+     "last": 531
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "כריכת רצועת התפילין על הבית",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 535,
+     "last": 541
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 553,
+     "last": 553
+    }
+   ],
+   "answer": [
+    {
+     "first": 542,
+     "last": 552
+    },
+    {
+     "first": 554,
+     "last": 556
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "רולר בליידס לילדה בת עשר בשבת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 563,
+     "last": 566
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 567,
+     "last": 567
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אזעקה באמצע שמונה עשרה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 568,
+     "last": 568
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 569,
+     "last": 593
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "שיחה שהתנתקה והקדשת השיעור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 598,
+     "last": 615
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "teaching",
+   "title": "חיזוק בעת מלחמה",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 616,
+     "last": 686
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "אדים מסיר בשרי על כרוב קצוץ",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 691,
+     "last": 694
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 696,
+     "last": 696
+    },
+    {
+     "first": 698,
+     "last": 698
+    },
+    {
+     "first": 700,
+     "last": 700
+    },
+    {
+     "first": 703,
+     "last": 703
+    },
+    {
+     "first": 706,
+     "last": 706
+    }
+   ],
+   "answer": [
+    {
+     "first": 695,
+     "last": 695
+    },
+    {
+     "first": 697,
+     "last": 697
+    },
+    {
+     "first": 699,
+     "last": 699
+    },
+    {
+     "first": 701,
+     "last": 702
+    },
+    {
+     "first": 704,
+     "last": 705
+    },
+    {
+     "first": 707,
+     "last": 711
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "אכילת קלחי תירס",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 716,
+     "last": 719
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 720,
+     "last": 744
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "קידוש בבוקר שבועות, האם חייבים בפת",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 750,
+     "last": 753
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 757,
+     "last": 757
+    },
+    {
+     "first": 760,
+     "last": 760
+    }
+   ],
+   "answer": [
+    {
+     "first": 754,
+     "last": 756
+    },
+    {
+     "first": 758,
+     "last": 759
+    },
+    {
+     "first": 761,
+     "last": 761
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "הקדשת השיעור",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 765,
+     "last": 768
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  },
+  {
+   "kind": "question",
+   "title": "מה עושים לעילוי נשמת אב",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 772,
+     "last": 772
+    }
+   ],
+   "circumstances": [
+    {
+     "first": 774,
+     "last": 774
+    },
+    {
+     "first": 777,
+     "last": 777
+    },
+    {
+     "first": 779,
+     "last": 779
+    },
+    {
+     "first": 781,
+     "last": 781
+    },
+    {
+     "first": 796,
+     "last": 796
+    }
+   ],
+   "answer": [
+    {
+     "first": 773,
+     "last": 773
+    },
+    {
+     "first": 775,
+     "last": 776
+    },
+    {
+     "first": 778,
+     "last": 778
+    },
+    {
+     "first": 780,
+     "last": 780
+    },
+    {
+     "first": 782,
+     "last": 795
+    },
+    {
+     "first": 797,
+     "last": 797
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "answered"
+  },
+  {
+   "kind": "question",
+   "title": "מזוזות ותפילין שקנו לאב שנפטר",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [],
+   "question": [
+    {
+     "first": 800,
+     "last": 807
+    }
+   ],
+   "circumstances": [],
+   "answer": [
+    {
+     "first": 807,
+     "last": 808
+    }
+   ],
+   "origin": "caller",
+   "answer_state": "unanswered"
+  },
+  {
+   "kind": "irrelevant",
+   "title": "דברי סיום",
+   "began_before": false,
+   "goes_on_after": false,
+   "lines": [
+    {
+     "first": 809,
+     "last": 814
+    }
+   ],
+   "question": [],
+   "circumstances": [],
+   "answer": [],
+   "origin": null,
+   "answer_state": null
+  }
+ ],
+ "doubts": [
+  {
+   "lines": {
+    "first": 150,
+    "last": 170
+   },
+   "why": "\"ועוד דבר קטן\": שימוש בטלפון בשבת כדי להזמין מונית ללידה. נחשב להמשך השאלה על הנסיעה."
+  },
+  {
+   "lines": {
+    "first": 178,
+    "last": 196
+   },
+   "why": "השארת הטלפון דלוק, ואחר כך כיבוי ההתראה כדי לא להפחיד ילדים. נחשבו לנושא אחד."
+  },
+  {
+   "lines": {
+    "first": 453,
+    "last": 484
+   },
+   "why": "הדלקת נרות בפלג, ואחר כך הדלקה על ידי ילד קטן. נחשבו לנושא אחד."
+  },
+  {
+   "lines": {
+    "first": 616,
+    "last": 686
+   },
+   "why": "הרב מתחיל להסביר שוב את עניין ההפסקה בשמונה עשרה ועובר לדברי חיזוק. נחשב כולו לדברי הרב."
+  }
+ ]
+}
