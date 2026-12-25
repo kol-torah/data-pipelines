@@ -141,6 +141,7 @@ def check_explicit(session: Session, lesson_ids: list[int]) -> tuple[list[int], 
 
 
 def jobs_for(session: Session, lesson_ids: list[int], order: Order) -> list[LessonJob]:
+    """Series by series, by series id, and in `order` within each: the same every time."""
     if order == Order.NEWEST:
         ordering = [func.coalesce(Lesson.recorded_at, Lesson.published_at).desc().nulls_last(), Lesson.id.desc()]
     else:
@@ -150,7 +151,7 @@ def jobs_for(session: Session, lesson_ids: list[int], order: Order) -> list[Less
         .join(Series, Series.id == Lesson.series_id)
         .join(AudioFile, AudioFile.lesson_id == Lesson.id)
         .where(Lesson.id.in_(lesson_ids))
-        .order_by(*ordering)
+        .order_by(Series.id, *ordering)
     )
     return [LessonJob(*row) for row in rows]
 

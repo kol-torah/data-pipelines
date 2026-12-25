@@ -197,6 +197,15 @@ def test_jobs_are_ordered_newest_or_shortest(db: Session, catalogue: Catalogue) 
     assert [j.lesson_id for j in jobs_for(db, lesson_ids, Order.SHORTEST)] == [old.id, undated.id, new.id]
 
 
+def test_jobs_go_series_by_series(db: Session, catalogue: Catalogue) -> None:
+    first, second = catalogue.series("z"), catalogue.series("a")
+    late, early, other = catalogue.lesson(second), catalogue.lesson(first), catalogue.lesson(second)
+    late.recorded_at = datetime(2024, 1, 1, tzinfo=UTC)
+    db.flush()
+    jobs = jobs_for(db, [late.id, early.id, other.id], Order.NEWEST)
+    assert [j.lesson_id for j in jobs] == [early.id, late.id, other.id]
+
+
 def test_one_audio_run_at_a_time(db_engine: Engine) -> None:
     with audio_lock(db_engine):
         with pytest.raises(AnotherRunActive):

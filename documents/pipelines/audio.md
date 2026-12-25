@@ -12,8 +12,9 @@ uv run python -m data_pipelines.pipelines.audio.run --all      # every series
 uv run python -m data_pipelines.pipelines.audio.run --plan     # only say how much there is to do
 ```
 
-Every run starts with eligibility (below), then goes lesson by lesson: decode, diarize,
-transcribe with each model of `[audio] transcriptions`. A lesson that already has some of
+Every run starts with eligibility (below), then goes series by series, by series id, and
+in each one lesson by lesson, newest first: decode, diarize, transcribe with each model of
+`[audio] transcriptions`. The order is the same every time. A lesson that already has some of
 it gets only the rest. The models are loaded once, before the first lesson.
 
 | Option | Meaning |
@@ -22,7 +23,7 @@ it gets only the rest. The models are loaded once, before the first lesson.
 | `--all` | the lessons of every series |
 | `--lesson ID` (repeatable) | these lessons, of any series; skipped if held, unavailable or without stored audio |
 | `--limit N` | at most N lessons |
-| `--order newest\|shortest` | newest broadcast first (default), or shortest file first |
+| `--order newest\|shortest` | within each series: newest broadcast first (default), or shortest file first |
 | `--retry-failed` | also what failed the last time it was tried |
 | `--plan` | print what there is to do, and stop; writes nothing, not even holds |
 
@@ -33,8 +34,10 @@ its current file, and transcription by a model until that model's output for tha
 that diarization is stored. Only one audio run can run at a time (a Postgres advisory
 lock); a second one exits at once. Lessons that arrive while it runs wait for the next run.
 
-**Progress.** Three bars: all lessons (with hours of audio and the time left, at the speed
-each step has had in this run), the lesson in progress, and its current step. Each finished
+**Progress.** Four bars: all series, the lessons of the current series, the lesson in
+progress, and its current step. The first two also count what earlier runs did. Beside the
+first are this run's hours of audio and the time left, at the speed each step has had in
+this run. Each finished
 lesson leaves a line: its length, how long it took, how many speakers, and anything
 suspicious (below). The run also keeps `data/run-state/audio.json` current, which is what
 the admin app's home page and header show.

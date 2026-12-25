@@ -17,7 +17,7 @@ from test_audio_state import output
 from data_pipelines.config import AudioSettings
 from data_pipelines.db import Diarization, Lesson, LessonHold, StageRun, StageRunStatus, Transcription
 from data_pipelines.pipelines.audio import run, s05_transcribe
-from data_pipelines.pipelines.audio.progress import RunState, RunTracker
+from data_pipelines.pipelines.audio.progress import FinishedLesson, RunState, RunTracker
 from data_pipelines.processing.audio import SAMPLE_RATE, DecodedAudio
 from data_pipelines.processing.diarization_result import DiarizationOutput, DiarizationParams
 from data_pipelines.processing.transcript import RawSegment
@@ -165,3 +165,25 @@ def test_five_failures_in_a_row_stop_the_run(db: Session, lessons: list[Lesson],
 def test_limit(lessons: list[Lesson], go: Callable[..., RunState]) -> None:
     assert go(lessons, {"a": good}, limit=3).lessons_done == 3
     assert go(lessons, {"a": good}).lessons_done == 4
+
+
+def test_series_bars_count_what_earlier_runs_did(
+    db: Session, catalogue: Catalogue, lessons: list[Lesson], go: Callable[..., RunState], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    done, half = catalogue.lesson(catalogue.series("done")), lessons[:3]
+    go([done, half[0]], {"a": good})
+    seen: list[list[tuple[str, float, float | None]]] = []
+    finish = run.Bars.finish_lesson
+
+    def watch(bars: run.Bars, finished: FinishedLesson) -> None:
+        finish(bars, finished)
+        seen.append([(t.description.strip(), t.completed, t.total) for t in bars._progress.tasks])
+
+    monkeypatch.setattr(run.Bars, "finish_lesson", watch)
+    go([done, *half], {"a": good}, limit=1)
+    go([done, *half], {"a": good})
+    slug = half[0].series.slug
+    assert seen == [
+        [("All series", 1, 2), (slug, 2, 3)],
+        [("All series", 2, 2), (slug, 3, 3)],
+    ]

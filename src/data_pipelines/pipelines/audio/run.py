@@ -1,5 +1,5 @@
-"""Audio pipeline: eligibility, then diarization and every transcription, lesson by lesson
-(documents/pipelines/audio.md).
+"""Audio pipeline: eligibility, then diarization and every transcription, lesson by lesson,
+one series after another (documents/pipelines/audio.md).
 
     uv run python -m data_pipelines.pipelines.audio.run                  # the Q&A series ([audio] series)
     uv run python -m data_pipelines.pipelines.audio.run --all            # every series
@@ -14,6 +14,7 @@ lock).
 
 import argparse
 import sys
+from dataclasses import dataclass
 
 from rich.markup import escape
 from rich.progress import Progress, TaskID, TextColumn
@@ -51,23 +52,50 @@ class RunAborted(Exception):
     pass
 
 
-class Bars:
-    """The whole run, the lesson in progress, and its current step."""
+@dataclass
+class SeriesCount:
+    # Every lesson selected, and those that still need something.
+    lessons: int = 0
+    to_do: int = 0
 
-    def __init__(self, progress: Progress, tracker: RunTracker) -> None:
+
+@dataclass(frozen=True)
+class Selection:
+    work: list[LessonWork]
+    # By slug, in the order they are done. What earlier runs finished counts too, and what
+    # --limit leaves for later is still to do.
+    series: dict[str, SeriesCount]
+
+
+class Bars:
+    """All series, the lessons of the one in progress, the lesson, and its current step."""
+
+    def __init__(self, progress: Progress, tracker: RunTracker, series: dict[str, SeriesCount]) -> None:
         self._progress = progress
         self._tracker = tracker
-        self._run = progress.add_task(label("All lessons"), total=tracker.state.lessons_total, note="")
+        self._series = series
+        self._all = progress.add_task(label("All series"), total=len(series), completed=self._series_done(), note="")
+        self._slug: str | None = None
+        self._one: TaskID | None = None
         self._lesson: TaskID | None = None
         self._step: TaskID | None = None
         self._step_label = ""
 
+    def _series_done(self) -> int:
+        return sum(count.to_do == 0 for count in self._series.values())
+
     def start_lesson(self, work: LessonWork) -> None:
         job = work.job
+        if job.series_slug != self._slug:
+            if self._one is not None:
+                self._progress.remove_task(self._one)
+            count = self._series[job.series_slug]
+            self._slug = job.series_slug
+            self._one = self._progress.add_task(
+                label(f" {job.series_slug}"), total=count.lessons, completed=count.lessons - count.to_do, note="lessons"
+            )
         self._lesson = self._progress.add_task(
-            label(f"{job.lesson_id} {job.series_slug}"),
-            total=len(step_names(work)),
-            note=f"{job.duration_s / 60:.0f} min of audio",
+            label(f"  {job.lesson_id}"), total=len(step_names(work)), note=f"{job.duration_s / 60:.0f} min of audio"
         )
 
     def update(self) -> None:
@@ -81,7 +109,7 @@ class Bars:
                 return
             # A new bar, so its clock starts again.
             self._step_label = current.step
-            self._step = self._progress.add_task(label(f"  {current.step}"), total=current.step_total, note="")
+            self._step = self._progress.add_task(label(f"   {current.step}"), total=current.step_total, note="")
         self._progress.update(self._step, completed=current.step_done, total=current.step_total)
 
     def finish_lesson(self, finished: FinishedLesson) -> None:
@@ -89,8 +117,11 @@ class Bars:
         if self._lesson is not None:
             self._progress.remove_task(self._lesson)
             self._lesson = None
+        self._series[finished.series_slug].to_do -= 1
+        if self._one is not None:
+            self._progress.advance(self._one)
         state = self._tracker.state
-        self._progress.update(self._run, completed=state.lessons_done + state.lessons_failed, note=progress_line(state))
+        self._progress.update(self._all, completed=self._series_done(), note=progress_line(state))
         outcome = "" if finished.ok else "FAILED: "
         self._progress.console.print(
             f"{state.lessons_done + state.lessons_failed}/{state.lessons_total} "
@@ -112,7 +143,9 @@ def main() -> None:
     which.add_argument("--series", action="append", help="the lessons of this series (repeatable)")
     which.add_argument("--all", action="store_true", help="the lessons of every series")
     parser.add_argument("--limit", type=int, help="at most this many lessons")
-    parser.add_argument("--order", choices=[o.value for o in Order], default=Order.NEWEST.value)
+    parser.add_argument(
+        "--order", choices=[o.value for o in Order], default=Order.NEWEST.value, help="within each series"
+    )
     parser.add_argument("--retry-failed", action="store_true", help="also what failed the last time it was tried")
     parser.add_argument("--plan", action="store_true", help="say what there is to do, and stop")
     args = parser.parse_args()
@@ -121,20 +154,20 @@ def main() -> None:
     engine = create_engine(settings.database_url())
     try:
         with audio_lock(engine), Session(engine, expire_on_commit=False) as session:
-            work = select_work(args, settings, session)
-            print_plan(work)
+            selection = select_work(args, settings, session)
+            print_plan(selection)
             if args.plan:
                 session.rollback()
                 return
             # New holds.
             session.commit()
-            if not work:
+            if not selection.work:
                 return
             # Written only once the lock is held: a second run, refused, must not
             # overwrite the first one's state.
             tracker = RunTracker(" ".join(sys.argv[1:]) or "Q&A series")
             try:
-                run_lessons(work, settings, session, tracker)
+                run_lessons(selection, settings, session, tracker)
             except RunAborted as error:
                 tracker.finish(RunStatus.ABORTED, str(error))
                 raise SystemExit(str(error)) from error
@@ -149,7 +182,7 @@ def main() -> None:
         raise SystemExit(str(error)) from error
 
 
-def select_work(args: argparse.Namespace, settings: Settings, session: Session) -> list[LessonWork]:
+def select_work(args: argparse.Namespace, settings: Settings, session: Session) -> Selection:
     if args.lesson:
         lesson_ids, rejected = check_explicit(session, args.lesson)
         for lesson_id, why in rejected:
@@ -159,16 +192,20 @@ def select_work(args: argparse.Namespace, settings: Settings, session: Session) 
         report = run_eligibility(session, settings.audio, series)
         print_report(report)
         lesson_ids = report.eligible
-    work = work_for(
-        session,
-        jobs_for(session, lesson_ids, Order(args.order)),
-        settings.audio.transcriptions,
-        retry_failed=args.retry_failed,
-    )
-    return work[: args.limit] if args.limit else work
+    jobs = jobs_for(session, lesson_ids, Order(args.order))
+    work = work_for(session, jobs, settings.audio.transcriptions, retry_failed=args.retry_failed)
+    counts: dict[str, SeriesCount] = {}
+    for job in jobs:
+        counts.setdefault(job.series_slug, SeriesCount()).lessons += 1
+    for w in work:
+        counts[w.job.series_slug].to_do += 1
+    return Selection(work[: args.limit] if args.limit else work, counts)
 
 
-def print_plan(work: list[LessonWork]) -> None:
+def print_plan(selection: Selection) -> None:
+    for slug, count in selection.series.items():
+        print(f"  {slug}: {count.to_do} of {count.lessons} lessons to do")
+    work = selection.work
     print(f"to do: {len(work)} lessons, {sum(w.job.duration_s for w in work) / 3600:.1f} h of audio")
     hours: dict[str, float] = {}
     for w in work:
@@ -178,13 +215,14 @@ def print_plan(work: list[LessonWork]) -> None:
         print(f"  {step}: {total:.1f} h")
 
 
-def run_lessons(work: list[LessonWork], settings: Settings, session: Session, tracker: RunTracker) -> None:
+def run_lessons(selection: Selection, settings: Settings, session: Session, tracker: RunTracker) -> None:
     # Imported here: it loads pyannote and torch, which nothing above needs.
     from data_pipelines.pipelines.audio.s05_transcribe import LessonProcessor
 
     git_sha, git_dirty = current_git_sha(), is_git_dirty()
     if git_dirty:
         print("note: the working tree has uncommitted changes; runs are recorded as dirty")
+    work = selection.work
     tracker.plan(work)
     processor = LessonProcessor(
         session,
@@ -198,7 +236,7 @@ def run_lessons(work: list[LessonWork], settings: Settings, session: Session, tr
     )
     consecutive = 0
     with make_progress(TextColumn("{task.fields[note]}")) as progress:
-        bars = Bars(progress, tracker)
+        bars = Bars(progress, tracker, selection.series)
         processor.on_step = bars.update
         for w in work:
             tracker.start_lesson(w)
