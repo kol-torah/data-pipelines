@@ -2,34 +2,45 @@
 
     uv run python -m data_pipelines.splitting.run texts 2210 4795
     uv run python -m data_pipelines.splitting.run split --setting qwen4_q8 2210 4795
+    uv run python -m data_pipelines.splitting.run split --setting qwen4_q8 --series r-butbul-sichat-hulin
     uv run python -m data_pipelines.splitting.run check-reference 2210
     uv run python -m data_pipelines.splitting.run scores
     uv run python -m data_pipelines.splitting.run pair qwen4_q8 luna_high
 
 `texts` builds and prints where each combined text is; `split` runs a model of
-[splitting.settings]; `check-reference` says what is wrong or missing in one of Claude's
+[splitting.settings], and with --series (repeatable) divides every transcribed lesson of the
+series that it hasn't divided yet, newest first; `check-reference` says what is wrong or missing in one of Claude's
 references; `scores` compares every run with them;
 `pair` lists where two settings disagree, and what both got wrong.
 """
 
 import argparse
+import os
+import signal
 import sys
 from collections import defaultdict
 from collections.abc import Sequence
+from datetime import datetime
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, exists, select
 from sqlalchemy.orm import Session
 
 from data_pipelines.config import get_settings
+from data_pipelines.db import Lesson, LessonHold, Series
+from data_pipelines.pipelines.audio.state import Order, jobs_for, work_for
 from data_pipelines.splitting.checks import check
 from data_pipelines.splitting.items import LineRange, Reply, covered, problems
 from data_pipelines.splitting.lesson_text import lesson_text
 from data_pipelines.splitting.pair import places, shared_mistakes
 from data_pipelines.splitting.programs import load_programs
+from data_pipelines.splitting.prompt import instructions_id
 from data_pipelines.splitting.score import Score, score
 from data_pipelines.splitting.split import split_lesson
 from data_pipelines.splitting.store import Store
-from data_pipelines.splitting.text import Line
+from data_pipelines.splitting.text import LessonText, Line
+
+# The server or the machine, not the lesson.
+MAX_CONSECUTIVE_FAILURES = 5
 
 
 def texts(db: Session, store: Store, lesson_ids: list[int]) -> None:
@@ -41,7 +52,8 @@ def texts(db: Session, store: Store, lesson_ids: list[int]) -> None:
         print(f"{lesson_id}: {len(text.lines)} lines, {differing} differ, {added} only in the second · {path}")
 
 
-def split(db: Session, store: Store, setting_name: str, lesson_ids: list[int]) -> None:
+def split(db: Session, store: Store, setting_name: str, lesson_ids: list[int], *, only_new: bool = False) -> None:
+    """`only_new`: leave out lessons already divided, and go on when one fails."""
     settings = get_settings()
     setting = settings.splitting.settings.get(setting_name)
     if setting is None:
@@ -50,17 +62,59 @@ def split(db: Session, store: Store, setting_name: str, lesson_ids: list[int]) -
         sys.exit("a hosted model needs OPENAI_API_KEY in .env")
     # A server on this machine wants a key but doesn't look at it.
     key = settings.openai_api_key.get_secret_value() if settings.openai_api_key and setting.api_base is None else "local"
-    for lesson_id in lesson_ids:
-        text, transcripts = lesson_text(db, lesson_id, settings.splitting)
-        store.save_text(text)
-        print(f"{lesson_id}, {setting_name}:")
-        run = split_lesson(text, load_programs()[text.series_slug], setting_name, setting, key, transcripts)
+    failures = 0
+    for n, lesson_id in enumerate(lesson_ids, start=1):
+        try:
+            text, transcripts = lesson_text(db, lesson_id, settings.splitting)
+            if only_new and is_divided(store, text, setting_name):
+                continue
+            store.save_text(text)
+            print(f"{datetime.now():%a %H:%M} · {n}/{len(lesson_ids)} · {lesson_id}, {setting_name}:", flush=True)
+            run = split_lesson(text, load_programs()[text.series_slug], setting_name, setting, key, transcripts)
+        except Exception as error:  # noqa: BLE001 — one lesson shouldn't stop a night's work
+            if not only_new:
+                raise
+            failures += 1
+            print(f"  FAILED: {str(error)[:300]}", flush=True)
+            if failures >= MAX_CONSECUTIVE_FAILURES:
+                sys.exit(f"{failures} lessons failed in a row, stopping")
+            continue
+        failures = 0
         attempts = [a for w in run.windows for a in w.attempts]
         print(
             f"  {len(run.items)} items, {sum(i.kind == 'question' for i in run.items)} questions, "
             f"{sum(a.elapsed_s for a in attempts):.0f} s of model time, ${sum(a.cost_usd for a in attempts):.4f} · "
-            f"{store.save_run(run)}"
+            f"{store.save_run(run)}",
+            flush=True,
         )
+
+
+def is_divided(store: Store, text: LessonText, setting_name: str) -> bool:
+    """This very text, with today's instructions."""
+    return any(
+        run.setting_name == setting_name and run.text_id == text.text_id and run.instructions == instructions_id()
+        for run in store.runs(text.lesson_id)
+    )
+
+
+def transcribed(db: Session, slugs: Sequence[str]) -> list[int]:
+    """The lessons of these series that both transcriptions are ready for, series by series
+    as given, newest first. Lessons on hold are left out."""
+    wanted = [name for name in (get_settings().splitting.main, get_settings().splitting.second) if name]
+    ready: list[int] = []
+    for slug in slugs:
+        ids = db.scalars(
+            select(Lesson.id)
+            .join(Series, Series.id == Lesson.series_id)
+            .where(
+                Series.slug == slug,
+                ~exists().where(LessonHold.lesson_id == Lesson.id, LessonHold.resolved_at.is_(None)),
+            )
+        )
+        jobs = jobs_for(db, list(ids), Order.NEWEST)
+        missing = {work.job.lesson_id for work in work_for(db, jobs, wanted, retry_failed=True)}
+        ready += [job.lesson_id for job in jobs if job.lesson_id not in missing]
+    return ready
 
 
 def check_reference(store: Store, lesson_id: int) -> None:
@@ -126,7 +180,9 @@ def main() -> None:
     build.add_argument("lessons", type=int, nargs="+")
     run = commands.add_parser("split")
     run.add_argument("--setting", required=True)
-    run.add_argument("lessons", type=int, nargs="+")
+    which = run.add_mutually_exclusive_group(required=True)
+    which.add_argument("lessons", type=int, nargs="*", default=[])
+    which.add_argument("--series", action="append", choices=sorted(load_programs()))
     commands.add_parser("check-reference").add_argument("lesson", type=int)
     commands.add_parser("scores")
     two = commands.add_parser("pair")
@@ -146,6 +202,13 @@ def main() -> None:
     with Session(create_engine(get_settings().database_url())) as db:
         if args.command == "texts":
             texts(db, store, args.lessons)
+        elif args.series:
+            # Otherwise Ctrl-C waits for every request already sent, which takes minutes.
+            # Nothing is lost by it: a lesson is saved whole or not at all.
+            signal.signal(signal.SIGINT, lambda *_: os._exit(130))
+            lesson_ids = transcribed(db, args.series)
+            print(f"{len(lesson_ids)} transcribed lessons in {', '.join(args.series)}")
+            split(db, store, args.setting, lesson_ids, only_new=True)
         else:
             split(db, store, args.setting, args.lessons)
 
