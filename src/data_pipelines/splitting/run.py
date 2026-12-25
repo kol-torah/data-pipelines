@@ -1,10 +1,10 @@
 """Dividing lessons into questions, from the command line.
 
     uv run python -m data_pipelines.splitting.run texts 2210 4795
-    uv run python -m data_pipelines.splitting.run split --setting qwen4 2210 4795
+    uv run python -m data_pipelines.splitting.run split --setting qwen4_q8 2210 4795
     uv run python -m data_pipelines.splitting.run check-reference 2210
     uv run python -m data_pipelines.splitting.run scores
-    uv run python -m data_pipelines.splitting.run pair qwen4_q8 gemma4_31b_q8
+    uv run python -m data_pipelines.splitting.run pair qwen4_q8 luna_high
 
 `texts` builds and prints where each combined text is; `split` runs a model of
 [splitting.settings]; `check-reference` says what is wrong or missing in one of Claude's
