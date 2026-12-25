@@ -1,20 +1,20 @@
-"""What needs work, and recording what was done (m1-transcripts-plan.md §5.5, §6).
+"""What needs work, and recording what was done (documents/pipelines/audio.md).
 
 As in discover, the state is the presence of rows: no status column on lessons.
 
 - A lesson **needs diarization** if it has no active diarization made from its current
-  file (`audio_hash`), and its latest diarize attempt didn't fail (unless retrying
-  failures). Forcing makes every candidate need it.
+  file (`audio_hash`).
+- It **needs transcription** with a configuration if nothing it said was made from that
+  file and the active diarization.
 
-Transcription and post-processing: transcription_state.py.
+A step whose latest attempt failed is left alone, unless retrying failures.
 """
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import TYPE_CHECKING
 
 from sqlalchemy import Engine, and_, exists, func, select, text, update
 from sqlalchemy.orm import Session
@@ -29,12 +29,10 @@ from data_pipelines.db import (
     Stage,
     StageRun,
     StageRunStatus,
+    Transcription,
 )
-
-if TYPE_CHECKING:
-    # Type-only: importing it at run time would load pyannote into every user of the
-    # state queries.
-    from data_pipelines.processing.diarization_result import DiarizationOutput
+from data_pipelines.processing.diarization_result import DiarizationOutput
+from data_pipelines.processing.transcript import RawTranscription
 
 # pg_try_advisory_lock key for "an audio pass is running": one pass at a time, since two
 # would compete for the GPU and could diarize the same lesson twice.
@@ -54,6 +52,16 @@ class LessonJob:
     content_hash: str
     # Stored length: for ordering and progress only, never for timing.
     duration_s: float
+
+
+@dataclass(frozen=True)
+class LessonWork:
+    """The steps a lesson still needs."""
+
+    job: LessonJob
+    diarize: bool
+    # Names of transcription configurations.
+    transcribe: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -100,7 +108,7 @@ def audio_lock_held(session: Session) -> bool:
 
 
 def check_explicit(session: Session, lesson_ids: list[int]) -> tuple[list[int], list[tuple[int, str]]]:
-    """Lessons named on the command line or in a manifest. They may be outside
+    """Lessons named on the command line. They may be outside
     `[audio] series` (lesson 13 is Ariel), but never held, unavailable or without audio.
     Returns (accepted, [(rejected, why)])."""
     rows = {
@@ -147,47 +155,85 @@ def jobs_for(session: Session, lesson_ids: list[int], order: Order) -> list[Less
     return [LessonJob(*row) for row in rows]
 
 
-def needs_diarization(
-    session: Session, jobs: list[LessonJob], *, retry_failed: bool = False, force: bool = False
-) -> list[LessonJob]:
-    if force:
-        return jobs
+def work_for(
+    session: Session, jobs: list[LessonJob], config_names: Sequence[str], *, retry_failed: bool = False
+) -> list[LessonWork]:
+    """What each lesson still needs; lessons that need nothing are left out."""
     ids = [job.lesson_id for job in jobs]
-    current = set(
+    diarized = set(
         session.scalars(
             select(Diarization.lesson_id)
             .join(AudioFile, AudioFile.lesson_id == Diarization.lesson_id)
-            .where(
-                Diarization.lesson_id.in_(ids),
-                Diarization.is_active,
-                Diarization.audio_hash == AudioFile.content_hash,
-            )
+            .where(Diarization.lesson_id.in_(ids), Diarization.is_active, Diarization.audio_hash == AudioFile.content_hash)
         )
     )
-    failed = set() if retry_failed else latest_attempt_failed(session, ids, Stage.DIARIZE)
-    return [job for job in jobs if job.lesson_id not in current and job.lesson_id not in failed]
-
-
-def latest_attempt_failed(
-    session: Session, lesson_ids: list[int], stage: Stage, config_name: str | None = None
-) -> set[int]:
-    latest_query = select(StageRun.lesson_id, func.max(StageRun.id).label("id")).where(
-        StageRun.lesson_id.in_(lesson_ids), StageRun.stage == stage
-    )
-    if config_name is not None:
-        latest_query = latest_query.where(StageRun.config_name == config_name)
-    latest = latest_query.group_by(StageRun.lesson_id).subquery()
-    return set(
-        session.scalars(
-            select(StageRun.lesson_id)
-            .join(latest, and_(latest.c.id == StageRun.id))
-            .where(StageRun.status == StageRunStatus.FAILED)
+    transcribed = {
+        (lesson_id, config_name)
+        for lesson_id, config_name in session.execute(
+            select(Transcription.lesson_id, Transcription.config_name)
+            .join(AudioFile, AudioFile.lesson_id == Transcription.lesson_id)
+            .join(Diarization, and_(Diarization.id == Transcription.diarization_id, Diarization.is_active))
+            .where(Transcription.lesson_id.in_(ids), Transcription.audio_hash == AudioFile.content_hash)
         )
+    }
+    failed = set() if retry_failed else _failed_last(session, ids)
+    work = []
+    for job in jobs:
+        diarize = job.lesson_id not in diarized
+        if diarize and (job.lesson_id, None) in failed:
+            continue
+        missing = tuple(
+            name
+            for name in config_names
+            # A new diarization makes every transcription stale.
+            if diarize or not {(job.lesson_id, name)} & (transcribed | failed)
+        )
+        if diarize or missing:
+            work.append(LessonWork(job, diarize, missing))
+    return work
+
+
+def _failed_last(session: Session, lesson_ids: list[int]) -> set[tuple[int, str | None]]:
+    """(lesson, configuration) whose last attempt failed; no configuration: diarization."""
+    latest = (
+        select(func.max(StageRun.id).label("id"))
+        .where(StageRun.lesson_id.in_(lesson_ids))
+        .group_by(StageRun.lesson_id, StageRun.stage, StageRun.config_name)
+        .subquery()
+    )
+    rows = session.execute(
+        select(StageRun.lesson_id, StageRun.config_name)
+        .join(latest, latest.c.id == StageRun.id)
+        .where(StageRun.status == StageRunStatus.FAILED)
+    )
+    return {(lesson_id, config_name) for lesson_id, config_name in rows}
+
+
+def current_diarization(session: Session, lesson_id: int) -> Diarization | None:
+    """The active one, if it was made from the lesson's current file."""
+    return session.scalar(
+        select(Diarization)
+        .join(AudioFile, AudioFile.lesson_id == Diarization.lesson_id)
+        .where(Diarization.lesson_id == lesson_id, Diarization.is_active, Diarization.audio_hash == AudioFile.content_hash)
+    )
+
+
+def current_transcription(session: Session, diarization: Diarization, config_name: str) -> Transcription | None:
+    """The latest by this configuration made from this diarization, which is a current one."""
+    return session.scalar(
+        select(Transcription)
+        .where(
+            Transcription.diarization_id == diarization.id,
+            Transcription.audio_hash == diarization.audio_hash,
+            Transcription.config_name == config_name,
+        )
+        .order_by(Transcription.id.desc())
+        .limit(1)
     )
 
 
 def record_diarization(
-    session: Session, job: LessonJob, output: "DiarizationOutput", attempt: Attempt
+    session: Session, job: LessonJob, output: DiarizationOutput, attempt: Attempt
 ) -> Diarization:
     """A successful attempt: its stage run, and the diarization, made active. Committed."""
     run = stage_run(
@@ -211,10 +257,37 @@ def record_diarization(
         lesson_id=job.lesson_id,
         stage_run_id=run.id,
         audio_hash=job.content_hash,
-        model_id=output.model_id,
-        params=output.params.model_dump(mode="json"),
         result=output.model_dump(mode="json"),
         is_active=True,
+    )
+    session.add(row)
+    session.commit()
+    return row
+
+
+def record_transcription(
+    session: Session, job: LessonJob, diarization_id: int, raw: RawTranscription, attempt: Attempt
+) -> Transcription:
+    """A successful attempt: its stage run, and what the model said. Committed."""
+    run = stage_run(
+        job.lesson_id,
+        Stage.TRANSCRIBE,
+        raw.config_name,
+        StageRunStatus.OK,
+        raw.config.model_dump(mode="json"),
+        attempt,
+        raw.decoded_duration_ms,
+        None,
+    )
+    session.add(run)
+    session.flush()
+    row = Transcription(
+        lesson_id=job.lesson_id,
+        stage_run_id=run.id,
+        diarization_id=diarization_id,
+        audio_hash=job.content_hash,
+        config_name=raw.config_name,
+        result=raw.model_dump(mode="json"),
     )
     session.add(row)
     session.commit()

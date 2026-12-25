@@ -2,8 +2,7 @@
 # Dumps the kol_torah database for backup (design.md §7.3).
 #
 # Writes two files to OUTPUT_DIR (default: data/backups/scheduled):
-#   kol_torah-public.dump  pg_dump custom format, `public` schema only — the `lab`
-#                          schema is disposable by design (§7.1) and deliberately skipped.
+#   kol_torah-public.dump  pg_dump custom format, `public` schema, which is everything.
 #   lessons.yaml           export_lessons snapshot: schema-shaped rather than
 #                          schema-coupled, so it stays usable after a migration that
 #                          would make the dump awkward to restore.

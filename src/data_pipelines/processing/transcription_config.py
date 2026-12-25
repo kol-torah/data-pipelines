@@ -1,6 +1,6 @@
-"""A named transcription configuration (m1-transcripts-plan.md §5.4, §6). One entry
+"""A named transcription configuration (documents/pipelines/audio.md). One entry
 under `[audio.transcription_configs.<name>]` in config.toml, stored whole in
-`stage_runs.params` and `transcripts.params`.
+`stage_runs.params` and in `transcriptions.result`.
 
 Its own module, without the model code, so config.py can load it without importing
 transformers.

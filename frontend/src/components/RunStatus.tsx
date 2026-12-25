@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
-import type { PassProgress, RunView } from '../api/pipeline'
+import type { FinishedLesson, RunState, RunView } from '../api/pipeline'
 import { formatTime } from '../lib/formatTime'
 import { useRun } from '../lib/useRun'
 
-// The latest audio run (pipelines/audio/progress.py): a card for the pilot page, and a
-// line in the header while it runs.
+// The latest diarization and transcription run (pipelines/audio/progress.py): a card for
+// the home page, and a line in the header while it runs.
 
 const STATUS: Record<NonNullable<RunView['status']>, { label: string; className: string }> = {
   running: { label: 'רצה', className: 'kt-status--running' },
@@ -14,94 +14,81 @@ const STATUS: Record<NonNullable<RunView['status']>, { label: string; className:
   interrupted: { label: 'נקטעה (התהליך אינו רץ)', className: 'kt-status--failed' },
 }
 
-function passName(label: string): string {
-  if (label === 'diarize') return 'זיהוי דוברים'
-  const config = /^transcribe\[(.+)\]$/.exec(label)?.[1]
-  return config ? `תמלול (${config})` : label
-}
-
-function minutes(seconds: number): string {
+function duration(seconds: number): string {
   if (seconds < 60) return 'פחות מדקה'
-  const m = Math.round(seconds / 60)
-  return m >= 60 ? `${Math.floor(m / 60)} ש׳ ${m % 60} דק׳` : `${m} דק׳`
+  const minutes = Math.round(seconds / 60)
+  if (minutes < 60) return `${minutes} דק׳`
+  const hours = Math.floor(minutes / 60)
+  return hours < 24 ? `${hours} ש׳ ${minutes % 60} דק׳` : `${Math.floor(hours / 24)} ימים ${hours % 24} ש׳`
 }
 
-function PassRow({ pass, running }: { pass: PassProgress; running: boolean }) {
-  const done = pass.lessons_done + pass.lessons_failed
-  const fraction = pass.audio_total_s > 0 ? pass.audio_done_s / pass.audio_total_s : 1
+function Bar({ done, total }: { done: number; total: number }) {
+  const percent = total > 0 ? (100 * done) / total : 0
   return (
-    <div style={{ marginTop: 'var(--kt-space-3)' }}>
-      <p className="kt-meta">
-        <strong>{passName(pass.label)}</strong> · {done}/{pass.lessons_total} שיעורים ·{' '}
-        <bdi>
-          {(pass.audio_done_s / 3600).toFixed(1)}/{(pass.audio_total_s / 3600).toFixed(1)}
-        </bdi>{' '}
-        שעות שמע
-        {pass.lessons_failed > 0 && <span className="kt-error"> · {pass.lessons_failed} נכשלו</span>}
-        {running && pass.ended_at == null && pass.remaining_s != null && <> · נותרו כ־{minutes(pass.remaining_s)}</>}
-        {pass.ended_at != null && pass.elapsed_s > 0 && (
-          <> · {Math.round(pass.audio_done_s / pass.elapsed_s)}× מהזמן האמיתי</>
-        )}
-      </p>
-      <div className="kt-track" style={{ cursor: 'default' }} role="progressbar" aria-valuenow={Math.round(fraction * 100)}>
-        <div className="kt-progress" style={{ width: `${fraction * 100}%` }} />
-      </div>
+    <div className="kt-track" style={{ cursor: 'default' }} role="progressbar" aria-valuenow={Math.round(percent)}>
+      <div className="kt-progress" style={{ width: `${percent}%` }} />
     </div>
   )
 }
 
+const finished = (state: RunState) => state.lessons_done + state.lessons_failed
+
 export function RunStatusCard() {
   const { data: run } = useRun()
-  if (!run?.state || !run.status) return null
+  if (!run) return null
+  if (!run.state || !run.status) return <p className="kt-meta">עדיין לא הייתה ריצה של תמלול.</p>
   const { state } = run
   const status = STATUS[run.status]
   const running = run.status === 'running'
-  const since = (iso: string) => formatTime(Date.now() - new Date(iso).getTime())
+  const { current } = state
   return (
     <div className="kt-card">
-      <h3 style={{ display: 'flex', gap: 'var(--kt-space-3)', alignItems: 'center' }}>
-        הריצה האחרונה
+      <h2 style={{ display: 'flex', gap: 'var(--kt-space-3)', alignItems: 'center' }}>
+        ריצת התמלול האחרונה
         <span className={`kt-status ${status.className}`}>
           <span className="kt-status__glyph" />
           {status.label}
         </span>
-      </h3>
+      </h2>
       <p className="kt-meta">
-        <span className="kt-time">{state.selection}</span> · התחילה {new Date(state.started_at).toLocaleString('he-IL')}
+        <bdi>{state.selection}</bdi> · התחילה {new Date(state.started_at).toLocaleString('he-IL')}
         {state.ended_at && <> · הסתיימה {new Date(state.ended_at).toLocaleString('he-IL')}</>}
         {run.status === 'interrupted' && <> · עדכון אחרון {new Date(state.updated_at).toLocaleString('he-IL')}</>}
       </p>
       {state.error && <p className="kt-error">{state.error}</p>}
-      {state.passes.map((pass, i) => (
-        <PassRow key={i} pass={pass} running={running} />
-      ))}
-      {running && state.current && (
-        <p className="kt-meta" style={{ marginTop: 'var(--kt-space-3)' }}>
-          עכשיו: <Link to={`/pipeline/lessons/${state.current.lesson_id}`}>שיעור {state.current.lesson_id}</Link> (
-          {minutes(state.current.duration_s)} שמע), מזה <span className="kt-time">{since(state.current.started_at)}</span>
-        </p>
-      )}
-      {running && !state.current && state.passes.length > 0 && state.passes[state.passes.length - 1].ended_at == null && (
-        <p className="kt-meta" style={{ marginTop: 'var(--kt-space-3)' }}>טוען מודל...</p>
+      <p className="kt-meta" style={{ marginTop: 'var(--kt-space-3)' }}>
+        {finished(state)} מתוך {state.lessons_total} שיעורים ·{' '}
+        <bdi>
+          {(state.audio_done_s / 3600).toFixed(1)}/{(state.audio_total_s / 3600).toFixed(1)}
+        </bdi>{' '}
+        שעות שמע
+        {state.lessons_failed > 0 && <span className="kt-error"> · {state.lessons_failed} נכשלו</span>}
+        {running && state.remaining_s != null && <> · נותרו כ־{duration(state.remaining_s)}</>}
+      </p>
+      <Bar done={state.audio_done_s} total={state.audio_total_s} />
+      {running && current && (
+        <>
+          <p className="kt-meta" style={{ marginTop: 'var(--kt-space-3)' }}>
+            עכשיו: <Link to={`/pipeline/lessons/${current.lesson_id}`}>שיעור {current.lesson_id}</Link> (
+            {duration(current.duration_s)} שמע), כבר{' '}
+            <span className="kt-time">{formatTime(Date.now() - new Date(current.started_at).getTime())}</span> · שלב{' '}
+            {Math.min(current.steps_done + 1, current.steps_total)} מתוך {current.steps_total}
+            {current.step && (
+              <>
+                {' '}
+                · <bdi>{current.step}</bdi>
+              </>
+            )}
+          </p>
+          {current.step && <Bar done={current.step_done} total={current.step_total} />}
+        </>
       )}
       {state.recent.length > 0 && (
         <details style={{ marginTop: 'var(--kt-space-3)' }}>
           <summary className="kt-meta">אחרונים</summary>
           <div className="kt-table">
-            {state.recent.map((r) => (
-              <div key={`${r.lesson_id}-${r.elapsed_s}`} className="kt-trow">
-                <span className="kt-tcell kt-tcell--narrow">
-                  <Link to={`/pipeline/lessons/${r.lesson_id}`} className="kt-time">
-                    {r.lesson_id}
-                  </Link>
-                </span>
-                <span className={`kt-tcell kt-tcell--wide${r.ok ? '' : ' kt-error'}`} dir="ltr" style={{ textAlign: 'right' }}>
-                  {r.note ?? ''}
-                </span>
-                <span className="kt-tcell kt-tcell--narrow kt-time">
-                  {minutes(r.duration_s)} / {Math.round(r.elapsed_s)} שנ׳
-                </span>
-              </div>
+            {state.recent.map((lesson) => (
+              <Finished key={lesson.lesson_id} lesson={lesson} />
             ))}
           </div>
         </details>
@@ -110,15 +97,36 @@ export function RunStatusCard() {
   )
 }
 
+function Finished({ lesson }: { lesson: FinishedLesson }) {
+  return (
+    <div className="kt-trow">
+      <span className="kt-tcell kt-tcell--narrow">
+        <Link to={`/pipeline/lessons/${lesson.lesson_id}`} className="kt-time">
+          {lesson.lesson_id}
+        </Link>
+      </span>
+      <span
+        className={`kt-tcell kt-tcell--wide${lesson.ok ? '' : ' kt-error'}`}
+        dir="ltr"
+        style={{ textAlign: 'right' }}
+      >
+        {lesson.note}
+      </span>
+      <span className="kt-tcell kt-tcell--narrow">
+        {duration(lesson.duration_s)} / {Math.round(lesson.elapsed_s)} שנ׳
+      </span>
+    </div>
+  )
+}
+
 /** A line in the header while a run is going, from any page. */
 export function RunIndicator() {
   const { data: run } = useRun()
   if (run?.status !== 'running' || !run.state) return null
-  const pass = run.state.passes[run.state.passes.length - 1]
   return (
-    <Link to="/pipeline/manifests/pilot" className="kt-status kt-status--running" style={{ marginInlineEnd: 'var(--kt-space-4)' }}>
+    <Link to="/" className="kt-status kt-status--running" style={{ marginInlineEnd: 'var(--kt-space-4)' }}>
       <span className="kt-status__glyph" />
-      {pass ? `${passName(pass.label)} ${pass.lessons_done + pass.lessons_failed}/${pass.lessons_total}` : 'מתחילה'}
+      מתמלל {finished(run.state)}/{run.state.lessons_total}
     </Link>
   )
 }

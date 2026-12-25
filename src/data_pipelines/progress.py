@@ -1,9 +1,10 @@
-"""Shared rich.progress configuration for the discover pipeline's stages."""
+"""Shared rich.progress configuration for the pipelines' stages."""
 
 from rich.progress import (
     BarColumn,
     MofNCompleteColumn,
     Progress,
+    ProgressColumn,
     SpinnerColumn,
     TextColumn,
     TimeElapsedColumn,
@@ -23,11 +24,13 @@ def label(text: str) -> str:
     return text.ljust(DESCRIPTION_WIDTH)
 
 
-def make_progress() -> Progress:
+def make_progress(*more: ProgressColumn) -> Progress:
+    """`more`: columns after the usual ones."""
     return Progress(
         SpinnerColumn(),
         TextColumn("[progress.description]{task.description}"),
         BarColumn(),
         MofNCompleteColumn(),
         TimeElapsedColumn(),
+        *more,
     )

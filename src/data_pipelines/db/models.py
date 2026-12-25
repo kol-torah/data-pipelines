@@ -17,10 +17,6 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from data_pipelines.db.base import Base, TextEnum
 
-# Defined with the transcript it describes, so processing code needn't import the
-# database layer.
-from data_pipelines.processing.transcript import CheckStatus
-
 
 class Speaker(Base):
     """documents/database-schema.md §3.1. Was `rabbis` — renamed because the sources
@@ -245,21 +241,6 @@ class AudioFile(Base):
     lesson: Mapped["Lesson"] = relationship(back_populates="audio_file")
 
 
-class LessonDuplicate(Base):
-    """documents/database-schema.md §3.5."""
-
-    __tablename__ = "lesson_duplicates"
-
-    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"), primary_key=True)
-    duplicate_of_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"))
-    method: Mapped[str]
-    score: Mapped[float | None]
-    decided_at: Mapped[datetime] = mapped_column(server_default=func.now())
-
-    lesson: Mapped["Lesson"] = relationship(foreign_keys=[lesson_id])
-    duplicate_of: Mapped["Lesson"] = relationship(foreign_keys=[duplicate_of_id])
-
-
 class UnavailabilityReason(StrEnum):
     """Why a lesson can no longer be pointed to at its source. The `reason` column's
     check constraint is built from this, so the two can't disagree."""
@@ -300,7 +281,7 @@ def _in_enum(column: str, enum: type[StrEnum]) -> str:
     return f"{column} IN (" + ", ".join(f"'{member.value}'" for member in enum) + ")"
 
 
-# ============ Audio stages (m1-transcripts-plan.md §3) ============
+# ============ Audio stages (documents/database-schema.md §3.8) ============
 
 
 class HoldReason(StrEnum):
@@ -323,7 +304,7 @@ class HoldSource(StrEnum):
 
 
 class LessonHold(Base):
-    """m1-transcripts-plan.md §3–§4. An open hold (resolved_at null) keeps a lesson out
+    """An open hold (resolved_at null) keeps a lesson out
     of the audio stages, and later out of everything public.
 
     A hold a person decides is fine is resolved, never deleted: eligibility looks at
@@ -360,7 +341,6 @@ class LessonHold(Base):
 class Stage(StrEnum):
     DIARIZE = "diarize"
     TRANSCRIBE = "transcribe"
-    POSTPROCESS = "postprocess"
 
 
 class StageRunStatus(StrEnum):
@@ -369,7 +349,7 @@ class StageRunStatus(StrEnum):
 
 
 class StageRun(Base):
-    """m1-transcripts-plan.md §3: one attempt of one stage on one lesson, successful or
+    """One attempt of one stage on one lesson, successful or
     not. Written when the attempt ends; an attempt killed midway leaves no row and is
     simply attempted again. M2 adds the LLM stages to the same table."""
 
@@ -402,9 +382,9 @@ class StageRun(Base):
 
 
 class Diarization(Base):
-    """m1-transcripts-plan.md §3, §5.2. Never updated except to move is_active; at most
-    one active row per lesson. Stale, and treated as missing, once audio_hash no longer
-    matches audio_files.content_hash."""
+    """Who speaks when. Never updated except to move is_active; at most one active row per
+    lesson. Stale, and treated as missing, once audio_hash no longer matches
+    audio_files.content_hash."""
 
     __tablename__ = "diarizations"
     __table_args__ = (
@@ -420,131 +400,29 @@ class Diarization(Base):
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"), index=True)
     stage_run_id: Mapped[int] = mapped_column(ForeignKey("stage_runs.id"), unique=True)
     audio_hash: Mapped[str]
-    model_id: Mapped[str]
-    # dict[str, Any]: DiarizationParams dumped whole, opaque at the database layer.
-    params: Mapped[dict[str, Any]] = mapped_column(JSONB)
-    # dict[str, Any]: DiarizationOutput dumped whole (processing/diarization.py).
+    # dict[str, Any]: DiarizationOutput dumped whole (processing/diarization_result.py),
+    # with the model and its parameters.
     result: Mapped[dict[str, Any]] = mapped_column(JSONB)
     is_active: Mapped[bool] = mapped_column(Boolean)
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
-
-    lesson: Mapped["Lesson"] = relationship()
-    stage_run: Mapped["StageRun"] = relationship()
 
 
 class Transcription(Base):
-    """m1-transcripts-plan.md §5.6: what a model said, as it came. Never updated. Effort 1
-    is a whole lesson; a higher effort is the sections post-processing asked for, and
-    points to the effort 1 row it adds to. Which row is current follows from audio_hash
-    and the active diarization, so there is no is_active."""
+    """What one model said about one lesson, as it came. Never updated. The current one of
+    a configuration is the latest made from the active diarization of the current file, so
+    there is no is_active."""
 
     __tablename__ = "transcriptions"
-    __table_args__ = (
-        CheckConstraint("(effort = 1) = (whole_id IS NULL)", name="whole_id"),
-        Index("ix_transcriptions_lesson_id_config_name", "lesson_id", "config_name"),
-    )
+    __table_args__ = (Index("ix_transcriptions_lesson_id_config_name", "lesson_id", "config_name"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"))
     stage_run_id: Mapped[int] = mapped_column(ForeignKey("stage_runs.id"), unique=True)
     diarization_id: Mapped[int] = mapped_column(ForeignKey("diarizations.id"), index=True)
-    whole_id: Mapped[int | None] = mapped_column(ForeignKey("transcriptions.id"), index=True)
     audio_hash: Mapped[str]
+    # A name in [audio.transcription_configs].
     config_name: Mapped[str]
-    model_id: Mapped[str]
-    # dict[str, Any]: TranscriptionConfig dumped whole, opaque at the database layer.
-    params: Mapped[dict[str, Any]] = mapped_column(JSONB)
-    effort: Mapped[int]
-    # dict[str, Any]: RawTranscription dumped whole (processing/transcript.py).
+    # dict[str, Any]: RawTranscription dumped whole (processing/transcript.py), with the
+    # configuration as it was.
     result: Mapped[dict[str, Any]] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
-
-
-class TranscriptReference(Base):
-    """What was really said in a passage, written or picked by a person: what any
-    transcription, of any model, is scored against (processing/reference_score.py). It
-    belongs to the audio and refers to no transcription, so it outlives them all."""
-
-    __tablename__ = "transcript_references"
-    __table_args__ = (CheckConstraint("start_ms <= end_ms", name="span"),)
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"), index=True)
-    audio_hash: Mapped[str]
-    # Approximate: a model gives times to segments, not to words.
-    start_ms: Mapped[int]
-    end_ms: Mapped[int]
-    # The words beside the passage, to find it by.
-    before: Mapped[str]
-    after: Mapped[str]
-    # Empty: nothing was said there. Null: a person listened and couldn't tell.
-    text: Mapped[str | None]
-    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
-    updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), onupdate=func.now())
-
-
-class EffortRequest(Base):
-    """m1-transcripts-plan.md §5.6: a stretch of a lesson to do again with more effort.
-    For any stage that has efforts, so `kind` and `reason` are the stage's own words.
-    Open while done_run_id is null; post-processing replaces the open ones."""
-
-    __tablename__ = "effort_requests"
-    __table_args__ = (
-        CheckConstraint("effort > 1", name="effort"),
-        CheckConstraint(_in_enum("stage", Stage), name="stage"),
-        Index("uq_effort_requests_section", "base_run_id", "effort", "kind", "start_ms", "end_ms", unique=True),
-    )
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"), index=True)
-    stage: Mapped[Stage] = mapped_column(TextEnum(Stage))
-    # The run whose output is to be improved: for transcription, the effort 1 run.
-    base_run_id: Mapped[int] = mapped_column(ForeignKey("stage_runs.id"))
-    effort: Mapped[int]
-    kind: Mapped[str]
-    reason: Mapped[str]
-    start_ms: Mapped[int]
-    end_ms: Mapped[int]
-    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
-    done_run_id: Mapped[int | None] = mapped_column(ForeignKey("stage_runs.id"), index=True)
-
-
-class Transcript(Base):
-    """m1-transcripts-plan.md §3, §5.6: what post-processing made of the transcriptions,
-    and what everything later reads. Same rules as Diarization. A run with
-    `--no-activate` inserts an inactive row, which is how configurations are compared
-    without touching the active transcript."""
-
-    __tablename__ = "transcripts"
-    __table_args__ = (
-        CheckConstraint(_in_enum("check_status", CheckStatus), name="check_status"),
-        Index(
-            "uq_transcripts_active_lesson_id",
-            "lesson_id",
-            unique=True,
-            postgresql_where=text("is_active"),
-        ),
-        Index("ix_transcripts_lesson_id_config_name", "lesson_id", "config_name"),
-    )
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"))
-    stage_run_id: Mapped[int] = mapped_column(ForeignKey("stage_runs.id"), unique=True)
-    diarization_id: Mapped[int] = mapped_column(ForeignKey("diarizations.id"), index=True)
-    # The effort 1 transcription it was made from; null for transcripts from before
-    # post-processing was a step of its own.
-    transcription_id: Mapped[int | None] = mapped_column(ForeignKey("transcriptions.id"), index=True)
-    audio_hash: Mapped[str]
-    config_name: Mapped[str]
-    model_id: Mapped[str]
-    # dict[str, Any]: TranscriptionConfig dumped whole, opaque at the database layer.
-    params: Mapped[dict[str, Any]] = mapped_column(JSONB)
-    # dict[str, Any]: WindowedTranscript dumped whole (processing/transcript.py).
-    result: Mapped[dict[str, Any]] = mapped_column(JSONB)
-    check_status: Mapped[CheckStatus] = mapped_column(TextEnum(CheckStatus))
-    is_active: Mapped[bool] = mapped_column(Boolean)
-    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
-
-    lesson: Mapped["Lesson"] = relationship()
-    stage_run: Mapped["StageRun"] = relationship()
-    diarization: Mapped["Diarization"] = relationship()

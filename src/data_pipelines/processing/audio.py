@@ -1,4 +1,4 @@
-"""Decode a stored audio file once, for every audio stage (m1-transcripts-plan.md §5.1).
+"""Decode a stored audio file once, for every audio stage (documents/pipelines/audio.md).
 
 Every time in the audio stages is milliseconds on this decode: 16 kHz mono, its length
 counted in samples. `audio_files.duration_s` is a container probe and is not used for

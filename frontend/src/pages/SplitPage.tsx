@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ensureCached } from '../api/lab'
+import { audioUrl } from '../api/lessonAudio'
 import { getDivisions, listDivided, saveMarks } from '../api/splitting'
 import type { Division, Item, LessonDivisions, LessonMarks, Line, Verdict } from '../api/splitting'
 import { AudioPlayer } from '../components/AudioPlayer'
 import { DivisionStrips } from '../components/DivisionStrips'
+import { LineText } from '../components/LineText'
+import { NotCached } from '../components/NotCached'
 import { TimedList } from '../components/TimedList'
 import { PlaybackProvider, usePlayback } from '../contexts/PlaybackContext'
 import { VERDICT_LABELS, itemNotes } from '../lib/divisionLabels'
@@ -18,7 +20,6 @@ import { isTyping } from '../lib/keyboard'
 export function SplitPage() {
   const { lessonId } = useParams()
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
   const lessons = useQuery({ queryKey: ['splitting'], queryFn: listDivided })
   const id = lessonId === undefined ? lessons.data?.[0]?.lesson_id : Number(lessonId)
   const view = useQuery({
@@ -26,12 +27,7 @@ export function SplitPage() {
     queryFn: () => getDivisions(id as number),
     enabled: id !== undefined,
   })
-  const cache = useMutation({
-    mutationFn: () => ensureCached(id as number),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['splitting', id] }),
-  })
-
-  const error = lessons.error ?? view.error ?? cache.error
+  const error = lessons.error ?? view.error
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--kt-space-5)' }}>
       <div className="kt-card">
@@ -52,16 +48,11 @@ export function SplitPage() {
           </div>
         )}
         {view.data && !view.data.audio_cached && (
-          <p className="kt-meta">
-            הקובץ אינו במטמון המקומי.{' '}
-            <button type="button" className="kt-btn" disabled={cache.isPending} onClick={() => cache.mutate()}>
-              {cache.isPending ? 'מוריד...' : 'הורד מהדלי'}
-            </button>
-          </p>
+          <NotCached lessonId={view.data.lesson_id} queryKey={['splitting', id]} />
         )}
       </div>
       {view.data && (
-        <PlaybackProvider key={view.data.lesson_id} src={`/api/lab/lessons/${view.data.lesson_id}/audio`}>
+        <PlaybackProvider key={view.data.lesson_id} src={audioUrl(view.data.lesson_id)}>
           <Lesson view={view.data} />
         </PlaybackProvider>
       )}
@@ -388,18 +379,14 @@ function TranscriptLine({
 }) {
   return (
     <>
-      <div className="kt-row-time kt-time">{formatTime(line.start_ms)}</div>
-      <div className="kt-row-summary" style={{ flex: 1 }}>
-        {starts.map((item) => (
+      <LineText
+        line={line}
+        above={starts.map((item) => (
           <div key={`${item.kind}-${item.title}`} className={`kt-item-start kt-item--${item.kind}`}>
             {item.title || itemNotes(item)[0]}
           </div>
         ))}
-        {line.speaker && <span className="kt-meta">{line.speaker} </span>}
-        {line.text}
-        {line.from_second && <span className="kt-meta"> (רק בתמלול השני)</span>}
-        {line.other !== null && <div className="kt-other-wording">{line.other || '—'}</div>}
-      </div>
+      />
       <button
         type="button"
         className={`kt-pill kt-missing${isMissing ? ' is-current' : ''}`}

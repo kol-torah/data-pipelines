@@ -25,13 +25,6 @@ export interface PlaybackContextValue {
   /** Kept for the next lesson too. */
   speed: number
   setSpeed: (speed: number) => void
-  /** Where the columns are looking, when nobody is playing — see TimedList's
-   *  scroll sync (run-comparison-plan.md §4.2). Null until something publishes one. */
-  anchorMs: number | null
-  /** Which column published `anchorMs`. A column ignores its own anchors, which is
-   *  what stops two synced columns from chasing each other. */
-  anchorSource: string | null
-  setAnchor: (ms: number, source: string) => void
   play: () => void
   pause: () => void
   seek: (ms: number) => void
@@ -48,7 +41,6 @@ export function PlaybackProvider({ src, children }: { src: string; children: Rea
   const [isPlaying, setIsPlaying] = useState(false)
   const [speed, setSpeedState] = useState(savedSpeed)
   const [status, setStatus] = useState<AudioStatus>('preparing')
-  const [anchor, setAnchorState] = useState<{ ms: number; source: string } | null>(null)
 
   useEffect(() => {
     const audio = audioRef.current
@@ -106,9 +98,6 @@ export function PlaybackProvider({ src, children }: { src: string; children: Rea
     isPlaying,
     speed,
     setSpeed,
-    anchorMs: anchor?.ms ?? null,
-    anchorSource: anchor?.source ?? null,
-    setAnchor: (ms, source) => setAnchorState({ ms, source }),
     play: () => void audioRef.current?.play(),
     pause: () => audioRef.current?.pause(),
     seek,

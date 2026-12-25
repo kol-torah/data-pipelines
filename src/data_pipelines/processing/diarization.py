@@ -1,4 +1,4 @@
-"""Speaker diarization with ivrit.ai's pyannote fine-tune (m1-transcripts-plan.md §5.2).
+"""Speaker diarization with ivrit.ai's pyannote fine-tune (documents/pipelines/audio.md).
 
 Loading is separate from running, so a pass loads the model once and diarizes many
 lessons. Written fresh from what the old lab's diarize job learned:
@@ -16,6 +16,7 @@ lessons. Written fresh from what the old lab's diarize job learned:
 
 import time
 import warnings
+from collections.abc import Callable
 
 import numpy as np
 import torch
@@ -45,9 +46,22 @@ class Diarizer:
         pipeline.to(self.device)
         self._pipeline = pipeline
 
-    def run(self, audio: DecodedAudio) -> DiarizationOutput:
+    def run(
+        self, audio: DecodedAudio, on_progress: Callable[[str, int, int], None] = lambda part, done, total: None
+    ) -> DiarizationOutput:
+        """`on_progress` gets the part of the work ("segmentation", then "embeddings"), and
+        how much of it is done, of how much."""
+
+        # pyannote's own way to follow its progress. It also calls it when a part ends,
+        # with no numbers.
+        def hook(
+            part: str, artifact: object, file: object = None, total: int | None = None, completed: int | None = None
+        ) -> None:
+            if total is not None and completed is not None:
+                on_progress(part, completed, total)
+
         start = time.monotonic()
-        output = self._pipeline({"waveform": audio.waveform, "sample_rate": SAMPLE_RATE})
+        output = self._pipeline({"waveform": audio.waveform, "sample_rate": SAMPLE_RATE}, hook=hook)
         elapsed_s = time.monotonic() - start
 
         # pyannote.audio 4.x returns a DiarizeOutput: the Annotation with overlapping

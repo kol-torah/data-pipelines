@@ -1,15 +1,13 @@
-"""Windowed transcription (m1-transcripts-plan.md §5.3, §5.6): the model part.
+"""Windowed transcription (documents/pipelines/audio.md): the model part.
 
-`Transcriber` loads one named configuration once and transcribes many clips in batches.
-`transcribe_whole` does a lesson, `transcribe_sections` the parts of one that need more
-effort. Both return everything the model said; what to make of it is postprocess.py's,
-which needs no model.
+`Transcriber` loads one named configuration once and transcribes many clips in batches;
+`transcribe_lesson` does a lesson with it, and returns everything the model said.
 """
 
 import copy
 import hashlib
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Iterator, Sequence
 from typing import Any
 
 import numpy as np
@@ -23,11 +21,11 @@ from data_pipelines.processing.transcript import RawSection, RawSegment, RawTran
 from data_pipelines.processing.transcript_checks import CheckThresholds, choose_clip_points
 from data_pipelines.processing.transcription_config import TranscriptionConfig
 from data_pipelines.processing.turns import DiarizationTurn
-from data_pipelines.processing.windows import Window, make_windows
+from data_pipelines.processing.windows import make_windows
 
 
 class Transcriber:
-    def __init__(self, config: TranscriptionConfig) -> None:
+    def __init__(self, config: TranscriptionConfig, hf_token: str) -> None:
         # The pipeline warns on every call that it was given a generation config next to
         # its own suppress-token defaults; nothing to act on.
         transformers.logging.set_verbosity_error()
@@ -36,6 +34,7 @@ class Transcriber:
         self._asr = hf_pipeline(
             "automatic-speech-recognition",
             model=config.model_id,
+            token=hf_token,
             dtype=torch.float16 if self.device.startswith("cuda") else torch.float32,
             device=self.device,
         )
@@ -59,22 +58,19 @@ class Transcriber:
                 config.initial_prompt, return_tensors="pt"
             ).to(self.device)
 
-    def transcribe(self, clips: list[np.ndarray]) -> list[list[RawSegment]]:
-        """Each clip (16 kHz mono, at most 30 s) → its segments, times relative to it."""
-        if not clips:
-            return []
-        # A list of inputs is batched by the pipeline (batch_size); its __call__ stub only
-        # declares the single-input form.
+    def transcribe(self, clips: Sequence[np.ndarray]) -> Iterator[list[RawSegment]]:
+        """Each clip (16 kHz mono, at most 30 s) → its segments, times relative to it, a
+        batch at a time."""
+        # Given a generator, the pipeline batches it the same as a list and returns each
+        # result when its batch is done. Its __call__ stub only declares the single-input form.
         outputs = self._asr(
-            [{"raw": c, "sampling_rate": SAMPLE_RATE} for c in clips],  # type: ignore[arg-type]
+            ({"raw": c, "sampling_rate": SAMPLE_RATE} for c in clips),  # type: ignore[arg-type]
             batch_size=self.config.batch_size,
             return_timestamps=True,
             generate_kwargs=self._generate_kwargs,
         )
-        # With a list of inputs and return_timestamps, the pipeline returns one dict per
-        # input with its "chunks"; its return type is a union over pipeline kinds.
-        return [
-            [
+        for output in outputs:  # type: ignore[union-attr]
+            yield [
                 RawSegment(
                     start_ms=None if chunk["timestamp"][0] is None else round(chunk["timestamp"][0] * 1000),
                     end_ms=None if chunk["timestamp"][1] is None else round(chunk["timestamp"][1] * 1000),
@@ -82,8 +78,6 @@ class Transcriber:
                 )
                 for chunk in output["chunks"]  # type: ignore[index]
             ]
-            for output in outputs  # type: ignore[union-attr]
-        ]
 
 
 def clip_seed(lesson_id: int, audio_hash: str) -> int:
@@ -91,7 +85,7 @@ def clip_seed(lesson_id: int, audio_hash: str) -> int:
     return int.from_bytes(hashlib.sha256(f"{lesson_id}:{audio_hash}".encode()).digest()[:8], "big")
 
 
-def transcribe_whole(
+def transcribe_lesson(
     audio: DecodedAudio,
     turns: list[DiarizationTurn],
     *,
@@ -99,9 +93,11 @@ def transcribe_whole(
     transcriber: Transcriber,
     thresholds: CheckThresholds,
     seed: int,
+    on_progress: Callable[[int, int], None] = lambda done, total: None,
 ) -> RawTranscription:
-    """Effort 1: windows from the diarization, every window transcribed, and the clips
-    the timing is checked with."""
+    """Windows from the diarization, every window transcribed, and the clips the timing is
+    checked with. `on_progress` gets how many sections are done, of how many."""
+    started = time.monotonic()
     windows = make_windows(turns, frame_energies(audio), audio.duration_ms, transcriber.config.windowing)
     sections = [Section(kind=SectionKind.WINDOW, start_ms=w.start_ms, end_ms=w.end_ms) for w in windows]
     # Apart from the windows, so a clip is never batched with the window it checks.
@@ -109,37 +105,19 @@ def transcribe_whole(
         Section(kind=SectionKind.CLIP, start_ms=at, end_ms=at + thresholds.clip_ms)
         for at in choose_clip_points(windows, audio.duration_ms, seed, thresholds)
     ]
-    return _transcribe(audio, [sections, clips], windows, config_name=config_name, transcriber=transcriber, effort=1)
-
-
-def transcribe_sections(
-    audio: DecodedAudio, sections: Sequence[Section], *, config_name: str, transcriber: Transcriber, effort: int
-) -> RawTranscription:
-    """Effort 2 and up: only the sections post-processing asked for."""
-    return _transcribe(audio, [sections], [], config_name=config_name, transcriber=transcriber, effort=effort)
-
-
-def _transcribe(
-    audio: DecodedAudio,
-    groups: Sequence[Sequence[Section]],
-    windows: list[Window],
-    *,
-    config_name: str,
-    transcriber: Transcriber,
-    effort: int,
-) -> RawTranscription:
-    started = time.monotonic()
-    heard = [
-        RawSection(kind=section.kind, start_ms=section.start_ms, end_ms=section.end_ms, segments=segments)
-        for group in groups
-        for section, segments in zip(
-            group, transcriber.transcribe([clip(audio, s.start_ms, s.end_ms) for s in group]), strict=True
-        )
-    ]
+    total = len(sections) + len(clips)
+    on_progress(0, total)
+    heard: list[RawSection] = []
+    for group in (sections, clips):
+        if not group:
+            continue
+        said = transcriber.transcribe([clip(audio, s.start_ms, s.end_ms) for s in group])
+        for section, segments in zip(group, said, strict=True):
+            heard.append(RawSection(**section.model_dump(), segments=segments))
+            on_progress(len(heard), total)
     return RawTranscription(
         config_name=config_name,
         config=transcriber.config,
-        effort=effort,
         windows=windows,
         sections=heard,
         decoded_duration_ms=audio.duration_ms,

@@ -96,7 +96,9 @@ export function SeriesDetailPage() {
             </div>
             {lessons.map((lesson) => (
               <div className="kt-trow" key={lesson.id}>
-                <span className="kt-tcell">{lesson.title_he}</span>
+                <span className="kt-tcell">
+                  <Link to={`/pipeline/lessons/${lesson.id}`}>{lesson.title_he}</Link>
+                </span>
                 <span className="kt-tcell">
                   <SourceLink url={lesson.url} />
                 </span>

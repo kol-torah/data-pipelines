@@ -1,5 +1,4 @@
-"""Git SHA and dirty flag for every lab_jobs row (design.md invariant 4,
-documents/plans/implemented/admin-lab-plan.md §4.3)."""
+"""Git SHA and dirty flag for every stage run (design.md §10, invariant 4)."""
 
 import subprocess
 

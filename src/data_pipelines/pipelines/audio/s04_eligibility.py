@@ -1,6 +1,6 @@
-"""Stage 4: which lessons the audio stages may process (m1-transcripts-plan.md §4).
+"""Stage 4: which lessons the audio stages may process (documents/pipelines/audio.md).
 
-Selected: lessons of the `[audio] series` with stored audio and no
+Selected: lessons of the chosen series (by default `[audio] series`) with stored audio and no
 `lesson_unavailability` row. Of those, lessons with an open hold are not eligible.
 Deterministic and fast; run at the start of every audio run, and runnable alone:
 
@@ -22,6 +22,7 @@ hold whose cause has gone is reported as stale, for a person to resolve.
 
 import argparse
 from collections import Counter, defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from sqlalchemy import create_engine, exists, select
@@ -78,15 +79,17 @@ class _Stored:
     available: bool
 
 
-def run_eligibility(session: Session, audio: AudioSettings) -> EligibilityReport:
+def run_eligibility(session: Session, audio: AudioSettings, series: Sequence[str] | None = None) -> EligibilityReport:
+    """`series`: slugs; None for `[audio] series`."""
+    series = audio.series if series is None else series
     report = EligibilityReport()
-    known = set(session.scalars(select(Series.slug).where(Series.slug.in_(audio.series))))
-    report.unknown_series = [slug for slug in audio.series if slug not in known]
+    known = set(session.scalars(select(Series.slug).where(Series.slug.in_(series))))
+    report.unknown_series = [slug for slug in series if slug not in known]
 
     stored = _stored_lessons(session)
-    in_series = {s.lesson_id: s for s in stored if s.series_slug in audio.series and s.available}
+    in_series = {s.lesson_id: s for s in stored if s.series_slug in series and s.available}
     report.selected = sorted(in_series)
-    report.missing_audio = _missing_audio(session, audio)
+    report.missing_audio = _missing_audio(session, series)
 
     wanted = [
         w
@@ -143,13 +146,13 @@ def _stored_lessons(session: Session) -> list[_Stored]:
     return [_Stored(*row) for row in rows]
 
 
-def _missing_audio(session: Session, audio: AudioSettings) -> list[int]:
+def _missing_audio(session: Session, series: Sequence[str]) -> list[int]:
     return sorted(
         session.scalars(
             select(Lesson.id)
             .join(Series, Series.id == Lesson.series_id)
             .where(
-                Series.slug.in_(audio.series),
+                Series.slug.in_(series),
                 ~exists().where(AudioFile.lesson_id == Lesson.id),
                 ~exists().where(LessonUnavailability.lesson_id == Lesson.id),
             )
@@ -210,7 +213,7 @@ def _short(session: Session, lessons: list[_Stored], audio: AudioSettings) -> li
 
 def print_report(report: EligibilityReport) -> None:
     for slug in report.unknown_series:
-        print(f"WARNING: [audio] series {slug!r} is not in the catalogue")
+        print(f"WARNING: series {slug!r} is not in the catalogue")
     print(
         f"eligibility: {pluralize(len(report.selected), 'lesson')} selected, "
         f"{len(report.eligible)} eligible, {len(report.selected) - len(report.eligible)} held"

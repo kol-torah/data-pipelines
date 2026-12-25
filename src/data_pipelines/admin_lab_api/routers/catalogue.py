@@ -1,4 +1,4 @@
-"""Speaker/series/lesson catalogue admin — port of admin_app.py (admin-lab-plan.md §3.2)."""
+"""Speaker/series/lesson catalogue admin (documents/admin-lab.md)."""
 
 from typing import Annotated
 
@@ -352,7 +352,7 @@ def preview_reset_series(series_id: int, db: DbSession) -> ResetPreview:
     transcribed = lessons_with_artifacts(db, series_id)
     if transcribed:
         warning += (
-            f" This also deletes the diarizations and transcripts of "
+            f" This also deletes the diarizations and transcriptions of "
             f"{pluralize(transcribed, 'lesson')}, which cost GPU-hours to make again."
         )
     return ResetPreview(lesson_count=lesson_count, transcribed_lesson_count=transcribed, warning=warning)
@@ -360,7 +360,7 @@ def preview_reset_series(series_id: int, db: DbSession) -> ResetPreview:
 
 @router.post("/series/{series_id}/reset")
 def reset_series(series_id: int, db: DbSession, force: bool = False) -> ResetResult:
-    """Refused with 409 if any lesson has a diarization or a transcript, unless `force`,
+    """Refused with 409 if any lesson has a diarization or a transcription, unless `force`,
     which deletes those too."""
     series = _get_series_or_404(series_id, db)
     try:

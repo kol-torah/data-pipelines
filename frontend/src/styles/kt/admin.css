@@ -67,84 +67,21 @@
 }
 .kt-error { color: var(--kt-rubric); font-size: var(--kt-size-small); }
 
-/* ============ Speaker chips (run-comparison-plan.md §4.4) ============ */
-/* One channel per meaning, because a row can carry four states at once — playing,
-   host-spoken, holding changed words, holding the *current* change:
-     row inline-start edge -> playback only (.kt-row[aria-current], base.css)
-     the chip              -> speaker
-     word background       -> diff / search marks
-   This replaces the earlier speaker accent bar (merge-and-search-plan.md §3.2),
-   which sat in exactly the same three pixels as the playing row's edge bar. The
-   chip already names the speaker at every speaker change, so colouring it loses
-   nothing. --kt-rubric stays licensed for `failed` alone.
-   The raw pyannote label lives in the chip's title attribute (hover). */
-.kt-chip--speaker { margin-inline-end: var(--kt-space-2); cursor: help; }
-.kt-chip--host { color: var(--kt-green); }
-.kt-chip--other { color: var(--kt-gold-ink); border-color: var(--kt-gold); background: var(--kt-gold-soft); }
-.kt-chip--reference {
-  margin-inline-start: var(--kt-space-2); font-size: var(--kt-size-small);
-  color: var(--kt-gold-ink); border-color: var(--kt-gold);
-}
-
-/* ============ Transcript search (merge-and-search-plan.md §4.3) ============ */
-.kt-search {
-  display: flex; align-items: center; gap: var(--kt-space-2);
-  margin-bottom: var(--kt-space-3);
-}
-.kt-search input {
-  flex: 1 1 auto; min-width: 0;
-  border: 1px solid var(--kt-border); border-radius: var(--kt-radius-md);
-  padding: var(--kt-space-2) var(--kt-space-3); background: var(--kt-surface); color: var(--kt-text);
-}
-.kt-search input:focus { outline: 2px solid var(--kt-gold); outline-offset: 1px; }
-.kt-search .kt-btn { padding-inline: var(--kt-space-3); }
-.kt-search .kt-btn:disabled { opacity: 0.45; cursor: default; }
-.kt-search-count { flex: 0 0 auto; white-space: nowrap; }
-
-/* Search marks are an underline and diff marks are a wash, so a word that is both
-   — searched for *and* transcribed differently by this run — reads as both rather
-   than one hiding the other (MarkedText composes their classes). */
-.kt-hit { box-shadow: inset 0 -2px 0 var(--kt-gold); }
-.kt-hit--current { box-shadow: inset 0 -3px 0 var(--kt-gold-ink); font-weight: 600; }
-
-/* ============ Run comparison (run-comparison-plan.md §4) ============ */
-.kt-diff { background: var(--kt-gold-wash); border-radius: 2px; }
-.kt-diff--current { background: var(--kt-gold-avatar); font-weight: 600; }
-
-/* Columns scroll horizontally rather than squeezing: four transcripts on a narrow
+/* ============ Columns ============ */
+/* Columns scroll horizontally rather than squeezing: two texts on a narrow
    window are unreadable at any width the flexbox would pick. */
 .kt-columns {
   display: flex; gap: var(--kt-space-4); align-items: flex-start;
   overflow-x: auto; padding-bottom: var(--kt-space-2);
 }
-/* Narrow enough for four side by side on a laptop. Fewer columns share the whole width. */
 .kt-column { flex: 1 0 16rem; min-width: 16rem; }
 /* A page with columns takes the whole window, margins included. */
 .kt-page:has(.kt-columns) { max-width: none; }
 .kt-page:has(.kt-columns) .kt-main { padding-inline: var(--kt-space-4); }
 .kt-column h3 { display: flex; align-items: center; gap: var(--kt-space-2); }
 
-/* The places to jump to: a few rows, then it scrolls. */
-.kt-places {
-  display: flex; flex-wrap: wrap; gap: var(--kt-space-1);
-  max-height: 6.5rem; overflow-y: auto; margin-bottom: var(--kt-space-3);
-}
-.kt-places .kt-pill { font-size: var(--kt-size-small); }
-.kt-places .kt-pill.is-serious { border-color: var(--kt-gold-ink); font-weight: 600; }
-.kt-places .kt-pill.is-current { background: var(--kt-gold-avatar); font-weight: 600; }
-
-.kt-judge {
-  border-top: 1px solid var(--kt-border); padding-top: var(--kt-space-3); margin-bottom: var(--kt-space-3);
-}
-.kt-judge-options { display: flex; flex-direction: column; align-items: flex-start; gap: var(--kt-space-2); margin-block: var(--kt-space-3); }
 /* A model that loops writes a "word" hundreds of letters long. */
-.kt-judge, .kt-column { overflow-wrap: anywhere; }
-.kt-judge-options button { text-align: start; white-space: normal; max-width: 100%; max-height: 8rem; overflow-y: auto; }
-.kt-judge-runs { opacity: 0.7; }
-
-.kt-diff-summary { display: flex; flex-wrap: wrap; gap: var(--kt-space-4); }
-.kt-params-diff { margin-top: var(--kt-space-3); font-size: var(--kt-size-small); }
-.kt-params-diff ul { margin: var(--kt-space-1) 0 0; padding-inline-start: var(--kt-space-4); }
+.kt-column { overflow-wrap: anywhere; }
 
 /* ============ Nav ============ */
 .kt-admin-nav { display: flex; gap: var(--kt-space-4); }
@@ -156,30 +93,7 @@ dialog.kt-dialog { border: none; border-radius: var(--kt-radius-lg); padding: 0;
 dialog.kt-dialog::backdrop { background: rgb(0 0 0 / 0.35); }
 dialog.kt-dialog .kt-card { border-radius: var(--kt-radius-lg); display: flex; flex-direction: column; gap: var(--kt-space-4); }
 
-/* Hovering a row in one comparison column marks the same stretch of lesson in the
-   others (run-comparison-plan.md §4.2's sync, applied to the pointer rather than
-   the scrollbar). Same colour as base.css's own .kt-row:hover, so the hovered row
-   and its counterparts read as one thing. */
-.kt-row--peer { background: var(--kt-gold-soft); }
-.kt-column-params { margin-top: calc(-1 * var(--kt-space-2)); }
-
-/* ============ Audio pipeline review (PipelineLessonPage, ManifestPage) ============ */
-/* flagged: usable, with windows marked — a gold disc, between done's green disc and
-   failed's rubric square. */
-.kt-status--flagged .kt-status__glyph::before {
-  content: ""; width: 10px; height: 10px; border-radius: 50%;
-  background: var(--kt-gold);
-}
-.kt-status--flagged { color: var(--kt-gold-ink); font-weight: 600; }
-/* A segment in a window still marked after the retry. Stripes, because a solid
-   gold-wash is the playing row and gold-soft the hovered one; the row also carries
-   a chip naming the problem, so the mark doesn't depend on colour. */
-.kt-row--marked {
-  background: repeating-linear-gradient(-45deg, var(--kt-gold-soft) 0 6px, transparent 6px 12px);
-}
-.kt-note { font-size: var(--kt-size-small); color: var(--kt-text-subtle); margin-inline-start: var(--kt-space-2); }
-.kt-checks { display: flex; flex-wrap: wrap; gap: var(--kt-space-2); margin-top: var(--kt-space-2); }
-.kt-checks button { font-size: var(--kt-size-small); }
+/* ============ Audio runs (RunStatus) ============ */
 .kt-tcell--narrow { flex: 0 0 6rem; }
 .kt-tcell--wide { flex: 3; }
 

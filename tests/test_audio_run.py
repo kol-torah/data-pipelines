@@ -1,8 +1,7 @@
-"""The run loop end to end (pipelines/audio/run.py), with stand-in models: transcribe,
-post-process, transcribe what was asked for at each effort, until nothing is asked."""
+"""A run over lessons (pipelines/audio/run.py, s05_transcribe.py), with stand-in models."""
 
 import argparse
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -12,137 +11,140 @@ import torch
 from conftest import Catalogue
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
-from test_audio_state import ATTEMPT, job, output
+from test_audio_state import output
 
 from data_pipelines.config import AudioSettings
-from data_pipelines.db import EffortRequest, Lesson, StageRun, Transcript, Transcription
-from data_pipelines.pipelines.audio import run, s06_transcribe
-from data_pipelines.pipelines.audio.progress import RunTracker
-from data_pipelines.pipelines.audio.state import record_diarization
+from data_pipelines.db import Diarization, Lesson, StageRun, StageRunStatus, Transcription
+from data_pipelines.pipelines.audio import run, s05_transcribe
+from data_pipelines.pipelines.audio.progress import RunState, RunTracker
 from data_pipelines.processing.audio import SAMPLE_RATE, DecodedAudio
-from data_pipelines.processing.transcript import RawSegment, WindowedTranscript
-from data_pipelines.processing.transcript_checks import CheckThresholds
+from data_pipelines.processing.diarization_result import DiarizationOutput, DiarizationParams
+from data_pipelines.processing.transcript import RawSegment
 from data_pipelines.processing.transcription_config import TranscriptionConfig
-from data_pipelines.processing.turns import DiarizationTurn
 
-GOOD = "השואל שואל אם מותר להדליק נרות חנוכה אחרי השקיעה ביום שישי"
-CLIP_MS = CheckThresholds().clip_ms
+SENTENCE = "השואל שואל אם מותר להדליק נרות חנוכה אחרי השקיעה ביום שישי"
 Say = Callable[[], str]
 
 
-def loop() -> str:
-    return "אה, " * 30
-
-
 def good() -> str:
-    return GOOD
+    return SENTENCE
+
+
+def broken() -> str:
+    raise RuntimeError("out of memory")
 
 
 @pytest.fixture
-def pipeline(db: Session, catalogue: Catalogue, monkeypatch: pytest.MonkeyPatch) -> Callable[..., Lesson]:
-    """Runs the pipeline over one 20 s lesson. `models`: what each configuration, by
-    effort, says for any window or gap."""
-    lesson = catalogue.lesson(catalogue.series("s"))
-    turns = [DiarizationTurn(start_ms=0, end_ms=20_000, speaker="A")]
-    record_diarization(db, job(db, lesson), output().model_copy(update={"turns": turns}), ATTEMPT)
+def go(db: Session, monkeypatch: pytest.MonkeyPatch) -> Callable[..., RunState]:
+    """Runs the pipeline over 20 s lessons. `models`: what each configuration says for any
+    section. `diarizer` fails if told to."""
     audio = DecodedAudio(waveform=torch.full((1, 20 * SAMPLE_RATE), 0.1))
-    monkeypatch.setattr(s06_transcribe, "cached_audio", lambda job, root: Path("unused"))
-    monkeypatch.setattr(s06_transcribe, "decode", lambda path: audio)
+    monkeypatch.setattr(s05_transcribe, "cached_audio", lambda job, root: Path("unused"))
+    monkeypatch.setattr(s05_transcribe, "decode", lambda path: audio)
 
-    def go(models: dict[str, Say], **options: object) -> Lesson:
-        class StandIn:
+    def start(
+        lessons: list[Lesson], models: dict[str, Say], *, diarizer: Say = good, retry_failed: bool = False, limit: int | None = None
+    ) -> RunState:
+        class StandInDiarizer:
+            def __init__(self, params: DiarizationParams, hf_token: str) -> None:
+                self.params = params
+
+            def run(self, audio: DecodedAudio, on_progress: Callable[[str, int, int], None]) -> DiarizationOutput:
+                on_progress("segmentation", 1, 2)
+                diarizer()
+                return output()
+
+        class StandInTranscriber:
             device = "cpu"
 
-            def __init__(self, config: TranscriptionConfig) -> None:
+            def __init__(self, config: TranscriptionConfig, hf_token: str) -> None:
                 self.config = config
 
-            def transcribe(self, clips: list[np.ndarray]) -> list[list[RawSegment]]:
-                lengths = [round(len(c) * 1000 / SAMPLE_RATE) for c in clips]
-                # Too few words in a clip to prove anything: these tests aren't about timing.
-                return [
-                    [RawSegment(0, ms, "כן" if ms == CLIP_MS else models[self.config.model_id]())] for ms in lengths
-                ]
+            def transcribe(self, clips: list[np.ndarray]) -> Iterator[list[RawSegment]]:
+                for clip in clips:
+                    yield [RawSegment(0, round(len(clip) * 1000 / SAMPLE_RATE), models[self.config.model_id]())]
 
-        monkeypatch.setattr(s06_transcribe, "Transcriber", StandIn)
-        audio_settings = AudioSettings(
-            series=["s"],
-            diarization_model="d",
-            transcription_efforts=list(models),
-            transcription_configs={name: TranscriptionConfig(model_id=name, beam_size=1) for name in models},
-        )
+        monkeypatch.setattr(s05_transcribe, "Diarizer", StandInDiarizer)
+        monkeypatch.setattr(s05_transcribe, "Transcriber", StandInTranscriber)
         settings = SimpleNamespace(
-            audio=audio_settings,
+            audio=AudioSettings(
+                series=["s"],
+                diarization_model="d",
+                transcriptions=list(models),
+                transcription_configs={name: TranscriptionConfig(model_id=name, beam_size=1) for name in models},
+            ),
             local_cache_dir=Path("unused"),
             hf_token=SimpleNamespace(get_secret_value=lambda: "unused"),
         )
-        defaults: dict[str, object] = {
-            "lesson": [lesson.id], "manifest": None, "series": None, "limit": None, "stage": None, "effort": None,
-            "retry_failed": False, "force": False, "order": "newest", "config": None, "no_activate": False, "quiet": True,
-        }  # fmt: skip
-        args = argparse.Namespace(**(defaults | options))
-        efforts = audio_settings.efforts_for(next(iter(models)))
-        run._run(args, settings, efforts, db, RunTracker("test", path=None))  # type: ignore[arg-type]
-        return lesson
+        args = argparse.Namespace(
+            lesson=[x.id for x in lessons], series=None, all=False, limit=limit, order="newest", retry_failed=retry_failed
+        )
+        # record_failure rolls back; keep the catalogue.
+        db.commit()
+        tracker = RunTracker("test", path=None)
+        try:
+            run.run_lessons(run.select_work(args, settings, db), settings, db, tracker)  # type: ignore[arg-type]
+        finally:
+            state = tracker.state
+        return state
 
-    return go
-
-
-def efforts_used(db: Session) -> list[int]:
-    return list(db.scalars(select(Transcription.effort).order_by(Transcription.id)))
-
-
-def text(db: Session) -> str:
-    row = db.scalars(select(Transcript).where(Transcript.is_active)).one()
-    return " ".join(s.text for s in WindowedTranscript.model_validate(row.result).segments)
+    return start
 
 
-def test_a_good_lesson_never_meets_the_second_model(db: Session, pipeline: Callable[..., Lesson]) -> None:
-    pipeline({"a": good, "b": loop})
-    assert efforts_used(db) == [1]
-    assert text(db) == GOOD
+def said(db: Session) -> list[str]:
+    return list(db.scalars(select(Transcription.config_name).order_by(Transcription.id)))
 
 
-def test_the_loop_climbs_three_efforts_and_ends(db: Session, pipeline: Callable[..., Lesson]) -> None:
-    pipeline({"a": loop, "b": loop, "c": good})
-    assert efforts_used(db)[:3] == [1, 2, 3]
-    assert text(db) == GOOD
-    assert db.scalars(select(EffortRequest).where(EffortRequest.done_run_id.is_(None))).all() == []
+@pytest.fixture
+def lessons(catalogue: Catalogue) -> list[Lesson]:
+    series = catalogue.series("s")
+    return [catalogue.lesson(series) for _ in range(7)]
+
+
+def test_a_lesson_is_diarized_then_transcribed_by_each_model(db: Session, lessons: list[Lesson], go: Callable[..., RunState]) -> None:
+    state = go(lessons[:2], {"a": good, "b": good})
+    assert (state.lessons_done, state.lessons_failed, state.remaining_s) == (2, 0, 0)
+    # Lesson by lesson, not model by model.
+    assert said(db) == ["a", "b", "a", "b"]
+    assert state.recent[0].ok and state.recent[0].note.startswith("1 speakers")
 
     # Again: nothing to do, nothing written.
     runs = db.scalar(select(func.count()).select_from(StageRun))
-    pipeline({"a": loop, "b": loop, "c": good})
+    assert go(lessons[:2], {"a": good, "b": good}).lessons_total == 0
     assert db.scalar(select(func.count()).select_from(StageRun)) == runs
 
 
-def test_the_loop_ends_when_no_effort_helps(db: Session, pipeline: Callable[..., Lesson]) -> None:
-    pipeline({"a": loop, "b": loop, "c": loop})
-    assert db.scalars(select(Transcript.check_status)).all() == ["flagged"]
+def test_a_new_model_does_only_what_is_missing(db: Session, lessons: list[Lesson], go: Callable[..., RunState]) -> None:
+    go(lessons[:1], {"a": good})
+    go(lessons[:1], {"a": good, "b": good})
+    assert said(db) == ["a", "b"]
+    assert db.scalar(select(func.count()).select_from(Diarization)) == 1
 
 
-def test_an_erroring_effort_still_leaves_a_transcript(db: Session, pipeline: Callable[..., Lesson]) -> None:
-    def broken() -> str:
-        raise RuntimeError("out of memory")
-
-    # record_failure rolls back; keep the catalogue.
-    db.commit()
-    pipeline({"a": loop, "b": broken})
-    assert efforts_used(db) == [1]
-    assert db.scalars(select(Transcript)).one().is_active
+def test_a_failing_model_does_not_stop_the_other(db: Session, lessons: list[Lesson], go: Callable[..., RunState]) -> None:
+    state = go(lessons[:2], {"a": broken, "b": good})
+    assert (state.lessons_done, state.lessons_failed) == (0, 2)
+    assert "transcribe: a" in state.recent[0].note and "out of memory" in state.recent[0].note
+    assert said(db) == ["b", "b"]
     # Left alone until asked, then taken up again.
-    pipeline({"a": loop, "b": good})
-    assert efforts_used(db) == [1]
-    pipeline({"a": loop, "b": good}, retry_failed=True)
-    assert text(db) == GOOD
+    assert go(lessons[:2], {"a": good, "b": good}).lessons_total == 0
+    assert go(lessons[:2], {"a": good, "b": good}, retry_failed=True).lessons_done == 2
+    assert said(db) == ["b", "b", "a", "a"]
 
 
-def test_stages_one_at_a_time(db: Session, pipeline: Callable[..., Lesson]) -> None:
-    models = {"a": loop, "b": good}
-    pipeline(models, stage="transcribe")
-    assert efforts_used(db) == [1] and db.scalars(select(Transcript)).all() == []
-    pipeline(models, stage="postprocess")
-    assert efforts_used(db) == [1] and db.scalars(select(Transcript)).all() == []
-    pipeline(models, stage="transcribe", effort=2)
-    assert efforts_used(db) == [1, 2]
-    # The plain command finishes what the stages left.
-    pipeline(models)
-    assert text(db) == GOOD
+def test_without_diarization_nothing_is_transcribed(db: Session, lessons: list[Lesson], go: Callable[..., RunState]) -> None:
+    state = go(lessons[:1], {"a": good}, diarizer=broken)
+    assert state.lessons_failed == 1 and said(db) == []
+    [failed] = db.scalars(select(StageRun))
+    assert failed.status == StageRunStatus.FAILED and "out of memory" in (failed.error or "")
+
+
+def test_five_failures_in_a_row_stop_the_run(db: Session, lessons: list[Lesson], go: Callable[..., RunState]) -> None:
+    with pytest.raises(run.RunAborted):
+        go(lessons, {"a": broken})
+    assert db.scalar(select(func.count(StageRun.lesson_id.distinct())).where(StageRun.status == StageRunStatus.FAILED)) == 5
+
+
+def test_limit(lessons: list[Lesson], go: Callable[..., RunState]) -> None:
+    assert go(lessons, {"a": good}, limit=3).lessons_done == 3
+    assert go(lessons, {"a": good}).lessons_done == 4

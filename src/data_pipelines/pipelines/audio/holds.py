@@ -1,4 +1,4 @@
-"""Manual holds (m1-transcripts-plan.md §4).
+"""Manual holds (documents/pipelines/audio.md).
 
     uv run python -m data_pipelines.pipelines.audio.holds add 4623 --reason wrong_recording --note "file dated 22.12.23"
     uv run python -m data_pipelines.pipelines.audio.holds resolve 4626 --note "listened, correct broadcast"

@@ -2,6 +2,8 @@
 
 import random
 
+from collections.abc import Sequence
+
 import numpy as np
 import pytest
 from pydantic import ValidationError
@@ -19,7 +21,7 @@ def turn(start_s: float, end_s: float, speaker: str = "A") -> DiarizationTurn:
     return DiarizationTurn(start_ms=round(start_s * 1000), end_ms=round(end_s * 1000), speaker=speaker)
 
 
-def energies_for(duration_ms: int, turns: list[DiarizationTurn], extra_speech: list[tuple[int, int]] = ()) -> FrameEnergies:
+def energies_for(duration_ms: int, turns: list[DiarizationTurn], extra_speech: Sequence[tuple[int, int]] = ()) -> FrameEnergies:
     """Speech level inside turns and the extra ranges, silence elsewhere."""
     db = np.full(-(-duration_ms // FRAME), SILENCE_DB)
     for start, end in [(t.start_ms, t.end_ms) for t in turns] + list(extra_speech):

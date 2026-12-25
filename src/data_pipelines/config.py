@@ -18,38 +18,28 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 class AudioSettings(BaseModel):
-    """`[audio]` in config.toml: the audio stages 4–6 (m1-transcripts-plan.md §6)."""
+    """`[audio]` in config.toml: the audio stages (documents/pipelines/audio.md)."""
 
-    # The series the audio stages run on. An explicit list, so a new series doesn't
-    # enter by accident.
+    # The series an audio run takes when none is named. An explicit list, so a new series
+    # doesn't enter by accident.
     series: list[str]
     diarization_model: str
-    # Names of entries in transcription_configs, by effort: the first transcribes whole
-    # lessons, each next one only the sections the one before didn't do well enough
-    # (m1-transcripts-plan.md §5.6).
-    transcription_efforts: list[str] = Field(min_length=1)
+    # Names of entries in transcription_configs. Every lesson is transcribed with each.
+    transcriptions: list[str] = Field(min_length=1)
     transcription_configs: dict[str, TranscriptionConfig]
     # Shorter lessons are held (`short`). Per-series overrides by slug.
     min_duration_s: float = 600
     series_min_duration_s: dict[str, float] = {}
-    # Integrity check thresholds, `[audio.checks]`; guesses until the pilot sets them.
     checks: CheckThresholds = CheckThresholds()
 
     @model_validator(mode="after")
     def _names_exist(self) -> Self:
-        for name in self.transcription_efforts:
+        for name in self.transcriptions:
             if name not in self.transcription_configs:
                 raise ValueError(f"[audio] names transcription config {name!r}, which isn't defined")
-        if len(set(self.transcription_efforts)) != len(self.transcription_efforts):
-            raise ValueError("[audio] transcription_efforts names a configuration twice")
-        unknown = set(self.series_min_duration_s) - set(self.series)
-        if unknown:
-            raise ValueError(f"[audio] series_min_duration_s names series not in [audio] series: {sorted(unknown)}")
+        if len(set(self.transcriptions)) != len(self.transcriptions):
+            raise ValueError("[audio] transcriptions names a configuration twice")
         return self
-
-    def efforts_for(self, config_name: str) -> list[str]:
-        """The configurations by effort when whole lessons are done with this one."""
-        return [config_name, *(name for name in self.transcription_efforts[1:] if name != config_name)]
 
     def min_duration_for(self, series_slug: str) -> float:
         return self.series_min_duration_s.get(series_slug, self.min_duration_s)
@@ -97,8 +87,8 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def _splitting_reads_known_transcriptions(self) -> Self:
         for name in (self.splitting.main, self.splitting.second):
-            if name is not None and name not in self.audio.transcription_configs:
-                raise ValueError(f"[splitting] reads {name!r}, which isn't in [audio.transcription_configs]")
+            if name is not None and name not in self.audio.transcriptions:
+                raise ValueError(f"[splitting] reads {name!r}, which isn't in [audio] transcriptions")
         return self
 
     @field_validator("local_cache_dir")

@@ -10,9 +10,9 @@ aws_user_name = "kol-torah-ingestion"
 # Relative to the repo root; gitignored the same way data/postgres is.
 local_cache_dir = "data/audio-cache"
 
-# Audio stages 4–6: eligibility, diarization, transcription
-# (documents/plans/m1-transcripts-plan.md §6).
+# Audio stages: eligibility, diarization, transcription (documents/pipelines/audio.md).
 [audio]
+# The Q&A series: what an audio run takes when no series is named.
 series = [
     "r-butbul-halichot-olam",
     "r-butbul-sichat-hulin",
@@ -21,40 +21,31 @@ series = [
     "r-chaim-eideles-derech-chaim",
 ]
 diarization_model = "ivrit-ai/pyannote-speaker-diarization-3.1"
-# By effort: the first transcribes whole lessons, each next one only the sections the one
-# before didn't do well enough. Any number of levels. Placeholders until the decision of
-# the plan's §8.
-transcription_efforts = ["turbo_greedy", "large_v3_greedy"]
-# Shorter lessons are held as `short`. Per-series overrides go in
-# [audio.series_min_duration_s], by slug.
+# Every lesson is transcribed with each of these. ivrit.ai's turbo loses the least speech;
+# the Daf Yomi model, trained further on recorded Gemara lessons, knows halachic terms
+# better, and has most of what turbo skips.
+transcriptions = ["turbo_greedy", "daf_yomi_large_v3_greedy"]
+# Shorter lessons are held as `short`.
 min_duration_s = 600
 
-# Integrity check thresholds (processing/transcript_checks.py CheckThresholds): the
-# defaults there are guesses until the pilot sets them. Override here, e.g.
-# [audio.checks]
-# max_words_per_s = 5.5
+[audio.series_min_duration_s]
+# A few minutes each.
+r-butbul-halacha-yomit = 60
+
+# Thresholds of the checks (processing/transcript_checks.py, CheckThresholds) can be
+# overridden in [audio.checks].
 
 [audio.transcription_configs.turbo_greedy]
 model_id = "ivrit-ai/whisper-large-v3-turbo"
 beam_size = 1
 
-[audio.transcription_configs.large_v3_greedy]
-model_id = "ivrit-ai/whisper-large-v3"
-beam_size = 1
-
-# The same two models, trained further on recorded Gemara lessons. For comparison only,
-# not in transcription_efforts. Gated: the terms are accepted per Hugging Face account.
-[audio.transcription_configs.daf_yomi_turbo_greedy]
-model_id = "portal-daf-yomi/whisper-large-v3-turbo"
-beam_size = 1
-
+# Gated: the terms are accepted per Hugging Face account.
 [audio.transcription_configs.daf_yomi_large_v3_greedy]
 model_id = "portal-daf-yomi/whisper-large-v3"
 beam_size = 1
 
 # The test of splitting lessons into questions
-# (documents/plans/qa-splitting-test-plan.md). Which transcriptions the models read:
-# settled for the test, not for the archive.
+# (documents/plans/qa-splitting-test-plan.md). Which transcriptions the models read.
 [splitting]
 main = "turbo_greedy"
 second = "daf_yomi_large_v3_greedy"

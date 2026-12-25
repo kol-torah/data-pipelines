@@ -1,8 +1,7 @@
-"""What needs diarization, recording attempts, the run lock and the pass loop
-(m1-transcripts-plan.md §5.5, §6)."""
+"""What each lesson still needs, recording attempts, and the run lock
+(pipelines/audio/state.py)."""
 
 from datetime import UTC, datetime
-from pathlib import Path
 
 import pytest
 from conftest import Catalogue
@@ -17,11 +16,10 @@ from data_pipelines.db import (
     Stage,
     StageRun,
     StageRunStatus,
+    Transcription,
     UnavailabilityReason,
 )
 from data_pipelines.pipelines.audio.holds import add_hold
-from data_pipelines.pipelines.audio.manifest import load_manifest
-from data_pipelines.pipelines.audio.passes import MAX_CONSECUTIVE_FAILURES, run_pass
 from data_pipelines.pipelines.audio.state import (
     AnotherRunActive,
     Attempt,
@@ -29,20 +27,27 @@ from data_pipelines.pipelines.audio.state import (
     Order,
     audio_lock,
     check_explicit,
+    current_diarization,
+    current_transcription,
     jobs_for,
-    needs_diarization,
     record_diarization,
     record_failure,
+    record_transcription,
+    work_for,
 )
 from data_pipelines.processing.diarization_result import DiarizationOutput, DiarizationParams, SpeakerEmbedding
+from data_pipelines.processing.transcript import RawSection, RawSegment, RawTranscription, SectionKind
+from data_pipelines.processing.transcription_config import TranscriptionConfig
 from data_pipelines.processing.turns import DiarizationTurn
+from data_pipelines.processing.windows import Window
 
 ATTEMPT = Attempt(datetime(2026, 12, 21, tzinfo=UTC), datetime(2026, 12, 21, 0, 5, tzinfo=UTC), "abc", False)
+MODELS = ["a", "b"]
 
 
 def output(duration_ms: int = 600_000) -> DiarizationOutput:
     return DiarizationOutput(
-        turns=[DiarizationTurn(start_ms=0, end_ms=1_000, speaker="SPEAKER_00")],
+        turns=[DiarizationTurn(start_ms=0, end_ms=20_000, speaker="SPEAKER_00")],
         embeddings=[SpeakerEmbedding(speaker="SPEAKER_00", vector=[0.5, -0.5]), SpeakerEmbedding(speaker="X", vector=None)],
         decoded_duration_ms=duration_ms,
         model_id="d",
@@ -52,57 +57,115 @@ def output(duration_ms: int = 600_000) -> DiarizationOutput:
     )
 
 
+def raw(config_name: str, text: str = "שלום") -> RawTranscription:
+    """One 20 s window with one segment."""
+    return RawTranscription(
+        config_name=config_name,
+        config=TranscriptionConfig(model_id=config_name, beam_size=1),
+        windows=[Window(index=0, start_ms=0, end_ms=20_000, source="diarization", speakers=["SPEAKER_00"])],
+        sections=[
+            RawSection(kind=SectionKind.WINDOW, start_ms=0, end_ms=20_000, segments=[RawSegment(0, 20_000, text)])
+        ],
+        decoded_duration_ms=20_000,
+        elapsed_s=1.0,
+        device="cpu",
+    )
+
+
 def job(db: Session, lesson: Lesson) -> LessonJob:
     return jobs_for(db, [lesson.id], Order.NEWEST)[0]
 
 
-def ids(jobs: list[LessonJob]) -> list[int]:
-    return [j.lesson_id for j in jobs]
+def needs(db: Session, lesson: Lesson, *, retry_failed: bool = False) -> tuple[bool, tuple[str, ...]] | None:
+    work = work_for(db, [job(db, lesson)], MODELS, retry_failed=retry_failed)
+    return (work[0].diarize, work[0].transcribe) if work else None
 
 
-def fail(db: Session, lesson: Lesson) -> None:
+def diarize(db: Session, lesson: Lesson) -> Diarization:
+    return record_diarization(db, job(db, lesson), output(), ATTEMPT)
+
+
+def transcribe(db: Session, lesson: Lesson, config_name: str) -> Transcription:
+    diarization = current_diarization(db, lesson.id)
+    assert diarization is not None
+    return record_transcription(db, job(db, lesson), diarization.id, raw(config_name), ATTEMPT)
+
+
+def fail(db: Session, lesson: Lesson, config_name: str | None) -> None:
     # record_failure rolls back whatever the failed attempt left in the session, which
     # in a test would include the uncommitted catalogue rows.
     db.commit()
-    record_failure(db, lesson.id, Stage.DIARIZE, None, {"model_id": "d"}, ATTEMPT, None, "boom")
+    stage = Stage.DIARIZE if config_name is None else Stage.TRANSCRIBE
+    record_failure(db, lesson.id, stage, config_name, {}, ATTEMPT, None, "boom")
 
 
-def test_a_diarized_lesson_no_longer_needs_it(db: Session, catalogue: Catalogue) -> None:
-    lesson = catalogue.lesson(catalogue.series("s"))
-    assert ids(needs_diarization(db, [job(db, lesson)])) == [lesson.id]
-    record_diarization(db, job(db, lesson), output(), ATTEMPT)
-    assert needs_diarization(db, [job(db, lesson)]) == []
-    assert ids(needs_diarization(db, [job(db, lesson)], force=True)) == [lesson.id]
+@pytest.fixture
+def lesson(catalogue: Catalogue) -> Lesson:
+    return catalogue.lesson(catalogue.series("s"))
 
 
-def test_a_changed_file_makes_the_diarization_stale(db: Session, catalogue: Catalogue) -> None:
-    lesson = catalogue.lesson(catalogue.series("s"))
-    record_diarization(db, job(db, lesson), output(), ATTEMPT)
+def test_a_lesson_needs_each_step_until_it_is_recorded(db: Session, lesson: Lesson) -> None:
+    assert needs(db, lesson) == (True, ("a", "b"))
+    diarize(db, lesson)
+    assert needs(db, lesson) == (False, ("a", "b"))
+    transcribe(db, lesson, "b")
+    assert needs(db, lesson) == (False, ("a",))
+    transcribe(db, lesson, "a")
+    assert needs(db, lesson) is None
+
+
+def test_a_changed_file_makes_everything_stale(db: Session, lesson: Lesson) -> None:
+    diarize(db, lesson)
+    transcribe(db, lesson, "a")
     assert lesson.audio_file is not None
     lesson.audio_file.content_hash = "new file"
     db.flush()
-    assert ids(needs_diarization(db, [job(db, lesson)])) == [lesson.id]
+    assert needs(db, lesson) == (True, ("a", "b"))
+    assert current_diarization(db, lesson.id) is None
 
 
-def test_a_failed_lesson_waits_for_retry_failed(db: Session, catalogue: Catalogue) -> None:
-    lesson = catalogue.lesson(catalogue.series("s"))
-    fail(db, lesson)
-    assert needs_diarization(db, [job(db, lesson)]) == []
-    assert ids(needs_diarization(db, [job(db, lesson)], retry_failed=True)) == [lesson.id]
+def test_a_new_diarization_makes_the_transcriptions_stale(db: Session, lesson: Lesson) -> None:
+    first = diarize(db, lesson)
+    transcribe(db, lesson, "a")
+    second = diarize(db, lesson)
+    assert needs(db, lesson) == (False, ("a", "b"))
+    assert current_transcription(db, second, "a") is None
+    rows = {row.id: row.is_active for row in db.scalars(select(Diarization).where(Diarization.lesson_id == lesson.id))}
+    assert rows == {first.id: False, second.id: True}
+
+
+def test_the_current_transcription_is_the_latest(db: Session, lesson: Lesson) -> None:
+    diarization = diarize(db, lesson)
+    transcribe(db, lesson, "a")
+    second = transcribe(db, lesson, "a")
+    current = current_transcription(db, diarization, "a")
+    assert current is not None and current.id == second.id
+    assert RawTranscription.model_validate(current.result) == raw("a")
+    run = db.get(StageRun, second.stage_run_id)
+    assert run is not None and (run.config_name, run.audio_duration_ms, run.status) == ("a", 20_000, StageRunStatus.OK)
+
+
+def test_a_failed_diarization_waits_for_retry_failed(db: Session, lesson: Lesson) -> None:
+    fail(db, lesson, None)
+    assert needs(db, lesson) is None
+    assert needs(db, lesson, retry_failed=True) == (True, ("a", "b"))
     run = db.scalars(select(StageRun).where(StageRun.lesson_id == lesson.id)).one()
     assert (run.status, run.error, run.stage) == (StageRunStatus.FAILED, "boom", Stage.DIARIZE)
 
 
-def test_rediarizing_moves_the_active_row_and_keeps_the_old(db: Session, catalogue: Catalogue) -> None:
-    lesson = catalogue.lesson(catalogue.series("s"))
-    first = record_diarization(db, job(db, lesson), output(), ATTEMPT)
-    second = record_diarization(db, job(db, lesson), output(), ATTEMPT)
-    rows = {row.id: row.is_active for row in db.scalars(select(Diarization).where(Diarization.lesson_id == lesson.id))}
-    assert rows == {first.id: False, second.id: True}
-    stored = DiarizationOutput.model_validate(second.result)
-    assert stored.embeddings[1].vector is None
-    run = db.get(StageRun, second.stage_run_id)
-    assert run is not None and run.audio_duration_ms == 600_000 and run.status == StageRunStatus.OK
+def test_a_failed_transcription_leaves_the_other_model_to_do(db: Session, lesson: Lesson) -> None:
+    diarize(db, lesson)
+    fail(db, lesson, "a")
+    assert needs(db, lesson) == (False, ("b",))
+    assert needs(db, lesson, retry_failed=True) == (False, ("a", "b"))
+    transcribe(db, lesson, "a")
+    transcribe(db, lesson, "b")
+    assert needs(db, lesson, retry_failed=True) is None
+
+
+def test_embeddings_are_stored(db: Session, lesson: Lesson) -> None:
+    stored = DiarizationOutput.model_validate(diarize(db, lesson).result)
+    assert [e.vector for e in stored.embeddings] == [[0.5, -0.5], None]
 
 
 def test_named_lessons_may_be_outside_the_series_but_not_held_or_unstored(db: Session, catalogue: Catalogue) -> None:
@@ -130,8 +193,8 @@ def test_jobs_are_ordered_newest_or_shortest(db: Session, catalogue: Catalogue) 
     new.published_at = datetime(2024, 1, 1, tzinfo=UTC)
     db.flush()
     lesson_ids = [old.id, new.id, undated.id]
-    assert ids(jobs_for(db, lesson_ids, Order.NEWEST)) == [new.id, old.id, undated.id]
-    assert ids(jobs_for(db, lesson_ids, Order.SHORTEST)) == [old.id, undated.id, new.id]
+    assert [j.lesson_id for j in jobs_for(db, lesson_ids, Order.NEWEST)] == [new.id, old.id, undated.id]
+    assert [j.lesson_id for j in jobs_for(db, lesson_ids, Order.SHORTEST)] == [old.id, undated.id, new.id]
 
 
 def test_one_audio_run_at_a_time(db_engine: Engine) -> None:
@@ -141,41 +204,3 @@ def test_one_audio_run_at_a_time(db_engine: Engine) -> None:
                 pass
     with audio_lock(db_engine):
         pass
-
-
-def _jobs(n: int) -> list[LessonJob]:
-    return [LessonJob(i, "s", f"k{i}", f"h{i}", 60.0) for i in range(n)]
-
-
-def test_a_pass_records_failures_and_goes_on() -> None:
-    failed: list[int] = []
-
-    def process(j: LessonJob) -> None:
-        if j.lesson_id % 2:
-            raise RuntimeError("odd")
-
-    summary = run_pass("t", _jobs(10), process, lambda j, e: failed.append(j.lesson_id), quiet=True)
-    assert (summary.done, summary.failed, summary.aborted) == (5, 5, False)
-    assert failed == [1, 3, 5, 7, 9]
-
-
-def test_a_pass_stops_after_five_failures_in_a_row() -> None:
-    seen: list[int] = []
-
-    def process(j: LessonJob) -> None:
-        seen.append(j.lesson_id)
-        if j.lesson_id >= 2:
-            raise RuntimeError("GPU gone")
-
-    summary = run_pass("t", _jobs(20), process, lambda j, e: None, quiet=True)
-    assert summary.aborted
-    assert seen == list(range(2 + MAX_CONSECUTIVE_FAILURES))
-
-
-def test_manifest(tmp_path: Path) -> None:
-    path = tmp_path / "m.toml"
-    path.write_text('[[episode]]\nlesson = 1886\nreason = "long"\n\n[[episode]]\nlesson = 2210\nreason = "drift"\n')
-    assert load_manifest(path).lesson_ids == [1886, 2210]
-
-
-# ---- transcription ----

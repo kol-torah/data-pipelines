@@ -3,7 +3,7 @@
 import pytest
 
 from data_pipelines.config import get_settings
-from data_pipelines.processing.compare import TimedText
+from data_pipelines.processing.transcript import TimedText
 from data_pipelines.processing.turns import DiarizationTurn
 from data_pipelines.splitting import split
 from data_pipelines.splitting.checks import check

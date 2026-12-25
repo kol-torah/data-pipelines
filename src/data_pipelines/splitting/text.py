@@ -9,7 +9,7 @@ from difflib import SequenceMatcher
 
 from pydantic import BaseModel
 
-from data_pipelines.processing.compare import TimedText
+from data_pipelines.processing.transcript import TimedText
 from data_pipelines.processing.text import clean, comparable_words
 from data_pipelines.processing.turns import DiarizationTurn, dominant_speaker, running_ends
 
@@ -85,10 +85,17 @@ def _covered_ms(segment: TimedText, others: Sequence[TimedText], starts: Sequenc
     return covered
 
 
-def _speaker_names(turns: Sequence[DiarizationTurn]) -> dict[str, str]:
+def speech_by_speaker(turns: Sequence[DiarizationTurn]) -> dict[str, int]:
+    """In ms, by diarization's own names."""
     spoke: dict[str, int] = defaultdict(int)
     for turn in turns:
         spoke[turn.speaker] += turn.end_ms - turn.start_ms
+    return spoke
+
+
+def speaker_names(turns: Sequence[DiarizationTurn]) -> dict[str, str]:
+    """Diarization's names → "S1" for whoever speaks the most, and so on, in that order."""
+    spoke = speech_by_speaker(turns)
     return {speaker: f"S{i}" for i, speaker in enumerate(sorted(spoke, key=lambda s: -spoke[s]), start=1)}
 
 
@@ -108,7 +115,7 @@ def build_lines(
     at = _positions(said, other_said)
 
     ordered_turns = sorted(turns, key=lambda t: t.start_ms)
-    ends, names = running_ends(ordered_turns), _speaker_names(turns)
+    ends, names = running_ends(ordered_turns), speaker_names(turns)
 
     def line(segment: TimedText, other: str | None, from_second: bool) -> Line:
         speaker = dominant_speaker(segment.start_ms, segment.end_ms, ordered_turns, ends)

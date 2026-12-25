@@ -4,7 +4,7 @@ Revision ID: 1ac65c935d10
 Revises: e67f66e8cfe4
 Create Date: 2026-12-21 19:00:01.682813
 
-documents/plans/m1-transcripts-plan.md §3: the tables of the audio stages 4–6.
+documents/plans/implemented/m1-transcripts-plan.md §3: the tables of the audio stages 4–6.
 
 The check constraints' value lists are frozen here, as in e67f66e8cfe4: a new reason,
 stage or status is a new migration that replaces the constraint.

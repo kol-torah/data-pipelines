@@ -1,10 +1,10 @@
 """Testing utility: delete every lesson for one series — and its dependent
-audio_files / lesson_downloads / lesson_duplicates / lesson_unavailability / lesson_holds /
+audio_files / lesson_downloads / lesson_unavailability / lesson_holds /
 stage_runs rows — so s01_discover + s02_download can be re-run against it from scratch.
 
-Refused if any of the series' lessons has a diarization or a transcript
-(m1-transcripts-plan.md §3), unless --force is given, which deletes those too. They cost
-GPU-hours, so losing them takes asking twice.
+Refused if any of the series' lessons has a diarization or a transcription, unless
+--force is given, which deletes those too. They cost GPU-hours, so losing them takes
+asking twice.
 
 Deliberately does NOT touch the S3 bucket. That's the point: after this runs,
 s01_discover finds nothing in the database and re-inserts every lesson as "new", and
@@ -25,34 +25,27 @@ from data_pipelines.config import get_settings
 from data_pipelines.db import (
     AudioFile,
     Diarization,
-    EffortRequest,
     Lesson,
     LessonDownload,
-    LessonDuplicate,
     LessonHold,
     LessonSpeaker,
     LessonUnavailability,
     Series,
     StageRun,
-    Transcript,
     Transcription,
-    TranscriptReference,
 )
 from data_pipelines.pipelines.discover.text import pluralize
 
 
 class LessonsHaveArtifacts(Exception):
-    """The series has lessons with diarizations or transcripts, and reset wasn't forced."""
+    """The series has lessons with diarizations or transcriptions, and reset wasn't forced."""
 
 
 def lessons_with_artifacts(session: Session, series_id: int) -> int:
-    """How many of the series' lessons have a diarization, a transcript, or passages
-    someone corrected."""
+    """How many of the series' lessons have a diarization or a transcriptionion."""
     has_artifact = or_(
         exists().where(Diarization.lesson_id == Lesson.id),
         exists().where(Transcription.lesson_id == Lesson.id),
-        exists().where(Transcript.lesson_id == Lesson.id),
-        exists().where(TranscriptReference.lesson_id == Lesson.id),
     )
     return len(list(session.scalars(select(Lesson.id).where(Lesson.series_id == series_id, has_artifact))))
 
@@ -62,7 +55,7 @@ def delete_series_lessons(session: Session, series: Series, *, force: bool = Fal
     migrations) — children have to be deleted before the lessons rows they
     reference. Returns the number of lesson rows deleted.
 
-    If any lesson has a diarization or a transcript, raises LessonsHaveArtifacts and
+    If any lesson has a diarization or a transcription, raises LessonsHaveArtifacts and
     deletes nothing, unless `force`, which deletes them as well. Holds and stage runs are
     always deleted with their lessons: the lessons come back with new ids, which no hold
     would follow."""
@@ -73,19 +66,9 @@ def delete_series_lessons(session: Session, series: Series, *, force: bool = Fal
             f"not deleting without force"
         )
     lesson_ids = list(session.scalars(select(Lesson.id).where(Lesson.series_id == series.id)))
-    # Transcripts reference transcriptions, both reference diarizations, and all of them
-    # and the requests reference stage runs. A transcription may reference another, which
-    # one statement deletes together.
-    session.execute(delete(Transcript).where(Transcript.lesson_id.in_(lesson_ids)))
+    # Transcriptions reference diarizations, and both reference stage runs.
     session.execute(delete(Transcription).where(Transcription.lesson_id.in_(lesson_ids)))
-    session.execute(delete(TranscriptReference).where(TranscriptReference.lesson_id.in_(lesson_ids)))
-    session.execute(delete(EffortRequest).where(EffortRequest.lesson_id.in_(lesson_ids)))
     session.execute(delete(Diarization).where(Diarization.lesson_id.in_(lesson_ids)))
-    session.execute(
-        delete(LessonDuplicate).where(
-            LessonDuplicate.lesson_id.in_(lesson_ids) | LessonDuplicate.duplicate_of_id.in_(lesson_ids)
-        )
-    )
     session.execute(
         delete(LessonUnavailability).where(
             LessonUnavailability.lesson_id.in_(lesson_ids)
@@ -112,7 +95,7 @@ def main() -> None:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="also delete diarizations and transcripts, instead of refusing when there are any",
+        help="also delete diarizations and transcriptions, instead of refusing when there are any",
     )
     args = parser.parse_args()
 
@@ -130,10 +113,10 @@ def main() -> None:
         if blocked and not args.force:
             raise SystemExit(
                 f"{series.slug}: {pluralize(blocked, 'lesson')} already diarized or transcribed; "
-                f"pass --force to delete their diarizations and transcripts too"
+                f"pass --force to delete their diarizations and transcriptions too"
             )
         losing = (
-            f" THIS ALSO DELETES the diarizations and transcripts of {pluralize(blocked, 'lesson')}."
+            f" THIS ALSO DELETES the diarizations and transcriptions of {pluralize(blocked, 'lesson')}."
             if blocked
             else ""
         )
@@ -141,7 +124,7 @@ def main() -> None:
         if not args.yes:
             answer = input(
                 f"Delete {pluralize(lesson_count, 'lesson')} for {series.slug!r} "
-                f"(and their audio_files/lesson_downloads/lesson_duplicates/lesson_unavailability/"
+                f"(and their audio_files/lesson_downloads/lesson_unavailability/"
                 f"lesson_holds/stage_runs rows)? "
                 f"The S3 bucket is not touched.{losing} [y/N] "
             )

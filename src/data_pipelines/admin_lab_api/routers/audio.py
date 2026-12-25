@@ -1,5 +1,5 @@
-"""Range-request audio streaming for the results view (documents/admin-lab.md
-§1.2, admin-lab-plan.md §5.1)."""
+"""A lesson's audio for the pages that play it (documents/admin-lab.md): from the local
+cache, which is filled from the bucket when a page asks."""
 
 import os
 import subprocess
@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from data_pipelines.admin_lab_api.db import get_db
 from data_pipelines.config import get_settings
 from data_pipelines.db.models import Lesson
+from data_pipelines.pipelines.discover.storage import download_from_bucket
 
 router = APIRouter(prefix="/api/lab", tags=["lab-audio"])
 
@@ -55,6 +56,20 @@ def _seekable(cache_dir: Path, storage_key: str) -> Path:
     return copy
 
 
+@router.post("/lessons/{lesson_id}/ensure-cached")
+def ensure_cached(lesson_id: int, db: DbSession) -> None:
+    lesson = db.get(Lesson, lesson_id)
+    if lesson is None:
+        raise HTTPException(status_code=404)
+    if lesson.audio_file is None:
+        raise HTTPException(status_code=409, detail="lesson has no stored audio to download")
+    local_path = get_settings().local_cache_dir / lesson.audio_file.storage_key
+    if not local_path.exists():
+        partial = local_path.with_name(local_path.name + ".partial")
+        download_from_bucket(lesson.audio_file.storage_key, partial)
+        partial.rename(local_path)
+
+
 @router.get("/lessons/{lesson_id}/audio")
 def get_lesson_audio(lesson_id: int, db: DbSession) -> FileResponse:
     lesson = db.get(Lesson, lesson_id)
@@ -62,8 +77,7 @@ def get_lesson_audio(lesson_id: int, db: DbSession) -> FileResponse:
         raise HTTPException(status_code=404)
     cache_dir = get_settings().local_cache_dir
     if not (cache_dir / lesson.audio_file.storage_key).exists():
-        # Doesn't trigger a download itself — the picker's ensure-cached (§4.6)
-        # should already have been called before this page is reachable.
+        # Not downloaded here: the page offers ensure-cached instead.
         raise HTTPException(status_code=404, detail="lesson not cached locally")
     # FileResponse handles Range/If-Range natively (Starlette 1.x).
     path = _seekable(cache_dir, lesson.audio_file.storage_key)

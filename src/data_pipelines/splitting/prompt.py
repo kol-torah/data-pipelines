@@ -7,7 +7,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from data_pipelines.config import REPO_ROOT
-from data_pipelines.processing.compare import TimedText
+from data_pipelines.processing.transcript import TimedText
 from data_pipelines.processing.text import clean
 from data_pipelines.splitting.programs import Program
 from data_pipelines.splitting.settings import Form

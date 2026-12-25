@@ -9,10 +9,6 @@ from alembic import context
 from data_pipelines.config import get_settings
 from data_pipelines.db.base import Base
 
-# `data_pipelines.db` (imported above via db.base) already registers public-schema
-# models on Base.metadata as a side effect of its __init__.py; lab isn't imported by
-# anything else on this path, so it's imported explicitly here for the same reason.
-from data_pipelines.lab import models as _lab_models  # noqa: F401
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

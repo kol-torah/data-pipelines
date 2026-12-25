@@ -4,7 +4,7 @@ Revision ID: 9d41c7be2f60
 Revises: 1ac65c935d10
 Create Date: 2026-12-22 12:00:00.000000
 
-documents/plans/m1-transcripts-plan.md §5.6. Only additions: existing transcripts keep
+documents/plans/implemented/m1-transcripts-plan.md §5.6. Only additions: existing transcripts keep
 their rows, with no transcription_id.
 """
 from typing import Sequence, Union

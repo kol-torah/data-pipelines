@@ -1,4 +1,4 @@
-"""Diarization turns → transcription windows (m1-transcripts-plan.md §5.3).
+"""Diarization turns → transcription windows (documents/pipelines/audio.md).
 
 Whisper is given one window at a time, each under its 30 s input, cut only where nobody
 is speaking. Long-form transcription drifted 25–30 s on lesson 13; a window can only be

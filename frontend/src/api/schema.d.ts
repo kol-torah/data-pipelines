@@ -130,57 +130,10 @@ export interface paths {
         put?: never;
         /**
          * Reset Series
-         * @description Refused with 409 if any lesson has a diarization or a transcript, unless `force`,
+         * @description Refused with 409 if any lesson has a diarization or a transcription, unless `force`,
          *     which deletes those too.
          */
         post: operations["reset_series_api_series__series_id__reset_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/lab/lessons": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Lab Lessons
-         * @description AL §2's selection axes: speaker/series/lesson_type, or an explicit id list —
-         *     applied live against public.lessons (AL §1.1), no seeding step.
-         *
-         *     Filtering by speaker now goes through `lesson_speakers` rather than the series'
-         *     former `rabbi_id`. That is a behaviour change and an improvement: a co-taught lesson
-         *     appears under each of its speakers, and a lesson whose speaker differs from the rest
-         *     of its series is no longer silently filed under the wrong one.
-         */
-        get: operations["list_lab_lessons_api_lab_lessons_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/lab/recent-lessons": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Recent Lessons
-         * @description Lessons with the most recently started lab_jobs — lets an operator get back
-         *     to a lesson they just ran a job on without re-filtering the full picker.
-         */
-        get: operations["list_recent_lessons_api_lab_recent_lessons_get"];
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -196,93 +149,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /**
-         * Ensure Cached
-         * @description Synchronous — a single file download is short enough that blocking on it
-         *     isn't worth run_job.py's tracking machinery (AL §4.6).
-         */
+        /** Ensure Cached */
         post: operations["ensure_cached_api_lab_lessons__lesson_id__ensure_cached_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/lab/lessons/{lesson_id}/jobs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Lesson Jobs
-         * @description Without result_json — see LabJobSummary. Fetch a run's results via GET /jobs/{id}.
-         */
-        get: operations["list_lesson_jobs_api_lab_lessons__lesson_id__jobs_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/lab/jobs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Create Job */
-        post: operations["create_job_api_lab_jobs_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/lab/jobs/{job_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Job */
-        get: operations["get_job_api_lab_jobs__job_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/lab/merge-preview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Merge Preview
-         * @description Assign speakers from one diarization to each of several transcripts, without
-         *     writing anything (run-comparison-plan.md §2.1).
-         *
-         *     Same code path as MergeJob — assign_speakers()/summarize_speakers() from
-         *     lab/merge.py — so a preview and a persisted merge can never disagree; the only
-         *     difference is whether the answer is recorded. The merge *job* stays the way to
-         *     produce an artifact with params, git SHA, and provenance; this is a view, and
-         *     looking at a page shouldn't leave rows behind.
-         */
-        post: operations["merge_preview_api_lab_merge_preview_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -335,115 +203,6 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/pipeline/manifests/{name}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Manifest */
-        get: operations["get_manifest_api_pipeline_manifests__name__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/pipeline/comparisons": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Compared
-         * @description Lessons at least two configurations transcribed.
-         */
-        get: operations["list_compared_api_pipeline_comparisons_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/pipeline/comparisons/scores": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Scores
-         * @description Every configuration against every corrected passage it transcribed.
-         */
-        get: operations["get_scores_api_pipeline_comparisons_scores_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/pipeline/comparisons/{lesson_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Comparison */
-        get: operations["get_comparison_api_pipeline_comparisons__lesson_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/pipeline/comparisons/{lesson_id}/references": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Add Reference */
-        post: operations["add_reference_api_pipeline_comparisons__lesson_id__references_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/pipeline/comparisons/references/{reference_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Change Reference */
-        put: operations["change_reference_api_pipeline_comparisons_references__reference_id__put"];
-        post?: never;
-        /** Delete Reference */
-        delete: operations["delete_reference_api_pipeline_comparisons_references__reference_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -529,103 +288,12 @@ export interface components {
          * @enum {string}
          */
         AnswerState: "answered" | "unanswered" | "referred";
-        /**
-         * AssignmentRule
-         * @description How a transcript segment picks its speaker among the turns it touches.
-         * @enum {string}
-         */
-        AssignmentRule: "max_overlap" | "midpoint" | "start";
-        /**
-         * CacheStatus
-         * @description Not the same enumeration as db.status.LessonStatus (admin-lab-plan.md §0.2) —
-         *     this is about local file presence, not catalogue pipeline progress.
-         * @enum {string}
-         */
-        CacheStatus: "not_stored" | "stored" | "cached";
-        /**
-         * CheckStatus
-         * @description `transcripts.check_status`.
-         * @enum {string}
-         */
-        CheckStatus: "passed" | "flagged" | "failed";
         /** Checks */
         Checks: {
             /** Uncovered */
             uncovered: components["schemas"]["LineRange"][];
             /** Callers Without Question */
             callers_without_question: number[];
-        };
-        /**
-         * ClipCheck
-         * @description A 12 s clip from the middle of a window, transcribed alone and found in the
-         *     transcript: where its words are in the transcript, against where they are in the
-         *     audio.
-         */
-        ClipCheck: {
-            /** At Ms */
-            at_ms: number;
-            /** Expected Offset Ms */
-            expected_offset_ms: number | null;
-            /** Matched */
-            matched: boolean;
-            /** Clip Words */
-            clip_words: number;
-            /** Matched Share */
-            matched_share: number;
-        };
-        /** ComparedLesson */
-        ComparedLesson: {
-            /** Lesson Id */
-            lesson_id: number;
-            /** Title He */
-            title_he: string | null;
-            /** Series Name He */
-            series_name_he: string;
-            /** Configs */
-            configs: string[];
-            /** References */
-            references: number;
-        };
-        /** ComparedRun */
-        ComparedRun: {
-            /** Transcription Id */
-            transcription_id: number;
-            /** Config Name */
-            config_name: string;
-            /** Model Id */
-            model_id: string;
-            /** Beam Size */
-            beam_size: number;
-            /** Elapsed S */
-            elapsed_s: number;
-            /** Segments */
-            segments: components["schemas"]["ComparedSegment"][];
-        };
-        /** ComparedSegment */
-        ComparedSegment: {
-            /** Start Ms */
-            start_ms: number;
-            /** End Ms */
-            end_ms: number;
-            /** Text */
-            text: string;
-            /** Speaker */
-            speaker: string | null;
-        };
-        /** ConfigScore */
-        ConfigScore: {
-            /** Config Name */
-            config_name: string;
-            /** Passages */
-            passages: number;
-            /** Exact */
-            exact: number;
-            /** Meaning Changed */
-            meaning_changed: number;
-            /** Words */
-            words: number;
-            /** Errors */
-            errors: number;
         };
         /** CurrentLesson */
         CurrentLesson: {
@@ -640,37 +308,25 @@ export interface components {
              * Format: date-time
              */
             started_at: string;
-        };
-        /** DiarizationRead */
-        DiarizationRead: {
-            /** Id */
-            id: number;
-            /** Model Id */
-            model_id: string;
-            /** Is Active */
-            is_active: boolean;
+            /** Steps Total */
+            steps_total: number;
             /**
-             * Created At
-             * Format: date-time
+             * Steps Done
+             * @default 0
              */
-            created_at: string;
-            /** Decoded Duration Ms */
-            decoded_duration_ms: number;
-            /** Elapsed S */
-            elapsed_s: number;
-            /** Turns */
-            turns: components["schemas"]["DiarizationTurn"][];
-            /** Speakers */
-            speakers: components["schemas"]["SpeakerShare"][];
-        };
-        /** DiarizationTurn */
-        DiarizationTurn: {
-            /** Start Ms */
-            start_ms: number;
-            /** End Ms */
-            end_ms: number;
-            /** Speaker */
-            speaker: string;
+            steps_done: number;
+            /** Step */
+            step?: string | null;
+            /**
+             * Step Done
+             * @default 0
+             */
+            step_done: number;
+            /**
+             * Step Total
+             * @default 0
+             */
+            step_total: number;
         };
         /** DividedLesson */
         DividedLesson: {
@@ -732,7 +388,7 @@ export interface components {
             /** Duration S */
             duration_s: number;
             /** Note */
-            note: string | null;
+            note: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -827,168 +483,11 @@ export interface components {
              */
             note: string;
         };
-        /** JobCreate */
-        JobCreate: {
-            /** Lesson Id */
-            lesson_id: number;
-            /** Job Type */
-            job_type: string;
-            /** Params */
-            params: {
-                [key: string]: unknown;
-            };
-        };
         /**
          * Kind
          * @enum {string}
          */
         Kind: "question" | "teaching" | "announcement" | "irrelevant" | "other";
-        /**
-         * LabJobRead
-         * @description Maps 1:1 onto LabJobRow's columns, so from_attributes is enough here
-         *     (contrast schemas/catalogue.py's Read models, which need joined/computed
-         *     fields).
-         */
-        LabJobRead: {
-            /** Id */
-            id: number;
-            /** Lesson Id */
-            lesson_id: number;
-            /** Job Type */
-            job_type: string;
-            /** Job Version */
-            job_version: string;
-            /** Job Description */
-            job_description: string;
-            /** Job Version Notes */
-            job_version_notes: string;
-            /** Status */
-            status: string;
-            /** Pid */
-            pid: number | null;
-            /** Params */
-            params: {
-                [key: string]: unknown;
-            };
-            /** Model Id */
-            model_id: string | null;
-            /** Result Json */
-            result_json: {
-                [key: string]: unknown;
-            } | null;
-            /** Log */
-            log: string | null;
-            /** Error */
-            error: string | null;
-            /**
-             * Started At
-             * Format: date-time
-             */
-            started_at: string;
-            /** Ended At */
-            ended_at: string | null;
-            /** Git Sha */
-            git_sha: string;
-            /** Git Dirty */
-            git_dirty: boolean;
-        };
-        /**
-         * LabJobSummary
-         * @description List-shaped job row: everything except the result blob.
-         *
-         *     A lesson routinely accumulates many runs (six on lesson 2213 already, and
-         *     batches will make that ordinary), so the list endpoint shipping every
-         *     transcript — ~100 KB each — is waste that grows with use. The comparison view
-         *     fetches the handful of runs it actually displays via GET /jobs/{id}.
-         *     Deliberately a separate model rather than result_json turning optional on
-         *     LabJobRead: a field that is always null in one context and never in another is
-         *     a worse contract than two named shapes.
-         */
-        LabJobSummary: {
-            /** Id */
-            id: number;
-            /** Lesson Id */
-            lesson_id: number;
-            /** Job Type */
-            job_type: string;
-            /** Job Version */
-            job_version: string;
-            /** Status */
-            status: string;
-            /** Pid */
-            pid: number | null;
-            /** Params */
-            params: {
-                [key: string]: unknown;
-            };
-            /** Model Id */
-            model_id: string | null;
-            /** Has Result */
-            has_result: boolean;
-            /** Error */
-            error: string | null;
-            /**
-             * Started At
-             * Format: date-time
-             */
-            started_at: string;
-            /** Ended At */
-            ended_at: string | null;
-        };
-        /**
-         * LabLessonRead
-         * @description Built explicitly (not from_attributes) — series_name_he/en are joined, speakers
-         *     come from lesson_speakers, and cache_status is computed against local_cache_dir,
-         *     none of them a Lesson attribute.
-         */
-        LabLessonRead: {
-            /** Id */
-            id: number;
-            /** Series Id */
-            series_id: number;
-            /** Series Name He */
-            series_name_he: string;
-            /** Series Name En */
-            series_name_en: string;
-            /** Speakers */
-            speakers: components["schemas"]["SpeakerBrief"][];
-            /** Speaker Raw */
-            speaker_raw: string | null;
-            /** Url */
-            url: string;
-            /** Title He */
-            title_he: string;
-            /** Title En */
-            title_en: string | null;
-            /** Lesson Type */
-            lesson_type: string | null;
-            /** Published At */
-            published_at: string | null;
-            /** Recorded At */
-            recorded_at: string | null;
-            cache_status: components["schemas"]["CacheStatus"];
-        };
-        /** LessonComparison */
-        LessonComparison: {
-            /** Lesson Id */
-            lesson_id: number;
-            /** Title He */
-            title_he: string | null;
-            /** Series Name He */
-            series_name_he: string;
-            /** Audio Cached */
-            audio_cached: boolean;
-            /** Speakers */
-            speakers: string[];
-            /** Runs */
-            runs: components["schemas"]["ComparedRun"][];
-            /** References */
-            references: components["schemas"]["ReferenceRead"][];
-            /** Meaning Words */
-            meaning_words: {
-                [key: string]: string;
-            };
-        };
         /** LessonDivisions */
         LessonDivisions: {
             /** Lesson Id */
@@ -1040,10 +539,16 @@ export interface components {
             audio_cached: boolean;
             /** Holds */
             holds: components["schemas"]["HoldRead"][];
-            diarization: components["schemas"]["DiarizationRead"] | null;
-            /** Transcripts */
-            transcripts: components["schemas"]["TranscriptSummary"][];
-            transcript: components["schemas"]["TranscriptRead"] | null;
+            /** Diarized */
+            diarized: boolean;
+            /** Speakers */
+            speakers: components["schemas"]["SpeakerShare"][];
+            /** Transcriptions */
+            transcriptions: components["schemas"]["TranscriptionRead"][];
+            /** Lines */
+            lines: components["schemas"]["Line"][];
+            /** Missed */
+            missed: components["schemas"]["Stretch"][];
         };
         /**
          * LessonRead
@@ -1119,83 +624,6 @@ export interface components {
             /** Last */
             last: number;
         };
-        /** ManifestRow */
-        ManifestRow: {
-            /** Lesson Id */
-            lesson_id: number;
-            /** Reason */
-            reason: string;
-            /** Title He */
-            title_he: string | null;
-            /** Series Slug */
-            series_slug: string;
-            /** Series Name He */
-            series_name_he: string;
-            /** Duration Ms */
-            duration_ms: number | null;
-            /** Speakers */
-            speakers: number | null;
-            transcript_status: components["schemas"]["CheckStatus"] | null;
-            /** Config Name */
-            config_name: string | null;
-            /** Segments */
-            segments: number | null;
-            /** Unresolved Windows */
-            unresolved_windows: number | null;
-            /** Unresolved Speech Ms */
-            unresolved_speech_ms: number | null;
-            /** Worst Clip Offset Ms */
-            worst_clip_offset_ms: number | null;
-            /** Unmatched Clips */
-            unmatched_clips: number | null;
-            /** Open Holds */
-            open_holds: components["schemas"]["HoldReason"][];
-        };
-        /** MergeParams */
-        MergeParams: {
-            /** Transcribe Job Id */
-            transcribe_job_id: number;
-            /** Diarize Job Id */
-            diarize_job_id: number;
-            /** @default max_overlap */
-            assignment: components["schemas"]["AssignmentRule"];
-        };
-        /**
-         * MergePreviewRequest
-         * @description Speaker-tag several transcripts against one diarization, for display only —
-         *     see routers/jobs.py's merge_preview and run-comparison-plan.md §2.1.
-         */
-        MergePreviewRequest: {
-            /** Diarize Job Id */
-            diarize_job_id: number;
-            /** Transcribe Job Ids */
-            transcribe_job_ids: number[];
-        };
-        /** MergeResult */
-        MergeResult: {
-            /** Segments */
-            segments: components["schemas"]["MergedSegment"][];
-            /** Speakers */
-            speakers: components["schemas"]["SpeakerSummary"][];
-            params: components["schemas"]["MergeParams"];
-            /** Source Job Ids */
-            source_job_ids: {
-                [key: string]: number;
-            };
-            /** Elapsed S */
-            elapsed_s: number;
-        };
-        /** MergedSegment */
-        MergedSegment: {
-            /** Start Ms */
-            start_ms: number;
-            /** End Ms */
-            end_ms: number;
-            /** Text */
-            text: string;
-            /** Speaker */
-            speaker: string | null;
-        };
         /**
          * MissingQuestion
          * @description A question asked at this line that no model found.
@@ -1216,80 +644,6 @@ export interface components {
          * @enum {string}
          */
         Origin: "caller" | "read_out" | "rabbi";
-        /** PassProgress */
-        PassProgress: {
-            /** Label */
-            label: string;
-            /** Lessons Total */
-            lessons_total: number;
-            /**
-             * Lessons Done
-             * @default 0
-             */
-            lessons_done: number;
-            /**
-             * Lessons Failed
-             * @default 0
-             */
-            lessons_failed: number;
-            /** Audio Total S */
-            audio_total_s: number;
-            /**
-             * Audio Done S
-             * @default 0
-             */
-            audio_done_s: number;
-            /**
-             * Elapsed S
-             * @default 0
-             */
-            elapsed_s: number;
-            /**
-             * Started At
-             * Format: date-time
-             */
-            started_at: string;
-            /** Ended At */
-            ended_at?: string | null;
-            /**
-             * Aborted
-             * @default false
-             */
-            aborted: boolean;
-            /**
-             * Remaining S
-             * @description At the pass's realtime factor so far.
-             */
-            readonly remaining_s: number | null;
-        };
-        /** ReferenceRead */
-        ReferenceRead: {
-            /** Start Ms */
-            start_ms: number;
-            /** End Ms */
-            end_ms: number;
-            /** Before */
-            before: string;
-            /** After */
-            after: string;
-            /** Text */
-            text: string | null;
-            /** Id */
-            id: number;
-        };
-        /** ReferenceWrite */
-        ReferenceWrite: {
-            /** Start Ms */
-            start_ms: number;
-            /** End Ms */
-            end_ms: number;
-            /** Before */
-            before: string;
-            /** After */
-            after: string;
-            /** Text */
-            text: string | null;
-        };
         /** ResetPreview */
         ResetPreview: {
             /** Lesson Count */
@@ -1327,10 +681,32 @@ export interface components {
             /** Error */
             error?: string | null;
             /**
-             * Passes
-             * @default []
+             * Lessons Total
+             * @default 0
              */
-            passes: components["schemas"]["PassProgress"][];
+            lessons_total: number;
+            /**
+             * Lessons Done
+             * @default 0
+             */
+            lessons_done: number;
+            /**
+             * Lessons Failed
+             * @default 0
+             */
+            lessons_failed: number;
+            /**
+             * Audio Total S
+             * @default 0
+             */
+            audio_total_s: number;
+            /**
+             * Audio Done S
+             * @default 0
+             */
+            audio_done_s: number;
+            /** Remaining S */
+            remaining_s?: number | null;
             current?: components["schemas"]["CurrentLesson"] | null;
             /**
              * Recent
@@ -1369,27 +745,6 @@ export interface components {
             start_off: number;
             /** Answer Cut */
             answer_cut: number;
-        };
-        /** SegmentRead */
-        SegmentRead: {
-            /** Index */
-            index: number;
-            /** Window */
-            window: number;
-            /** Start Ms */
-            start_ms: number;
-            /** End Ms */
-            end_ms: number;
-            /** Text */
-            text: string;
-            /** Speaker */
-            speaker: string | null;
-            /** Problems */
-            problems: ("timestamps" | "repetition" | "empty" | "word_rate" | "gap")[];
-            /** From Retry */
-            from_retry: boolean;
-            /** No Speech */
-            no_speech: boolean;
         };
         /**
          * SeriesRead
@@ -1474,11 +829,6 @@ export interface components {
             /** Lesson Count */
             lesson_count: number;
         };
-        /**
-         * SpeakerRole
-         * @enum {string}
-         */
-        SpeakerRole: "host" | "other";
         /** SpeakerShare */
         SpeakerShare: {
             /** Speaker */
@@ -1487,24 +837,6 @@ export interface components {
             speech_ms: number;
             /** Share */
             share: number;
-            /** Turns */
-            turns: number;
-        };
-        /**
-         * SpeakerSummary
-         * @description One per distinct diarization label — the label → role mapping the UI needs,
-         *     computed once rather than re-derived per row.
-         */
-        SpeakerSummary: {
-            /** Label */
-            label: string;
-            role: components["schemas"]["SpeakerRole"];
-            /** Index */
-            index: number | null;
-            /** Total Ms */
-            total_ms: number;
-            /** First Start Ms */
-            first_start_ms: number;
         };
         /** SpeakerWrite */
         SpeakerWrite: {
@@ -1515,55 +847,26 @@ export interface components {
             /** Slug */
             slug: string;
         };
-        /** TranscriptRead */
-        TranscriptRead: {
-            /** Id */
-            id: number;
+        /** Stretch */
+        Stretch: {
+            /** Start Ms */
+            start_ms: number;
+            /** End Ms */
+            end_ms: number;
+        };
+        /** TranscriptionRead */
+        TranscriptionRead: {
             /** Config Name */
             config_name: string;
-            check_status: components["schemas"]["CheckStatus"];
-            /** Is Active */
-            is_active: boolean;
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
-            /** Diarization Id */
-            diarization_id: number;
-            /** Stale */
-            stale: boolean;
-            /** Windows */
-            windows: components["schemas"]["Window"][];
-            /** Segments */
-            segments: components["schemas"]["SegmentRead"][];
-            /** Window Checks */
-            window_checks: components["schemas"]["WindowCheck"][];
-            /** Clip Checks */
-            clip_checks: components["schemas"]["ClipCheck"][];
-            /** Decoded Duration Ms */
-            decoded_duration_ms: number;
-            /** Elapsed S */
-            elapsed_s: number;
             /** Words Per Minute */
             words_per_minute: number;
-        };
-        /** TranscriptSummary */
-        TranscriptSummary: {
-            /** Id */
-            id: number;
-            /** Config Name */
-            config_name: string;
-            check_status: components["schemas"]["CheckStatus"];
-            /** Is Active */
-            is_active: boolean;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Diarization Id */
-            diarization_id: number;
+            /** Problems */
+            problems: string[];
         };
         /** ValidationError */
         ValidationError: {
@@ -1583,36 +886,6 @@ export interface components {
          * @enum {string}
          */
         Verdict: "right" | "not_a_question" | "joined" | "part" | "wrong_start" | "answer_cut" | "wrong_kind";
-        /** Window */
-        Window: {
-            /** Index */
-            index: number;
-            /** Start Ms */
-            start_ms: number;
-            /** End Ms */
-            end_ms: number;
-            /**
-             * Source
-             * @enum {string}
-             */
-            source: "diarization" | "uncovered";
-            /** Speakers */
-            speakers: string[];
-        };
-        /** WindowCheck */
-        WindowCheck: {
-            /** Window */
-            window: number;
-            /**
-             * Problem
-             * @enum {string}
-             */
-            problem: "timestamps" | "repetition" | "empty" | "word_rate" | "gap";
-            /** Retried With */
-            retried_with: string | null;
-            /** Resolved */
-            resolved: boolean;
-        };
     };
     responses: never;
     parameters: never;
@@ -2013,71 +1286,6 @@ export interface operations {
             };
         };
     };
-    list_lab_lessons_api_lab_lessons_get: {
-        parameters: {
-            query?: {
-                speaker_id?: number | null;
-                series_id?: number | null;
-                lesson_type?: string | null;
-                lesson_ids?: number[] | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LabLessonRead"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_recent_lessons_api_lab_recent_lessons_get: {
-        parameters: {
-            query?: {
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LabLessonRead"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
     ensure_cached_api_lab_lessons__lesson_id__ensure_cached_post: {
         parameters: {
             query?: never;
@@ -2095,135 +1303,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LabLessonRead"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_lesson_jobs_api_lab_lessons__lesson_id__jobs_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                lesson_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LabJobSummary"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    create_job_api_lab_jobs_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["JobCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LabJobRead"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_job_api_lab_jobs__job_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                job_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LabJobRead"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    merge_preview_api_lab_merge_preview_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MergePreviewRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MergeResult"][];
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */
@@ -2270,9 +1350,7 @@ export interface operations {
     };
     get_lesson_view_api_pipeline_lessons__lesson_id__get: {
         parameters: {
-            query?: {
-                transcript?: number | null;
-            };
+            query?: never;
             header?: never;
             path: {
                 lesson_id: number;
@@ -2317,207 +1395,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RunView"];
-                };
-            };
-        };
-    };
-    get_manifest_api_pipeline_manifests__name__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                name: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ManifestRow"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_compared_api_pipeline_comparisons_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ComparedLesson"][];
-                };
-            };
-        };
-    };
-    get_scores_api_pipeline_comparisons_scores_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ConfigScore"][];
-                };
-            };
-        };
-    };
-    get_comparison_api_pipeline_comparisons__lesson_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                lesson_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LessonComparison"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    add_reference_api_pipeline_comparisons__lesson_id__references_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                lesson_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReferenceWrite"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReferenceRead"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    change_reference_api_pipeline_comparisons_references__reference_id__put: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                reference_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReferenceWrite"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReferenceRead"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    delete_reference_api_pipeline_comparisons_references__reference_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                reference_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

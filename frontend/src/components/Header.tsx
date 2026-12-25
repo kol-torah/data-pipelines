@@ -12,7 +12,7 @@ export function Header() {
         <span className="kt-wordmark">קול תורה</span>
       </a>
       <span className="kt-meta" style={{ flex: 1 }}>
-        מעבדה — עיבוד שיעורים
+        עיבוד שיעורים
       </span>
       <RunIndicator />
       <nav className="kt-admin-nav">
@@ -22,17 +22,11 @@ export function Header() {
         <NavLink to="/series" className={({ isActive }) => (isActive ? 'is-active' : undefined)}>
           סדרות
         </NavLink>
-        <NavLink to="/pipeline/manifests/pilot" className={({ isActive }) => (isActive ? 'is-active' : undefined)}>
-          פיילוט
-        </NavLink>
-        <NavLink to="/pipeline/compare" className={({ isActive }) => (isActive ? 'is-active' : undefined)}>
-          השוואת מודלים
+        <NavLink to="/" end className={({ isActive }) => (isActive ? 'is-active' : undefined)}>
+          תמלול
         </NavLink>
         <NavLink to="/pipeline/split" className={({ isActive }) => (isActive ? 'is-active' : undefined)}>
           חלוקה לשאלות
-        </NavLink>
-        <NavLink to="/lab" className={({ isActive }) => (isActive ? 'is-active' : undefined)}>
-          מעבדה
         </NavLink>
       </nav>
     </header>

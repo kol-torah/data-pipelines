@@ -32,7 +32,7 @@ def settings(*series: str, **overrides: object) -> AudioSettings:
     values: dict[str, object] = {
         "series": list(series),
         "diarization_model": "d",
-        "transcription_efforts": ["a"],
+        "transcriptions": ["a"],
         "transcription_configs": {"a": config},
     } | overrides
     return AudioSettings.model_validate(values)
@@ -126,8 +126,6 @@ def test_short_lessons_are_held_by_stored_or_decoded_length(db: Session, catalog
             lesson_id=decoded_short.id,
             stage_run_id=run.id,
             audio_hash="h",
-            model_id="d",
-            params={},
             result={},
             is_active=True,
         )
@@ -194,10 +192,15 @@ def test_manual_holds_block_and_resolve(db: Session, catalogue: Catalogue) -> No
 
 def test_audio_settings_reject_undefined_configuration_names() -> None:
     with pytest.raises(ValueError):
-        settings("qa", transcription_efforts=["a", "nope"])
+        settings("qa", transcriptions=["a", "nope"])
     with pytest.raises(ValueError):
-        settings("qa", transcription_efforts=["a", "a"])
+        settings("qa", transcriptions=["a", "a"])
     with pytest.raises(ValueError):
-        settings("qa", transcription_efforts=[])
-    with pytest.raises(ValueError):
-        settings("qa", series_min_duration_s={"not-listed": 10})
+        settings("qa", transcriptions=[])
+
+
+def test_named_series_replace_the_configured_ones(db: Session, catalogue: Catalogue) -> None:
+    catalogue.lesson(catalogue.series("qa"))
+    other = catalogue.lesson(catalogue.series("other"), duration_s=120)
+    audio = settings("qa", series_min_duration_s={"other": 60})
+    assert run_eligibility(db, audio, ["other"]).eligible == [other.id]

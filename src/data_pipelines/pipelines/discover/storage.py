@@ -149,7 +149,7 @@ def list_bucket_sizes() -> dict[str, int]:
 
 def download_from_bucket(storage_key: str, dest_path: Path) -> None:
     """The missing counterpart to upload_to_bucket, for the lab's auto-download of
-    stored-but-not-cached lessons (admin-lab.md §4.6)."""
+    stored-but-not-cached lessons."""
     settings = get_settings()
     client = _client()
     dest_path.parent.mkdir(parents=True, exist_ok=True)

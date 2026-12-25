@@ -1,18 +1,28 @@
-import { useQuery } from '@tanstack/react-query'
-import { getHealth } from '../api/health'
+import { useNavigate } from 'react-router-dom'
+import { RunStatusCard } from '../components/RunStatus'
 
 export function HomePage() {
-  const { data, error, isPending } = useQuery({
-    queryKey: ['health'],
-    queryFn: getHealth,
-  })
-
+  const navigate = useNavigate()
   return (
-    <div className="kt-card">
-      <h2>בדיקת חיבור לשרת</h2>
-      {isPending && <p>בודק חיבור...</p>}
-      {error && <p>שגיאה: {error.message}</p>}
-      {data && <p className="kt-time">status: {data.status}</p>}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--kt-space-5)' }}>
+      <RunStatusCard />
+      <form
+        className="kt-card kt-form"
+        onSubmit={(event) => {
+          event.preventDefault()
+          navigate(`/pipeline/lessons/${new FormData(event.currentTarget).get('lesson')}`)
+        }}
+      >
+        <div className="kt-field" style={{ maxWidth: '16rem' }}>
+          <label htmlFor="lesson">שיעור לפי מספר</label>
+          <input id="lesson" name="lesson" type="number" min={1} required />
+        </div>
+        <div className="kt-form-actions">
+          <button type="submit" className="kt-btn">
+            פתיחה
+          </button>
+        </div>
+      </form>
     </div>
   )
 }

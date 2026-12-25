@@ -1,4 +1,4 @@
-"""Request/response models for routers/catalogue.py (admin-lab-plan.md §3.2)."""
+"""Request/response models for routers/catalogue.py."""
 
 from datetime import datetime
 

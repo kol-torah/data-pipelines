@@ -1,93 +1,141 @@
-"""Audio pipeline: eligibility, diarization, then transcription and post-processing in
-turn until nothing needs more effort, over a selection of lessons
-(m1-transcripts-plan.md §5.6, §6).
+"""Audio pipeline: eligibility, then diarization and every transcription, lesson by lesson
+(documents/pipelines/audio.md).
 
-    uv run python -m data_pipelines.pipelines.audio.run                       # everything eligible
-    uv run python -m data_pipelines.pipelines.audio.run --manifest evaluation/qa/pilot.toml
+    uv run python -m data_pipelines.pipelines.audio.run                  # the Q&A series ([audio] series)
+    uv run python -m data_pipelines.pipelines.audio.run --all            # every series
     uv run python -m data_pipelines.pipelines.audio.run --series r-eliyaho-q-a --limit 5
-    uv run python -m data_pipelines.pipelines.audio.run --lesson 13 --stage diarize
-    uv run python -m data_pipelines.pipelines.audio.run --stage postprocess --force   # after a rule changed
-    uv run python -m data_pipelines.pipelines.audio.run --manifest ... --config large_v3_greedy --no-activate
+    uv run python -m data_pipelines.pipelines.audio.run --lesson 13 --lesson 1886
+    uv run python -m data_pipelines.pipelines.audio.run --plan           # only say how much there is to do
 
-Resumable: what is done is what has rows, so rerunning picks up where an interrupted run
-stopped. One run at a time (an advisory lock). Lessons named with --lesson or
---manifest may be outside [audio] series, but never held, unavailable or unstored.
+Resumable: what is done is what has rows. Stop it with Ctrl-C at any time and run the same
+command again; the step in progress is lost, nothing else. One run at a time (an advisory
+lock).
 """
 
 import argparse
-import gc
 import sys
-from pathlib import Path
 
-from sqlalchemy import create_engine
+from rich.markup import escape
+from rich.progress import Progress, TaskID, TextColumn
+from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
-from data_pipelines.config import REPO_ROOT, AudioSettings, Settings, get_settings
-from data_pipelines.db import Stage
+from data_pipelines.config import Settings, get_settings
+from data_pipelines.db import Series
 from data_pipelines.git_info import current_git_sha, is_git_dirty
-from data_pipelines.pipelines.audio.manifest import load_manifest
-from data_pipelines.pipelines.audio.passes import PassAborted
-from data_pipelines.pipelines.audio.progress import RunStatus, RunTracker
+from data_pipelines.pipelines.audio.progress import (
+    FinishedLesson,
+    RunStatus,
+    RunTracker,
+    format_duration,
+    progress_line,
+    step_names,
+)
 from data_pipelines.pipelines.audio.s04_eligibility import print_report, run_eligibility
 from data_pipelines.pipelines.audio.state import (
     AnotherRunActive,
-    LessonJob,
+    LessonWork,
     Order,
     audio_lock,
     check_explicit,
     jobs_for,
-    needs_diarization,
+    work_for,
 )
-from data_pipelines.pipelines.audio.transcription_state import (
-    needs_postprocessing,
-    needs_transcription,
-    requested_sections,
-)
+from data_pipelines.progress import label, make_progress
+
+# Five in a row is the GPU, the disk or the code, not the audio.
+MAX_CONSECUTIVE_FAILURES = 5
+
+
+class RunAborted(Exception):
+    pass
+
+
+class Bars:
+    """The whole run, the lesson in progress, and its current step."""
+
+    def __init__(self, progress: Progress, tracker: RunTracker) -> None:
+        self._progress = progress
+        self._tracker = tracker
+        self._run = progress.add_task(label("All lessons"), total=tracker.state.lessons_total, note="")
+        self._lesson: TaskID | None = None
+        self._step: TaskID | None = None
+        self._step_label = ""
+
+    def start_lesson(self, work: LessonWork) -> None:
+        job = work.job
+        self._lesson = self._progress.add_task(
+            label(f"{job.lesson_id} {job.series_slug}"),
+            total=len(step_names(work)),
+            note=f"{job.duration_s / 60:.0f} min of audio",
+        )
+
+    def update(self) -> None:
+        current = self._tracker.state.current
+        if current is None or self._lesson is None:
+            return
+        self._progress.update(self._lesson, completed=current.steps_done)
+        if current.step != self._step_label or self._step is None:
+            self._drop_step()
+            if current.step is None:
+                return
+            # A new bar, so its clock starts again.
+            self._step_label = current.step
+            self._step = self._progress.add_task(label(f"  {current.step}"), total=current.step_total, note="")
+        self._progress.update(self._step, completed=current.step_done, total=current.step_total)
+
+    def finish_lesson(self, finished: FinishedLesson) -> None:
+        self._drop_step()
+        if self._lesson is not None:
+            self._progress.remove_task(self._lesson)
+            self._lesson = None
+        state = self._tracker.state
+        self._progress.update(self._run, completed=state.lessons_done + state.lessons_failed, note=progress_line(state))
+        outcome = "" if finished.ok else "FAILED: "
+        self._progress.console.print(
+            f"{state.lessons_done + state.lessons_failed}/{state.lessons_total} "
+            f"{finished.lesson_id} ({finished.series_slug}): {finished.duration_s / 60:.0f} min in "
+            f"{finished.elapsed_s:.0f} s · {outcome}{escape(finished.note)} · {progress_line(state)}",
+            highlight=False,
+        )
+
+    def _drop_step(self) -> None:
+        if self._step is not None:
+            self._progress.remove_task(self._step)
+        self._step, self._step_label = None, ""
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     which = parser.add_mutually_exclusive_group()
-    which.add_argument("--lesson", type=int, action="append", help="this lesson (repeatable)")
-    which.add_argument("--manifest", type=Path, help="the lessons of a manifest (TOML)")
-    which.add_argument("--series", help="the eligible lessons of one series")
-    parser.add_argument("--limit", type=int, help="at most this many lessons per pass")
-    parser.add_argument("--stage", choices=[s.value for s in Stage], help="only this pass")
-    parser.add_argument(
-        "--effort", type=int, help="with --stage transcribe: 1, whole lessons (default), or the sections asked for at 2, 3, …"
-    )
-    parser.add_argument("--retry-failed", action="store_true", help="also lessons whose last attempt failed")
-    parser.add_argument("--force", action="store_true", help="a new row even where a current one exists")
+    which.add_argument("--lesson", type=int, action="append", help="this lesson (repeatable); may be of any series")
+    which.add_argument("--series", action="append", help="the lessons of this series (repeatable)")
+    which.add_argument("--all", action="store_true", help="the lessons of every series")
+    parser.add_argument("--limit", type=int, help="at most this many lessons")
     parser.add_argument("--order", choices=[o.value for o in Order], default=Order.NEWEST.value)
-    parser.add_argument(
-        "--config", help="configuration for whole lessons, from [audio.transcription_configs] (default: the first of transcription_efforts)"
-    )
-    parser.add_argument(
-        "--no-activate", action="store_true", help="store transcripts inactive (comparing configurations)"
-    )
-    parser.add_argument("--quiet", action="store_true", help="no line per lesson")
+    parser.add_argument("--retry-failed", action="store_true", help="also what failed the last time it was tried")
+    parser.add_argument("--plan", action="store_true", help="say what there is to do, and stop")
     args = parser.parse_args()
 
     settings = get_settings()
-    config_name = args.config or settings.audio.transcription_efforts[0]
-    if config_name not in settings.audio.transcription_configs:
-        raise SystemExit(f"no transcription configuration {config_name!r} in config.toml")
-    efforts = settings.audio.efforts_for(config_name)
-    if args.effort is not None and args.stage != Stage.TRANSCRIBE:
-        parser.error("--effort goes with --stage transcribe")
-    if args.effort is not None and not 1 <= args.effort <= len(efforts):
-        parser.error(f"--effort: {config_name} has efforts 1 to {len(efforts)}")
     engine = create_engine(settings.database_url())
     try:
         with audio_lock(engine), Session(engine, expire_on_commit=False) as session:
+            work = select_work(args, settings, session)
+            print_plan(work)
+            if args.plan or not work:
+                return
             # Written only once the lock is held: a second run, refused, must not
             # overwrite the first one's state.
-            tracker = RunTracker(" ".join(sys.argv[1:]) or "everything eligible")
+            tracker = RunTracker(" ".join(sys.argv[1:]) or "Q&A series")
             try:
-                _run(args, settings, efforts, session, tracker)
-            except PassAborted as error:
+                run_lessons(work, settings, session, tracker)
+            except RunAborted as error:
                 tracker.finish(RunStatus.ABORTED, str(error))
                 raise SystemExit(str(error)) from error
+            except KeyboardInterrupt:
+                tracker.finish(RunStatus.STOPPED, "Ctrl-C")
+                raise SystemExit("stopped; run the same command again to go on") from None
             except BaseException as error:
                 tracker.finish(RunStatus.STOPPED, repr(error))
                 raise
@@ -96,140 +144,75 @@ def main() -> None:
         raise SystemExit(str(error)) from error
 
 
-def _run(args: argparse.Namespace, settings: Settings, efforts: list[str], session: Session, tracker: RunTracker) -> None:
-    report = run_eligibility(session, settings.audio)
-    print_report(report)
-
-    if args.lesson or args.manifest:
-        named = args.lesson or load_manifest(_resolve(args.manifest)).lesson_ids
-        lesson_ids, rejected = check_explicit(session, named)
+def select_work(args: argparse.Namespace, settings: Settings, session: Session) -> list[LessonWork]:
+    if args.lesson:
+        lesson_ids, rejected = check_explicit(session, args.lesson)
         for lesson_id, why in rejected:
             print(f"skipping lesson {lesson_id}: {why}")
     else:
+        series = args.series or (list(session.scalars(select(Series.slug))) if args.all else settings.audio.series)
+        report = run_eligibility(session, settings.audio, series)
+        print_report(report)
         lesson_ids = report.eligible
-    jobs = jobs_for(session, lesson_ids, Order(args.order))
-    if args.series:
-        jobs = [job for job in jobs if job.series_slug == args.series]
-        if not jobs:
-            print(f"no eligible lessons in {args.series!r}")
+    work = work_for(
+        session,
+        jobs_for(session, lesson_ids, Order(args.order)),
+        settings.audio.transcriptions,
+        retry_failed=args.retry_failed,
+    )
+    session.commit()
+    return work[: args.limit] if args.limit else work
+
+
+def print_plan(work: list[LessonWork]) -> None:
+    print(f"to do: {len(work)} lessons, {sum(w.job.duration_s for w in work) / 3600:.1f} h of audio")
+    hours: dict[str, float] = {}
+    for w in work:
+        for step in step_names(w):
+            hours[step] = hours.get(step, 0) + w.job.duration_s / 3600
+    for step, total in hours.items():
+        print(f"  {step}: {total:.1f} h")
+
+
+def run_lessons(work: list[LessonWork], settings: Settings, session: Session, tracker: RunTracker) -> None:
+    # Imported here: it loads pyannote and torch, which nothing above needs.
+    from data_pipelines.pipelines.audio.s05_transcribe import LessonProcessor
 
     git_sha, git_dirty = current_git_sha(), is_git_dirty()
     if git_dirty:
         print("note: the working tree has uncommitted changes; runs are recorded as dirty")
-
-    if args.stage in (None, Stage.DIARIZE):
-        # Imported here: it loads pyannote and torch, which nothing above needs.
-        from data_pipelines.pipelines.audio.s05_diarize import diarize_pass
-
-        todo = needs_diarization(session, jobs, retry_failed=args.retry_failed, force=args.force)
-        print(f"diarize: {len(todo)} of {len(jobs)} selected lessons need it")
-        summary = diarize_pass(
-            session,
-            todo[: args.limit] if args.limit else todo,
-            settings.audio,
-            hf_token=settings.hf_token.get_secret_value(),
-            cache_root=settings.local_cache_dir,
-            git_sha=git_sha,
-            git_dirty=git_dirty,
-            quiet=args.quiet,
-            tracker=tracker,
-        )
-        if summary.aborted:
-            raise PassAborted("diarize pass aborted after repeated failures")
-        del summary
-        _free_gpu()
-
-    if args.stage != Stage.DIARIZE:
-        _transcribe_and_postprocess(args, settings, efforts, session, tracker, jobs, git_sha, git_dirty)
-
-
-def _transcribe_and_postprocess(
-    args: argparse.Namespace,
-    settings: Settings,
-    efforts: list[str],
-    session: Session,
-    tracker: RunTracker,
-    jobs: list[LessonJob],
-    git_sha: str,
-    git_dirty: bool,
-) -> None:
-    # Imported here: they load torch.
-    from data_pipelines.pipelines.audio.s06_postprocess import postprocess_pass
-    from data_pipelines.pipelines.audio.s06_transcribe import Transcribers, transcribe_pass
-
-    audio: AudioSettings = settings.audio
-    activate = not args.no_activate
-    transcribers = Transcribers(audio)
-
-    def transcribe(effort: int, *, retry_failed: bool) -> bool:
-        """One pass at one effort. Whether there was anything to do."""
-        name = efforts[effort - 1]
-        if effort == 1:
-            work = needs_transcription(session, jobs, name, retry_failed=retry_failed, force=args.force)
-            print(f"transcribe[{name}]: {len(work)} of {len(jobs)} selected lessons need it")
-            work = work[: args.limit] if args.limit else work
-        else:
-            work = requested_sections(session, jobs, efforts, effort, retry_failed=retry_failed)
-        summary = transcribe_pass(
-            session,
-            work,
-            audio,
-            transcribers,
-            config_name=name,
-            effort=effort,
-            cache_root=settings.local_cache_dir,
-            git_sha=git_sha,
-            git_dirty=git_dirty,
-            quiet=args.quiet,
-            tracker=tracker,
-        )
-        if summary.aborted:
-            raise PassAborted("transcribe pass aborted after repeated failures")
-        return bool(work)
-
-    def postprocess(*, retry_failed: bool, force: bool) -> None:
-        summary = postprocess_pass(
-            session,
-            needs_postprocessing(session, jobs, efforts, activate=activate, retry_failed=retry_failed, force=force),
-            audio,
-            config_name=efforts[0],
-            activate=activate,
-            git_sha=git_sha,
-            git_dirty=git_dirty,
-            quiet=args.quiet,
-            tracker=tracker,
-        )
-        if summary.aborted:
-            raise PassAborted("postprocess pass aborted after repeated failures")
-
-    if args.stage == Stage.TRANSCRIBE:
-        transcribe(args.effort or 1, retry_failed=args.retry_failed)
-    elif args.stage == Stage.POSTPROCESS:
-        postprocess(retry_failed=args.retry_failed, force=args.force)
-    else:
-        transcribe(1, retry_failed=args.retry_failed)
-        # Each round answers every open request or records its failure, and a section can
-        # only ask for a higher effort than it had, so this ends.
-        retry_failed = args.retry_failed
-        asked = True
-        while asked:
-            postprocess(retry_failed=retry_failed, force=False)
-            # A list, not a generator: every effort gets its pass.
-            asked = any([transcribe(effort, retry_failed=retry_failed) for effort in range(2, len(efforts) + 1)])
-            retry_failed = False
-
-
-def _free_gpu() -> None:
-    """Let the diarization model go before the transcription model loads."""
-    import torch
-
-    gc.collect()
-    if torch.cuda.is_available():
-        torch.cuda.empty_cache()
-
-
-def _resolve(path: Path) -> Path:
-    return path if path.is_absolute() or path.exists() else REPO_ROOT / path
+    tracker.plan(work)
+    processor = LessonProcessor(
+        session,
+        settings.audio,
+        work,
+        hf_token=settings.hf_token.get_secret_value(),
+        cache_root=settings.local_cache_dir,
+        git_sha=git_sha,
+        git_dirty=git_dirty,
+        tracker=tracker,
+    )
+    consecutive = 0
+    with make_progress(TextColumn("{task.fields[note]}")) as progress:
+        bars = Bars(progress, tracker)
+        processor.on_step = bars.update
+        for w in work:
+            tracker.start_lesson(w)
+            bars.start_lesson(w)
+            try:
+                note = processor.process(w)
+            except Exception as error:  # noqa: BLE001 — recorded, and the run goes on
+                consecutive += 1
+                tracker.finish_lesson(ok=False, note=str(error) or repr(error))
+            else:
+                consecutive = 0
+                tracker.finish_lesson(ok=True, note=note)
+            bars.finish_lesson(tracker.state.recent[0])
+            if consecutive >= MAX_CONSECUTIVE_FAILURES:
+                raise RunAborted(f"{consecutive} lessons failed in a row, stopping")
+    state = tracker.state
+    took = (state.updated_at - state.started_at).total_seconds()
+    print(f"{state.lessons_done} done, {state.lessons_failed} failed, in {format_duration(took)}")
 
 
 if __name__ == "__main__":

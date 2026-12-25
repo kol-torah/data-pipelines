@@ -1,5 +1,5 @@
 """Canonical source URLs, for telling when two lessons point at the same file
-(m1-transcripts-plan.md §4, the `shared_url` hold).
+(documents/pipelines/audio.md, the `shared_url` hold).
 
 קול חי's files are served under three hosts, path for path:
 
